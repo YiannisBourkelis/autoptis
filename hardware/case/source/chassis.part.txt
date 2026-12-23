@@ -7,7 +7,7 @@ part "Chassis" {
   made by print(walls: 4, infill: 30, supports: false)
   or made by print(walls: 4, infill: 30, supports: false), material "PETG", warning "Winter tests only: PETG softens at about 75 degrees C"
 
-  param cell_d: length = 19.4 in 19..20 "Hole for each energy cell"
+  param cell_d: length = 19.2 in 19.1..19.4 "Bore for each energy cell"
   param hub_z: length = 11.5 in 11..14 "Height of the USB hub board"
   param power_z: length = 28 in 27..30 "Height of the power board"
 
@@ -46,19 +46,18 @@ part "Chassis" {
 
   // Two M3 x 8 screws go up into the hood at the driver's side
   let post_x = in_x - 3.5
-  let post_back = -in_y + 4.5
+  let post_back = -in_y + 3
   hood_screws = hole(block.bottom, at: [[-post_x, post_back, 0], [post_x, post_back, 0]], d: 3.4, counterbore_d: 6.4, counterbore_depth: 1.4)
   // Blocks with heat-set inserts for the two side screws at the windscreen side
   let side_y = wall_y - 5
   let side_z = hood.floor_t + 6.5
   sketch side_blocks_plan on xy(hood.floor_t - 0.5) {
-    left = rect(7.9, 9.5, center: [-in_x + 0.3 + 3.95, side_y + 0.75])
-    blocks = left + mirror(left, across: y)
+    // The left one reaches into the shallow pocket in the hood's side
+    blocks = rect(7.9, 9.1, center: [-in_x + 0.3 - hood.side_pocket + 3.95, side_y + 0.95]) + rect(7.9, 9.1, center: [in_x - 0.3 - 3.95, side_y + 0.95])
   }
   side_blocks = extrude(side_blocks_plan, 11)
-  frame left_side_in = place(origin: [-in_x + 0.3, side_y, side_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame left_side_in = place(origin: [-in_x + 0.3 - hood.side_pocket, side_y, side_z], z: [-1, 0, 0], x: [0, 1, 0])
   frame right_side_in = place(origin: [in_x - 0.3, side_y, side_z], z: [1, 0, 0], x: [0, 1, 0])
-  left_insert = hole(left_side_in, at: [0, 0], d: 4, depth: 6.4)
   right_insert = hole(right_side_in, at: [0, 0], d: 4, depth: 6.4)
 
   // Posts for the USB hub; the computer board stands on the hub's own brass spacers
@@ -87,25 +86,106 @@ part "Chassis" {
   corner_tip = extrude(corner_tip_plan, 9)
   corner_screw = hole(corner_tip.end, at: [[-40.1, -14.6, 0]], d: 1.7, depth: 8)
 
-  // A deep collar holds the energy cells, one above the other. A low cradle carries their other ends,
-  // so that no plastic stands beside the resistor
-  let cell_x = -54.5
-  let cell_low = hood.floor_t + 1.5 + cell_d / 2
-  let cell_high = cell_low + cell_d + 1.2
-  let rack_top = cell_high + cell_d / 2 + 1.2
-  sketch collar_plan on xz(-23.5) {
-    outside = rect(cell_d + 3, rack_top - hood.floor_t + 0.5, center: [cell_x, (rack_top + hood.floor_t - 0.5) / 2], corner: [0, 0, 5, 5])
-    holes = circle(d: 15, center: [cell_x, cell_low]) + circle(d: 15, center: [cell_x, cell_high])
-    plate = outside - holes
+  // Grooves that take the hood's tongues, on ledges that print without supports
+  let hook_y = wall_y - 2.8
+  let ledge_z = top_at(wall_y) - skin - 0.35
+  sketch ledge_view on yz {
+    ledge = polygon([[wall_y + 0.5, ledge_z], [wall_y - 5.6, ledge_z], [wall_y - 5.6, ledge_z - 4], [wall_y + 0.5, ledge_z - 10.1]])
+    groove = polygon([[hook_y - 1.1, ledge_z + 1], [hook_y + 1.1, ledge_z + 1], [hook_y + 1.1, ledge_z - 2.6], [hook_y - 1.1, ledge_z - 2.6]])
+    outline = ledge - groove
   }
-  collar = extrude(collar_plan, 12)
-  let cradle_top = cell_high - 6.8
-  sketch cradle_plan on xz(8.5) { plate = rect(cell_d + 3, cradle_top - hood.floor_t + 0.5, center: [cell_x, (cradle_top + hood.floor_t - 0.5) / 2]) }
-  cradle = extrude(cradle_plan, 4)
-  sketch cell_holes on xz { cells = circle(d: cell_d, center: [cell_x, cell_low]) + circle(d: cell_d, center: [cell_x, cell_high]) }
-  // Leaves a 1.5 rim at the windscreen side as the end stop
-  collar_seats = cut(cell_holes, depth: 22)
-  cradle_seats = cut(cell_holes, depth: 40, from: -20)
+  left_ledge = extrude(ledge_view, 16.4, from: -60.7)
+  right_ledge = extrude(ledge_view, 9.2, from: 6.3)
+
+  // ---- The bay for the two energy cells, one above the other
+  // why: a cell that is badly overheated or overcharged can let out hot gas. Its closed end, where the vent is expected,
+  // faces an outlet in the windscreen side. Walls and two screwed doors stand between the cells and the driver.
+  // This is meant to lead gas away from people. It has not been tested with real gas
+  let bore_r = cell_d / 2
+  let low_x = -54.7
+  let high_x = -56.1
+  let cell_low = hood.floor_t + bore_r
+  let cell_high = cell_low + cell_d + 1
+  // Where each closed end stops, and where each door shuts. The lower cell sits further back, behind the side screw's block
+  let low_end = 20.9
+  let high_end = 29.8
+  let low_door_y = -23.1
+  let high_door_y = -14.4
+  let cell_l = 40
+  // The bars of the outlet start here, 3.1 in front of the upper cell
+  let bars_y = high_end + 3.1
+  sketch low_shell_plan on xz(-wall_y - 0.5) { box = rect(-42.9 + in_x - 0.3, 2 * bore_r + 1.5, center: [(-42.9 - in_x + 0.3) / 2, hood.floor_t - 0.5 + bore_r + 0.75]) }
+  low_shell = extrude(low_shell_plan, wall_y + 0.5 - low_door_y)
+  // The upper wall beside the charging resistor is only 0.9 thick, so that it stays 10 away from the resistor
+  let high_left = high_x - bore_r - 1
+  let high_right = high_x + bore_r + 0.9
+  let high_mid = (high_left + high_right) / 2
+  let high_low = cell_high - bore_r
+  sketch high_shell_plan on xz(-20) { box = rect(high_right - high_left, 2 * bore_r + 1.5, center: [high_mid, high_low - 0.5 + bore_r + 0.75], corner: [0, 0, 1.5, 1.5]) }
+  high_shell = extrude(high_shell_plan, 20 - high_door_y)
+  // Rounder at the front, under the soft shoulder of the case
+  sketch high_front_plan on xz(-wall_y - 0.5) { box = rect(high_right - high_left, 2 * bore_r + 1.5, center: [high_mid, high_low - 0.5 + bore_r + 0.75], corner: [0, 0, 1.5, 5]) }
+  high_front = extrude(high_front_plan, wall_y - 19)
+  // Round above, square below. The two lower corners stay open beside the cell, so that gas from the wire end
+  // can reach the same outlet
+  sketch low_bore_plan on xz { bore = circle(r: bore_r, center: [low_x, cell_low]) + rect(2 * bore_r, bore_r, center: [low_x, cell_low - bore_r / 2]) }
+  low_bore = cut(low_bore_plan, depth: low_end + 2.6 - low_door_y + 1, from: low_door_y - 1)
+  sketch high_bore_plan on xz { bore = circle(r: bore_r, center: [high_x, cell_high]) + rect(2 * bore_r, bore_r, center: [high_x, cell_high - bore_r / 2]) }
+  high_bore = cut(high_bore_plan, depth: high_end + 0.1 - high_door_y + 1, from: high_door_y - 1)
+  // The way out: a short duct for the lower cell, past the block of the side screw, and a shallow space for the upper one
+  let block_right = -in_x + 0.3 - hood.side_pocket + 7.9
+  let block_top = hood.floor_t + 10.5
+  sketch low_duct_plan on xz { duct = rect(2 * bore_r, 2 * bore_r - 0.8, center: [low_x, cell_low - 0.4]) - rect(20, 40, center: [block_right - 10, block_top - 20]) }
+  low_duct = cut(low_duct_plan, depth: bars_y - low_end - 2, from: low_end + 2)
+  sketch high_duct_plan on xz { duct = rect(2 * bore_r, 2 * bore_r - 0.5, center: [high_x, cell_high - 0.25]) }
+  high_duct = cut(high_duct_plan, depth: bars_y - high_end, from: high_end)
+  // Small stops that touch only the outer rim of each closed end. They keep the cell in, and the vent free
+  let stop_r = 7.7
+  let slot_step = 6.6
+  sketch low_stops_plan on xz(-low_end - 3.5) {
+    stops = rect(2 * bore_r + 0.6, 6, center: [low_x, cell_low]) + rect(6, bore_r + 0.3, center: [low_x, cell_low - bore_r / 2 - 0.15]) - circle(r: stop_r, center: [low_x, cell_low])
+  }
+  low_stops = extrude(low_stops_plan, 3.5)
+  sketch high_stops_plan on xz(-bars_y - 0.2) {
+    stops = rect(2 * bore_r + 0.6, 6, center: [high_x, cell_high]) + rect(6, 2 * bore_r + 0.2, center: [high_x, cell_high]) - circle(r: stop_r, center: [high_x, cell_high])
+  }
+  high_stops = extrude(high_stops_plan, 3.2)
+  // Backs up the groove for the hood's left tongue, which takes the push when a cell is thrown forward
+  sketch left_lip_plan on xy(cell_high + bore_r + 0.5) { lip = rect(14.9, 2.2, center: [-53.25, wall_y - 6.4]) }
+  left_lip = extrude(left_lip_plan, ledge_z - cell_high - bore_r - 0.5)
+  sketch roof_pad_plan on xy(cell_high + bore_r + 0.5) { pad = rect(15, 11.3, center: [-56.5, wall_y - 9.65]) }
+  roof_pad = extrude(roof_pad_plan, 1.3)
+  soft_groove = fillet(edges(near: [-52, hook_y - 1.1, ledge_z - 2.6]), 0.5)
+  // Rounded where the lower cell's bottom stop stands on the floor, because a crack would start there
+  soft_stops = fillet(edges(near: [low_x, low_end, hood.floor_t]), 0.6)
+  // Upright bars, 5 apart. They keep fingers out and the cells in
+  let slot_w = 5
+  let slot_top = 2 * bore_r - 1
+  sketch outlet_plan on xz {
+    low_slots = slot(from: [low_x, hood.floor_t + 1 + slot_w / 2], to: [low_x, hood.floor_t + slot_top - slot_w / 2], width: slot_w) + slot(from: [low_x + slot_step, hood.floor_t + 1 + slot_w / 2], to: [low_x + slot_step, hood.floor_t + slot_top - slot_w / 2], width: slot_w)
+    low_left = slot(from: [low_x - slot_step, block_top + 0.8 + slot_w / 2], to: [low_x - slot_step, hood.floor_t + slot_top - slot_w / 2], width: slot_w)
+    high_slots = repeat(slot(from: [0, high_low + 1 + slot_w / 2], to: [0, high_low + slot_top - 0.4 - slot_w / 2], width: slot_w), at: [[high_x - slot_step, 0], [high_x, 0], [high_x + slot_step, 0]])
+    outlet = low_slots + low_left + high_slots
+  }
+  outlets = cut(outlet_plan, depth: 6, from: bars_y - 0.2)
+  // Each door has two feet at the bottom, which drop into these pockets, and two screws at the top
+  let foot_x = 7.25
+  sketch floor_pockets_plan on xy(hood.floor_t) { pockets = repeat(rect(6.9, 2.6, center: [0, low_door_y - 1.1]), at: [[low_x - foot_x, 0], [low_x + foot_x, 0]]) }
+  floor_pockets = cut(floor_pockets_plan, depth: 1.5)
+  sketch web_pockets_plan on xy(high_low) { pockets = repeat(rect(6.9, 2.6, center: [0, high_door_y - 1.1]), at: [[high_x - foot_x, 0], [high_x + foot_x, 0]]) }
+  web_pockets = cut(web_pockets_plan, depth: 1.5)
+  let screw_r = 8.3
+  sketch door_screws_plan on xz { holes = repeat(circle(d: 1.7), at: [[low_x - screw_r, cell_low + screw_r], [low_x + screw_r, cell_low + screw_r]]) }
+  low_door_screws = cut(door_screws_plan, depth: 7.5, from: low_door_y)
+  sketch high_screws_plan on xz { holes = repeat(circle(d: 1.7), at: [[high_x - screw_r, cell_high + screw_r], [high_x + screw_r, cell_high + screw_r]]) }
+  high_door_screws = cut(high_screws_plan, depth: 7.5, from: high_door_y)
+  // Two notches for the wires, up from the upper cell and to the inside from the lower one. Neither points at the driver
+  sketch high_notch_plan on xy(cell_high + bore_r + 3) { notch = rect(6, 4.6, center: [high_x, high_door_y + 1.8]) }
+  high_notch = cut(high_notch_plan, depth: 6)
+  sketch low_notch_plan on yz(-42.3) { notch = rect(3.8, 6, center: [low_door_y + 1.4, cell_low - 1.5]) }
+  low_notch = cut(low_notch_plan, depth: 4)
+  // Cut last, because the bay's wall runs through the block of the left side screw
+  left_insert = hole(left_side_in, at: [0, 0], d: 4, depth: 6.4)
 
   // A collar on the windscreen side holds the front camera's round head. The head goes in from inside.
   // The collar's lower lip and the hood's visor keep it from coming out
@@ -136,16 +216,6 @@ part "Chassis" {
   left_tilt_hole = hole(left_tilt_out, at: [0, 0], d: 3.4, depth: 4)
   right_tilt_hole = hole(right_tilt_out, at: [0, 0], d: 3.4, depth: 4)
 
-  // Grooves that take the hood's tongues, on ledges that print without supports
-  let hook_y = wall_y - 2.8
-  let ledge_z = top_at(wall_y) - skin - 0.35
-  sketch ledge_view on yz {
-    ledge = polygon([[wall_y + 0.5, ledge_z], [wall_y - 5.6, ledge_z], [wall_y - 5.6, ledge_z - 4], [wall_y + 0.5, ledge_z - 10.1]])
-    groove = polygon([[hook_y - 1.1, ledge_z + 1], [hook_y + 1.1, ledge_z + 1], [hook_y + 1.1, ledge_z - 2.6], [hook_y - 1.1, ledge_z - 2.6]])
-    outline = ledge - groove
-  }
-  left_ledge = extrude(ledge_view, 12.4, from: -56.7)
-  right_ledge = extrude(ledge_view, 9.2, from: 6.3)
 
   // The power socket's board stands on two posts. A pull on the lead presses its edge against the wall,
   // and a push presses it against the rib behind, so neither goes into the screws
@@ -164,8 +234,11 @@ part "Chassis" {
   plug_room = cut(plug_opening, depth: hood.front_t + 0.2)
 
   // Cool air comes in under the boards and leaves through the top
+  // The four on the left replace the side openings that were beside the cells
   sketch floor_vents_plan on xy {
     slots = repeat(slot(from: [0, -8], to: [0, 9], width: 3), at: row(from: [-11, 0], to: [31, 0], count: 7))
+    left_slots = repeat(slot(from: [0, -8], to: [0, 13], width: 3), at: row(from: [-38.5, 0], to: [-25, 0], count: 4))
+    all = slots + left_slots
   }
   floor_vents = cut(floor_vents_plan)
 
@@ -175,11 +248,13 @@ part "Chassis" {
   frame card_seat = place(origin: [-1.3, -15.5, 8.2], z: [0, 0, 1])
   frame socket_seat = place(origin: [socket_x, socket_y, socket_z], z: [0, 0, 1])
   frame power_seat = place(origin: [pb_x, pb_y, power_z], z: [0, 0, 1])
-  frame cell_seats_low = place(origin: [cell_x, 22, cell_low], z: [0, -1, 0])
-  // The two fuses stand behind the front wall, each beside the plus leg of its cell
-  frame high_fuse_seat = place(origin: [-46.5, 28.2, 13.5], z: [0, 0, 1])
-  frame low_fuse_seat = place(origin: [-62.3, 28.2, 19.5], z: [0, 0, 1])
-  frame cell_seats_high = place(origin: [cell_x, 22, cell_high], z: [0, -1, 0])
+  frame cell_seats_low = place(origin: [low_x, low_end - cell_l, cell_low], z: [0, 1, 0], x: [1, 0, 0])
+  frame low_door_seat = place(origin: [low_x, low_door_y, cell_low], z: [0, 1, 0], x: [-1, 0, 0])
+  frame high_door_seat = place(origin: [high_x, high_door_y, cell_high], z: [0, 1, 0], x: [-1, 0, 0])
+  // The upper cell's fuse lies on the bay's roof, the lower one's on the floor beside the bay
+  frame high_fuse_seat = place(origin: [high_x - 3, 12.5, cell_high + bore_r + 1 + 3.4], z: [0, -1, 0])
+  frame low_fuse_seat = place(origin: [-17.8, -21.6, hood.floor_t + 3.4], z: [-1, 0, 0])
+  frame cell_seats_high = place(origin: [high_x, high_end - cell_l, cell_high], z: [0, 1, 0], x: [1, 0, 0])
   frame hood_screw_seats = axis(hood_screws, at: hood_screws.counterbore_floor)
   frame print_bed = place(block.bottom, at: [0, 0])
 }

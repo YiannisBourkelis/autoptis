@@ -22,7 +22,7 @@
   },
   {
    "title": "Measure what the drawings leave out",
-   "note": "Compare your parts with the model before you print: the short brass spacers from the hub's kit (6 mm), the camera's lens holder (17 mm square, up to 14 mm tall), where the GPS cable comes out, and the corner holes of your perfboards."
+   "note": "Compare your parts with the model before you print: the short brass spacers from the hub's kit (6 mm), the camera's lens holder (17 mm square, up to 14 mm tall), where the GPS cable comes out, the vent lines on the closed end of each energy cell, and the corner holes of your perfboards."
   }
  ],
  "buy": [
@@ -47,8 +47,12 @@
   },
   {
    "name": "M2 × 8 countersunk screw",
-   "note": "For the pod lid",
-   "count": 4
+   "note": "Four for the pod lid, four for the two cell doors",
+   "count": 8
+  },
+  {
+   "name": "Neutral-cure silicone",
+   "note": "To fix the two fuses and to seal round the cells' wires"
   },
   {
    "name": "Acrylic foam tape",
@@ -176,6 +180,7 @@
    "parts": [
     "hood.part",
     "chassis.part",
+    "cell_door.part",
     "pod_shell.part",
     "camera_head.part",
     "glass_plate.part",
@@ -274,16 +279,20 @@
    ],
    "steps": [
     {
+     "title": "Find the vent on each cell",
+     "note": "Do this before you print the case. The vent is where a cell lets gas out if it is badly overheated.\nLook at the closed end, away from the legs. Lines pressed into the metal there mark the vent.\nThe maker's datasheet doesn't say where it is. If your cell has no such lines, or has them somewhere else, stop: this case would lead the gas the wrong way."
+    },
+    {
      "title": "Solder a fuse to each plus leg",
-     "note": "Take rings and watches off, and check with the meter that both cells are empty.\nSolder a 5 A fuse straight to the plus leg of each cell, within 20 mm, and sleeve it. The wire before a fuse has no protection.\nUse two 3.0 V cells from the same batch, never 2.7 V ones."
+     "note": "Take rings and watches off, and check with the meter that both cells are empty.\nMark each plus leg, then cut all four legs to 3 mm, or to 1.5 mm if the can is longer than 41 mm, so that the doors can close. Solder a 5 A fuse straight to the plus leg of each cell, within 20 mm, and sleeve it. The wire before a fuse has no protection.\nUse two 3.0 V cells from the same batch, never 2.7 V ones."
     },
     {
      "title": "Put leads on the energy cells",
-     "note": "0.75 mm² wire, 120 mm long. Sleeve every joint and label each lead.\nHigh cell, C1: fuse to BANK, minus to MIDDLE.\nLow cell, C2: fuse to MIDDLE, minus to GND."
+     "note": "0.75 mm² wire, 150 mm long. Sleeve every joint and label each lead.\nUpper cell, C1: fuse to BANK, minus to MIDDLE.\nLower cell, C2: fuse to MIDDLE, minus to GND.\nKeep wires and tape off both ends of each cell."
     },
     {
      "title": "How to discharge the cells",
-     "note": "Do this before you close the case, and every time you open it.\nUnplug, and wait until every light is off. Hold the 5 Ω, 10 W resistor between BANK and GND for about 10 minutes.\nMeasure each cell on its own two legs, not after its fuse. Both must be under 0.1 V. If one isn't, hold the resistor across that cell's own legs.\nNever short a cell: it can give over 100 A for a moment."
+     "note": "Do this before you close the case, and every time you open it. With the case open, the two cell doors come off with two screws each.\nUnplug, and wait until every light is off. Hold the 5 Ω, 10 W resistor between BANK and GND for about 10 minutes.\nMeasure each cell on its own two legs, not after its fuse. Both must be under 0.1 V. If one isn't, hold the resistor across that cell's own legs.\nNever short a cell: it can give over 100 A for a moment."
     }
    ]
   },
@@ -651,7 +660,7 @@
   },
   {
    "title": "Slide in the energy cells",
-   "note": "Only when each one measures under 0.1 V on its own legs. Pass the fuse and the wires through the hole first, from the driver's side, then push the cell in until it stops. C1 goes on top.\nA dab of neutral-cure silicone keeps each one from sliding back.",
+   "note": "Only when each one measures under 0.1 V on its own legs. The closed end goes in first, toward the barred outlet, and the legs face you. Push until it stops. C1 goes on top, with its plus leg on the left. C2 has its plus leg on the right.\nThe outlet is meant to lead gas toward the windscreen, away from people. It has not been tried with real gas.",
    "moves": [
     {
      "add": [
@@ -664,18 +673,13 @@
    ]
   },
   {
-   "title": "Fold in the two fuses",
-   "note": "Bend each fuse up or down beside its cell's legs, as drawn, so that it stands behind the front wall. No bare metal may show.",
+   "title": "Lay the two fuses in place",
+   "note": "C1's fuse lies on top of the bay, and C2's on the floor beside it. Fix each with a dab of silicone. No bare metal may show.\nLead every wire out through the notch beside its cell's legs, never past the closed end.",
    "moves": [
     {
      "add": "high_fuse",
      "on": "chassis",
-     "from": "+z",
-     "slide": [
-      7.5,
-      0,
-      0
-     ]
+     "from": "+z"
     },
     {
      "add": "low_fuse",
@@ -695,9 +699,16 @@
      ],
      "from": [
       "high_cell",
-      3.75,
-      0,
-      -6
+      -3.75,
+      -0.4,
+      -1.5
+     ],
+     "via": [
+      [
+       -58.4,
+       -13,
+       41.5
+      ]
      ],
      "to": [
       "high_fuse",
@@ -717,15 +728,27 @@
      ],
      "from": [
       "low_cell",
-      -3.75,
-      0,
-      -6
+      3.75,
+      -0.4,
+      -1.5
+     ],
+     "via": [
+      [
+       -45,
+       -21.6,
+       11.2
+      ],
+      [
+       -42.4,
+       -21.6,
+       10
+      ]
      ],
      "to": [
       "low_fuse",
       0,
       0,
-      -3
+      22.9
      ]
     }
    ]
@@ -798,6 +821,18 @@
       2.4,
       36,
       0
+     ],
+     "via": [
+      [
+       -52,
+       18,
+       47.4
+      ],
+      [
+       -44,
+       19.5,
+       42
+      ]
      ]
     },
     {
@@ -811,15 +846,37 @@
      ],
      "from": [
       "high_cell",
-      -3.75,
-      0,
-      -6
+      3.75,
+      -0.4,
+      -1.5
      ],
      "to": [
       "power_board",
       2.4,
       30,
       0
+     ],
+     "via": [
+      [
+       -54.6,
+       -12.8,
+       41.5
+      ],
+      [
+       -54,
+       -10.5,
+       45
+      ],
+      [
+       -48.5,
+       9,
+       45.2
+      ],
+      [
+       -43.8,
+       13.5,
+       41
+      ]
      ]
     },
     {
@@ -835,13 +892,40 @@
       "low_fuse",
       0,
       0,
-      24.5
+      -1
      ],
      "to": [
       "power_board",
       2.4,
       26,
       0
+     ],
+     "via": [
+      [
+       -14.5,
+       -26,
+       9
+      ],
+      [
+       -36,
+       -27,
+       13
+      ],
+      [
+       -42.2,
+       -20,
+       19
+      ],
+      [
+       -44.4,
+       -14,
+       24.4
+      ],
+      [
+       -44.4,
+       7,
+       24.4
+      ]
      ]
     },
     {
@@ -855,20 +939,40 @@
      ],
      "from": [
       "low_cell",
-      3.75,
-      0,
-      -6
+      -3.75,
+      -0.4,
+      -1.5
      ],
      "via": [
       [
-       -50.5,
-       27,
-       7.2
+       -46,
+       -22.4,
+       12.6
       ],
       [
-       -43,
-       26,
-       7.6
+       -41.4,
+       -21,
+       14.5
+      ],
+      [
+       -43.7,
+       -15,
+       26.4
+      ],
+      [
+       -43.9,
+       18,
+       26.2
+      ],
+      [
+       -38,
+       22.6,
+       22.8
+      ],
+      [
+       -26,
+       23.4,
+       22.8
       ]
      ],
      "to": [
@@ -1062,8 +1166,24 @@
    ]
   },
   {
+   "title": "Shut the two cell doors",
+   "note": "Discharge both cells first, and measure each on its own legs.\nThe ring inside each door presses on the cell's metal rim. If a cell can rattle, let a bead of silicone cure on the ring first. Nothing may touch the rubber plug around the legs.\nTilt the door toward you, set its two feet in their pockets, and swing it up. Then turn in two M2 × 8 countersunk screws until they are level. Seal round the wires with silicone: this wall stands between the cells and the driver.",
+   "moves": [
+    {
+     "add": "low_door",
+     "on": "chassis",
+     "from": "+z"
+    },
+    {
+     "add": "high_door",
+     "on": "chassis",
+     "from": "+z"
+    }
+   ]
+  },
+  {
    "title": "Close the case",
-   "note": "Discharge both cells first, and measure each on its own legs.\nTuck the wires in, clear of R1, the 3.9 Ω resistors and the three tabs. Bring the chassis up from below, so that the hood's two tongues drop into the grooves behind the front wall and its visor closes the top of the front camera's opening. Turn in two M3 × 8 screws from below and one through each side.",
+   "note": "Tuck the wires in, clear of R1, the 3.9 Ω resistors and the three tabs. Bring the chassis up from below, so that the hood's two tongues drop into the grooves behind the front wall and its visor closes the top of the front camera's opening. Turn in two M3 × 8 screws from below and one through each side.",
    "moves": [
     {
      "add": "chassis",
@@ -1234,7 +1354,7 @@
   },
   {
    "title": "Bench test 15: one hour, closed",
-   "note": "Do this indoors, before the unit goes in a car.\nPush the thin probe in through the roof slot nearest the GPS, until its tip rests on the plastic rail beside the GPS. That is the printed plastic nearest R1.\nRecord for an hour, and note how much warmer than the room it gets. Add that to 80 °C, about the hottest that a parked car gets inside.\nThe result must stay well below your filament's softening temperature. If it doesn't, don't use the unit.",
+   "note": "Do this indoors, before the unit goes in a car.\nPush the thin probe in through the roof slot nearest the GPS, until its tip rests on the plastic rail beside the GPS. No printed plastic is nearer to R1.\nRecord for an hour, and note how much warmer than the room it gets. Add that to 80 °C, about the hottest that a parked car gets inside.\nThe result must stay well below your filament's softening temperature. If it doesn't, don't use the unit.",
    "show": [
     "hood"
    ]
@@ -1362,7 +1482,7 @@
   },
   {
    "title": "Slide the case onto its plate",
-   "note": "Hold the case {glass_plate.slide as length} higher than it will hang, press it flat to the plate, and slide it down until the latch clicks. Pull it toward you and up the glass: it must not move.\nTo take it off, hold the case, unplug the cables, press the latch's end away from the glass, slide the case up, and lift it off. Unhook the cord last.",
+   "note": "Hold the case {glass_plate.slide as length} higher than it will hang, press it flat to the plate, and slide it down until the latch clicks. Pull it toward you and up the glass: it must not move.\nThe barred opening that faces the glass is the outlet for the energy cells. Never cover it.\nTo take it off, hold the case, unplug the cables, press the latch's end away from the glass, slide the case up, and lift it off. Unhook the cord last.",
    "moves": [
     {
      "add": [
@@ -1394,7 +1514,7 @@
   },
   {
    "title": "Run the power cable down the middle",
-   "note": "Only if the manual or a dealer confirms that no airbag opens there. If not, have an installer run it behind the trim.\nKeep it flat, with a clip about every 15 cm, off the airbag covers and out of the driver's view. Never run it down a front pillar yourself. It shows as a thin line low in the front camera's picture.",
+   "note": "Only if the manual or a dealer confirms that no airbag opens there. If not, have an installer run it behind the trim.\nKeep it flat, with a clip about every 15 cm, off the airbag covers and out of the driver's view. Never run it down a front pillar yourself. It shows as a thin line low in the front camera's picture. Keep it away from the barred outlet.",
    "show": [
     "chassis"
    ]
@@ -1437,7 +1557,7 @@
   },
   {
    "title": "If it smells, smokes or swells",
-   "note": "Stop somewhere safe and switch off the engine. Pull the adapter out of the car's socket, and don't touch the unit. Get everyone out, stay away, and call the fire service if there is smoke.",
+   "note": "Stop somewhere safe and switch off the engine. Get everyone out, and call the fire service if there is smoke.\nKeep your face and hands away from the unit, above all from the barred outlet by the glass: hot gas may come out of it. Pull the adapter out of the car's socket only if you can do that without reaching past the unit.",
    "show": [
     "hood"
    ]
@@ -1508,6 +1628,8 @@
  ],
  "flexible": [
   "button_board",
-  "hinge_plate"
+  "hinge_plate",
+  "low_door",
+  "high_door"
  ]
 }

@@ -78,7 +78,7 @@ F1 to F3 and TF1 to TF3 don't reset. If one opens, find the cause before you rep
 
 Both circuits follow the TL431 datasheet's own examples (figures 9-7 and 9-8), with our own resistor values.
 
-Also needed: perfboard, a thick, short USB-A to USB-C cable rated for 3 A, and a 5 V / 3 A car USB adapter. **Measure the adapter first: it must give 5.25 V or less.** More than that wears the capacitors out in a hot car.
+Also needed: perfboard, a thick USB-A to USB-C cable rated for 3 A and no longer than the route needs, and a 5 V / 3 A car USB adapter, see [car adapter and cable](../parts-list.md#car-adapter-and-cable). **Measure the adapter first: it must give 5.25 V or less.** More than that wears the capacitors out in a hot car.
 
 Any 50 F, 3.0 V capacitor of similar quality will do, but buy both from the same batch. Vishay's MAL223051008E3 is another option. **Don't use 2.7 V parts:** the limiters can let a capacitor reach about 2.8 V.
 
@@ -102,6 +102,7 @@ Any 50 F, 3.0 V capacitor of similar quality will do, but buy both from the same
 | J1 GND, C2 minus, R3 other end, R5 other end, R6 other end, limiter 2 bottom, input protector GND, U1 GND, C3 minus, Pi pin 6 | GND |
 
 - **Solder F2 and F3 straight to the plus leg of each capacitor,** within about 20 mm, and sleeve them. The wire before a fuse has no protection.
+- **Cut all four capacitor legs to 3 mm first,** or to 1.5 mm if the can is longer than 41 mm, or the doors of the case won't close. Mark the plus legs before you cut. That is very short to solder, and too much heat can damage the capacitor or its vent. Kyocera's [limits](https://datasheets.kyocera-avx.com/AVX-SCC-3.0V.pdf) are an iron below 350 °C, less than 4 seconds, and never touching the can. Practise on the pieces you cut off.
 - **Hold TF1 against Q3's tab, TF2 against R1 and TF3 against U1,** each with a high-temperature clip or sleeve that touches no lead. Put D1 close to TF3. When you solder a cut-off, grip its lead with pliers between the joint and its body, or the heat can open it.
 - **Check the pin order of every transistor and reference** in the datasheet of the maker you bought from.
 - Use wire of at least 0.75 mm² for J1, VIN, BUS, BANK, MIDDLE, 5 V out and GND.
@@ -109,7 +110,7 @@ Any 50 F, 3.0 V capacitor of similar quality will do, but buy both from the same
 
 ## Expected performance
 
-Calculated for a 5.0 V input, 85 % converter efficiency and a pessimistic diode voltage drop. The load is an estimate: 5.3 W with everything running, 2.3 W with the cameras stopped.
+Calculated for a 5.0 V input, 85 % converter efficiency and a pessimistic diode voltage drop. The load is an estimate: 5.3 W (about 1.1 A) with everything running, 2.3 W with the cameras stopped. A Pi Zero 2 W on its own has been measured at [about 0.12 A idle, with peaks of about 0.62 A](https://www.cnx-software.com/2021/12/09/raspberry-pi-zero-2-w-power-consumption/) when it works hard, and each camera takes [up to 0.3 A](https://www.welectron.com/mediafiles/productimg/arducam/Amazon/B0200_2MP_Low_Light_USB2.0_Camera_Datasheet.pdf). If the whole unit takes only 0.6 A, the running time with everything on is about 36 s when new and 22 s in the worst case.
 
 | | New | Worst case: 10 % low and 30 % aged |
 |---|---|---|
@@ -118,7 +119,16 @@ Calculated for a 5.0 V input, 85 % converter efficiency and a pessimistic diode 
 | Charging from empty to 4.0 V | 3 min 45 s | 2 min 20 s |
 
 - **At 4.0 V** there are about 8 seconds with everything on, or 16 seconds if the cameras stop after 5 (new capacitors).
+- **A long, thin cable shortens this.** Every cable loses some voltage, so the capacitors charge less. For an adapter that gives 5.0 V, with the cameras stopped after 5 s (calculation, with [cable resistances measured by someone else](https://www.cs.auckland.ac.nz/~pgut001/pubs/usb_cable.html)):
+
+  | Cable | Voltage at the board while recording | New | Worst case |
+  |---|---|---|---|
+  | None (the figures above) | 5.0 V | 42 s | 24 s |
+  | Good 2 m cable, 0.13 Ω | 4.8 V | 35 s | 20 s |
+  | Poor 2 m cable, 0.34 Ω | 4.5 V | 23 s | 12 s |
+
 - **Short trips:** the capacitors empty while the car is parked, so there is little or no protection for the first few minutes of a drive. A power cut then can lose the last seconds of video.
+- **Smaller capacitors don't last long enough.** C1 and C2 are in series, so two of 50 F already act as one of 25 F. Two of 25 F would give about 17 s when new and 7 s in the worst case, with the cameras stopped after 5 s (calculation).
 - **More time:** two 100 F, 3.0 V capacitors double the running time and the charging time. They also hold twice the energy if something goes wrong, and the case doesn't fit them.
 
 **Protection levels,** with the tolerances of the parts:
@@ -169,7 +179,7 @@ Work on a surface that can't burn, wear eye protection, and keep the Pi disconne
 4. **Limiter 1:** join MIDDLE to GND with a test wire and switch on. BANK must stay between 2.65 and 2.85 V for 10 minutes.
 5. **Limiter 2:** switch off, move the wire so that it joins BANK to MIDDLE, and switch on. MIDDLE must stay between 2.65 and 2.85 V for 10 minutes. The 3.9 Ω resistors get hot.
 6. **Input protector:** switch off and **remove the test wire.** Limit the supply to 1 A and turn it up slowly from 5 V. Between 6.0 and 6.6 V, the voltage must suddenly fall to about 1 V. **Don't go above 6.7 V.** The signal wire must never go above 3.3 V. Switch off at once, which also resets it.
-7. **R1's cut-off:** join BANK to GND with the test wire. Set 5.0 V and 1.2 A, switch on, and stay with it for 30 minutes. **R1 gets hot enough to burn you and to melt plastic.** TF2 should open. If it does, fit a new one. If it doesn't, write down R1's temperature, the temperature 10 mm away from it, and the temperature 2 mm away from D3. The last two must stay well below your filament's softening temperature, even with 55 °C added for a hot car. Switch off, let it cool, and remove the wire and the spare capacitor.
+7. **R1's cut-off:** join BANK to GND with the test wire. Set 5.0 V and 1.2 A, switch on, and stay with it for 30 minutes. **R1 gets hot enough to burn you and to melt plastic.** TF2 should open. If it does, fit a new one. If it doesn't, write down R1's temperature, the temperature 10 mm away from it, and the temperature 4 mm away from D3. The last two must stay well below your filament's softening temperature, even with 55 °C added for a hot car. Switch off, let it cool, and remove the wire and the spare capacitor.
 
 **If any of these fails, don't fit C1 and C2.**
 
@@ -178,7 +188,7 @@ Work on a surface that can't burn, wear eye protection, and keep the Pi disconne
 8. Check their direction, then connect 5 V. Watch each one while it charges. Neither may go above 2.85 V.
 9. Put the 5 Ω resistor on the output, about 1 A. Unplug the input. The output must stay near 5 V, and the signal must drop below 0.5 V.
 10. Discharge both capacitors, as described below.
-11. Connect the Pi and repeat with both cameras recording. Measure the real load and running time.
+11. Connect the Pi and repeat with both cameras recording. Measure the real load and running time. Then repeat with the car adapter and the cable you will use in the car, and measure the voltage at J1 once the capacitors are charged. It should stay between 4.8 and 5.25 V.
 12. Let the capacitors run empty and watch the output. If it switches on and off repeatedly at the end, the design needs a voltage cut-off.
 13. Unplug and reconnect the power at random moments, at least 50 times. The Pi must always return to recording.
 14. After 10 minutes of charging and full load, measure R1, D1, U1 and the USB-C socket with the probe. **Don't feel them with your fingers.** The socket and its plug must not be hot.
@@ -201,10 +211,18 @@ Work on a surface that can't burn, wear eye protection, and keep the Pi disconne
 
 - **Never short the capacitors.** They can deliver well over 100 A for a moment, enough to melt a tool or burn you. Take off rings and watches.
 - **Keep R1, both 3.9 Ω resistors and Q3 at least 10 mm from plastic,** and D1, U1 and both D45H11 at least 5 mm. These distances are our judgement, so step 15 checks them.
-- **D3 sits only about 2 mm from plastic.** It stays cool in normal use. If both capacitors fail as short circuits, it can run about 32 °C hotter than the air around it, from about 0.4 W and the 80 °C/W in its [datasheet](https://www.st.com/resource/en/datasheet/1n5821.pdf). Step 7 creates that fault, so measure D3 there.
+- **D3 sits only about 4 mm from plastic.** It stays cool in normal use. If both capacitors fail as short circuits, it can run about 32 °C hotter than the air around it, from about 0.4 W and the 80 °C/W in its [datasheet](https://www.st.com/resource/en/datasheet/1n5821.pdf). Step 7 creates that fault, so measure D3 there.
 - **Insulate the whole board** before it goes into the case. The two D45H11 tabs must not touch each other.
 - **Use a good car adapter.** The input protector is a last resort. Don't connect this board to 12 V.
 - **If a capacitor bulges, leaks, smells or smokes,** disconnect the power and don't touch it. If its liquid gets on your skin, wash well with soap and water. If it gets in your eyes, rinse and get medical help at once.
+
+## Can the capacitors burst?
+
+Yes, if they are badly overheated or overcharged. In [one university study](https://ora.ox.ac.uk/objects/uuid:cc45ddb4-9c28-4ce6-953e-5d6790bebac7/files/sr781wj56s), 13 capacitors of 25 F and 3 V were abused on purpose. Some were heated until their surface passed about 125 to 150 °C, and others were charged at 4.2 A with no voltage limit. More than half burst, because their safety vents didn't release the gas in time. Smaller capacitors are therefore no substitute for the protection on this board.
+
+In the [maker's own tests](https://www.kyocera-avx.com/docs/techinfo/PulseSupercapacitors/Safety-of-Acetonitrile-Based-Supercapacitors.pdf), a charged capacitor didn't swell or vent when it was short-circuited, and one pierced by a nail simply stopped working.
+
+The case has an outlet that is meant to lead the gas towards the windscreen, away from people. It hasn't been tried with real gas. See [the gas outlet](../case/README.md#the-gas-outlet), and check where the vent is on your own capacitors before you print.
 
 ## Heat
 

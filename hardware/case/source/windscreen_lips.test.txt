@@ -20,9 +20,9 @@
  "partMaterial": "ASA",
  "partMade": {
   "formedBy": "",
-  "others": "drvouw2166136261:1m798,1t0rn,36xnc o5uho tntfp 0.0171 173000 0 40.5 -41.3 -50.7,5gjkq sz9jc ga9fg 0.106 1710000 0 0 10.6 -22.5,5jfcp,6gcxo 4nko4 tntfp 0.045 140000 0 -12 14.7 -27.5,7w25x vs9zp 7sonu 0.05 172000 52.6 39.5 1.8 -40.4,89s35,aejpe,aqusd 5ox7p 7sonu 0.032 70900 10.3 -54.5 19.4 -39.5,bzyrq,d19oa,f1lpl,ny4rz,q08ow,sipod,ta6bw 36805 tntfp 0.022 60800 0 10.6 21.1 -53,u4e30,ut9jg debiy tntfp 0.04 47100 0 43.7 -3.1 -21.3,uzgis zp6yv 7sonu 0.0527 177000 57 39.5 1.8 -40.4,v1hxi 35xju zwy62 0.0355 132000 0 0 -10 3.4,xxzzv,ydtvu,zidtq 7yqrj tntfp 0.0608 1120000 0 0 19.9 -38.5",
+  "others": "dkt1jns2166136261:07amp,1m798,1t0rn,36xnc o5uho tntfp 0.0171 173000 0 40.5 -41.3 -50.7,5gjkq izstd ga9fg 0.105 1710000 0 0 10.6 -22.5,5jfcp,6gcxo 4nko4 tntfp 0.045 140000 0 -12 14.7 -27.5,7w25x vs9zp 7sonu 0.05 172000 52.6 39.5 1.8 -40.4,89s35,aejpe,aqusd dalyc 7sonu 0.032 64500 11.1 -55.4 19.3 -41.7,bzyrq,d19oa,f1lpl,ny4rz,q08ow,sipod,ta6bw 36805 tntfp 0.022 60800 0 10.6 21.1 -53,u4e30,ut9jg debiy tntfp 0.04 47100 0 43.7 -3.1 -21.3,uzgis zp6yv 7sonu 0.0527 177000 57 39.5 1.8 -40.4,v1hxi 35xju zwy62 0.0355 132000 0 0 -10 3.4,xxzzv,ydtvu,zidtq t44g2 tntfp 0.0647 1120000 0 0 19.9 -38.5",
   "touchedWhenRun": [0.56,1,1,1,1,1,1,1],
-  "ranOn": "drvouw2166136261z 3351063399 744214427 [0,-0.5,0.866] 1910824966 1"
+  "ranOn": "dkt1jns2166136261z 3351063399 744214427 [0,-0.5,0.866] 1910824966 1"
  },
  "partBox": [
   [-63,-32,8.4],

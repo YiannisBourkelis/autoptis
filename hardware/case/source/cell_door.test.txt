@@ -1,0 +1,74 @@
+{
+ "title": "Cell door, gas push",
+ "format": "2.123",
+ "target": 2,
+ "body": "high_door",
+ "dependsOn": [
+  "chassis",
+  "high_cell"
+ ],
+ "partMaterial": "ASA",
+ "partMade": {
+  "formedBy": "",
+  "others": "dkt1jns2166136261:07amp,1m798,1t0rn,36xnc,5gjkq,5jfcp,6gcxo,7w25x,89s35,aejpe,aqusd u3daa qzbqp 0.032 29400 11.1 -0.7 -10.1 18.3,bzyrq,d19oa,f1lpl,ny4rz,q08ow,sipod,ta6bw,u4e30,ut9jg,uzgis,v1hxi,wummr,xxzzv,ydtvu,zidtq 531c5 ga9fg 0.0647 567000 0 -56.1 -7.8 20.4",
+  "touchedWhenRun": [1,1,1,1],
+  "ranOn": "dkt1jns2166136261z 4252039979 577207737 [0,1,0] 1705707357 5"
+ },
+ "partBox": [
+  [-10.5,-10.9,-2.2],
+  [10.5,10.5,1.8]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "seconds": 0,
+ "allowances": [
+  {
+   "name": "hot car, 80 °C",
+   "strength": 0.5,
+   "stiffness": 0.6
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Two screws",
+   "faces": [
+    "screws hole [0,0,-1] from [-9.45,7.15,-1.4] to [-7.15,9.45,0] 0t7z-m3x4-191-djfl-@p8lg",
+    "screws hole [0,0,-1] from [7.15,7.15,-1.4] to [9.45,9.45,0] 0t7z-s0yb-191-bmu2-@qtuz"
+   ]
+  },
+  {
+   "name": "Left foot in its pocket",
+   "faces": [
+    "plate flat [0,0,-1] from [-10.5,-10.9,-2.2] to [10.5,10.5,-2.2] 0t7z-lpm3-91-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [-10,-4],
+    "y": [-10.9,-9.7]
+   }
+  },
+  {
+   "name": "Right foot in its pocket",
+   "faces": [
+    "plate flat [0,0,-1] from [-10.5,-10.9,-2.2] to [10.5,10.5,-2.2] 0t7z-lpm3-91-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [4,10],
+    "y": [-10.9,-9.7]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Cell pushed back",
+   "faces": [
+    "ring flat [0,0,1] from [-9.02,1.8,1.8] to [-3.3,8.59,1.8] 0t7z-nq4e-31-7yx1-5vpk-@ou4s",
+    "ring flat [0,0,1] from [3.3,1.8,1.8] to [9.02,8.59,1.8] 0t7z-xghk-31-l9dy-5vpk-@ou4s",
+    "ring flat [0,0,1] from [-7.85,-9.2,1.8] to [7.85,-4.8,1.8] 0t7z-rmna-35-l9dy-7yx1-@ou4s"
+   ],
+   "newtons": [0,0,-60],
+   "supports": false
+  }
+ ]
+}

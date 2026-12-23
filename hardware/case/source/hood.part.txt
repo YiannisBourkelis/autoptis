@@ -26,6 +26,7 @@ part "Hood" {
   param tilt_out: length = 38 in 38..42 "Front camera tilt axis, ahead of the middle"
   param lip: length = 9 in 9..12 "Front camera collar, ahead of the tilt axis"
 
+  let side_pocket = 0.6
   let half_w = w / 2
   let half_d = d / 2
   let rise = tan(slope)
@@ -73,9 +74,9 @@ part "Hood" {
   collar_room = cut(collar_room_view, depth: visor_w + 2)
   // Corner blocks at the driver's side that take two chassis screws from below
   let post_x = in_x - 3.5
-  let post_back = -in_y + 4.5
+  let post_back = -in_y + 3
   sketch post_plan on xy(floor_t) {
-    back_left = polygon([[-in_x - 1, -in_y - 1], [-in_x + 7.4, -in_y - 1], [-in_x + 7.4, post_back + 4], [-in_x - 1, post_back + 4]])
+    back_left = polygon([[-in_x - 1, -in_y - 1], [-in_x + 7.4, -in_y - 1], [-in_x + 7.4, post_back + 3.4], [-in_x - 1, post_back + 3.4]])
     all = back_left + mirror(back_left, across: y)
   }
   posts = extrude(post_plan, 6.4)
@@ -145,11 +146,14 @@ part "Hood" {
     slots = repeat(slot(from: [0, vent_mid - 10.7], to: [0, vent_mid + 10.7], width: 3), at: row(from: [-14, 0], to: [14, 0], count: 6))
   }
   roof_vents = cut(vent_plan, depth: 45)
-  // Side openings let cooler air in low down
+  // Side openings let cooler air in low down. Only on the right: the energy cells are behind the left side, so it stays solid
   sketch side_vent_view on yz {
     slots = repeat(slot(from: [-14, 0], to: [12, 0], width: 3), at: [[0, 19], [0, 25], [0, 31]])
   }
-  side_vents = cut(side_vent_view)
+  side_vents = cut(side_vent_view, depth: 8, from: -half_w - 3)
+  // A shallow pocket in the left side, open at the bottom, makes room for the wall of the energy cells' bay
+  sketch side_pocket_view on yz { pocket = rect(80, 60, center: [-18.7 + 40, 45 - 30]) }
+  side_room = cut(side_pocket_view, depth: side_pocket + 0.2, from: in_x - 0.2)
 
   // Rails under the top: the GPS receiver slides in from the windscreen side
   // rough: 38 x 49 x 16 is the maker's outline; its corner shape and cable exit aren't in the drawing
@@ -179,7 +183,8 @@ part "Hood" {
   // Posts for the 60 x 40 button board
   // rough: the hole pattern of 4 x 6 cm perfboard varies by maker
   sketch board_posts on xz(in_y) {
-    posts = repeat(circle(d: 6), at: [[-62, 25.5], [-6, 25.5], [-62, 61.5], [-6, 61.5]])
+    // Flat below, where the door of the lower energy cell stands
+    posts = repeat(circle(d: 6), at: [[-62, 25.5], [-6, 25.5], [-62, 61.5], [-6, 61.5]]) - rect(20, 10, center: [-62, 18.5])
   }
   button_board_posts = extrude(board_posts, 10, down: true)
   button_board_screws = hole(button_board_posts.end, at: [[-62, 0, 25.5], [-6, 0, 25.5], [-62, 0, 61.5], [-6, 0, 61.5]], d: 1.7, depth: 8)
@@ -254,13 +259,13 @@ part "Hood" {
   sketch hook_view on yz {
     hook = polygon([[hook_y - 0.8, top_at(hook_y) - skin + 1], [hook_y + 0.8, top_at(hook_y) - skin + 1], [hook_y + 0.8, top_at(hook_y) - skin - 3.3], [hook_y - 0.8, top_at(hook_y) - skin - 3.3]])
   }
-  left_hook = extrude(hook_view, 19.4, from: -60.2)
+  left_hook = extrude(hook_view, 23.4, from: -64.2)
   right_hook = extrude(hook_view, 15.4, from: 3)
   // Slanted feet at their ends, past the grooves, so that the tongues print as short bridges and don't sag
   sketch hook_foot_view on yz {
     foot = polygon([[hook_y, top_at(hook_y) - skin - 3.3], [hook_y - 0.8, top_at(hook_y) - skin - 3.3], [hook_y - 7.8, top_at(hook_y) - skin + 3.7], [hook_y, top_at(hook_y) - skin + 1]])
   }
-  hook_foot_a = extrude(hook_foot_view, 3, from: -60.2)
+  hook_foot_a = extrude(hook_foot_view, 3, from: -64.2)
   hook_foot_b = extrude(hook_foot_view, 3, from: -43.8)
   hook_foot_c = extrude(hook_foot_view, 2.9, from: 3)
   hook_foot_d = extrude(hook_foot_view, 2.6, from: 15.8)

@@ -1,0 +1,90 @@
+{
+ "title": "Cell stops, gas push",
+ "format": "2.123",
+ "target": 2,
+ "body": "chassis",
+ "dependsOn": [
+  "hood",
+  "high_cell"
+ ],
+ "partMaterial": "ASA",
+ "partMade": {
+  "formedBy": "",
+  "others": "dkt1jns2166136261:07amp,1m798,1t0rn,36xnc,5gjkq 6x8ih dfjuj 0.105 918000 0 0 5.9 43.6,5jfcp,6gcxo,7w25x,89s35,aejpe,aqusd r39da wpdii 0.032 29400 11.1 -55.4 3.8 22.7,bzyrq,d19oa,f1lpl,ny4rz,q08ow,sipod,ta6bw,u4e30,ut9jg,uzgis,v1hxi,wummr,xxzzv,ydtvu",
+  "touchedWhenRun": [1,0,1,1,1,1],
+  "ranOn": "dkt1jns2166136261z 71047250 1446444465 [0,0,1] 2898053484 57"
+ },
+ "partBox": [
+  [-69,-35,0],
+  [69,47,50.09]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "allowances": [
+  {
+   "name": "hot car, 80 °C",
+   "strength": 0.5,
+   "stiffness": 0.6
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Side screws",
+   "faces": [
+    "left_insert hole [1,0,0] from [-66.7,25,7.5] to [-60.3,29,11.5] 0t7z-lpm3-314-@98lk",
+    "right_insert hole [1,0,0] from [59.7,25,7.5] to [66.1,29,11.5] 0t7z-lpm3-314-@nhwb"
+   ]
+  },
+  {
+   "name": "Back screws",
+   "faces": [
+    "hood_screws hole [0,0,-1] from [-66.09,-32.2,0] to [-59.7,-25.81,1.4] 0t7z-lbb2-69-nscm-l91t-@vw36",
+    "hood_screws hole [0,0,-1] from [59.71,-32.2,0] to [66.1,-25.81,1.4] 0t7z-em1k-69-l91t-nscm-@x90d"
+   ]
+  },
+  {
+   "name": "Hood's left tongue in the groove",
+   "faces": [
+    "left_ledge flat [0,1,0] from [-60.7,28.1,44.34] to [-44.3,28.1,46.44] 0t7z-lpm3-100-@2zda"
+   ],
+   "rests": true,
+   "between": {
+    "z": [44.5,46.44]
+   }
+  },
+  {
+   "name": "Hood's right tongue in the groove",
+   "faces": [
+    "right_ledge flat [0,1,0] from [6.3,28.1,43.84] to [15.5,28.1,46.44] 0t7z-lpm3-100-@l8s1"
+   ],
+   "rests": true,
+   "between": {
+    "z": [44.5,46.44]
+   }
+  },
+  {
+   "name": "Hood's lower edge on the floor",
+   "faces": [
+    "low_duct flat [0,0,1] from [-69,-35,3] to [69,32.9,3] 0t7z-s0yb-79-e5u5-@i4r0"
+   ],
+   "rests": true,
+   "between": {
+    "y": [-35,-32.2]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Cell pushed forward",
+   "faces": [
+    "high_stops flat [0,-1,0] from [-65.7,29.9,29.8] to [-63.19,29.9,35.8] 0t7z-b0ih-85-z22x-2rwt-@4sbc",
+    "high_stops flat [0,-1,0] from [-49.01,29.9,29.8] to [-46.5,29.9,35.8] 0t7z-dqwo-85-z22x-2rwt-@4sbc",
+    "high_stops flat [0,-1,0] from [-59.1,29.9,23.2] to [-53.1,29.9,25.71] 0t7z-r8c9-85-h21u-gbyd-@4sbc",
+    "high_stops flat [0,-1,0] from [-59.16,29.9,39.89] to [-53.04,29.9,42.4] 0t7z-dho8-76-h21u-gbyd-@338o"
+   ],
+   "newtons": [0,60,0],
+   "supports": false
+  }
+ ]
+}

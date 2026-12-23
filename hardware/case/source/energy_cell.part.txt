@@ -5,11 +5,12 @@ part "Energy cell" {
   color "#5c6f8f"
   bought
   designation "Kyocera AVX SCCV40E506SRB, 50 F 3.0 V"
+  param legs: length = 6 in 3..7 "Length of the two legs. They are cut to 3 for this case"
   sketch can_plan on xy { outline = circle(d: 18.5) }
   can = extrude(can_plan, 40)
   rim = fillet(edges(can), 1)
   sketch leads_plan on xy { leads = circle(d: 0.8, center: [-3.75, 0]) + circle(d: 0.8, center: [3.75, 0]) }
-  leads = extrude(leads_plan, 6, down: true)
+  leads = extrude(leads_plan, legs, down: true)
   color leads "#c9ccd0"
-  frame lead_end = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame lead_end = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,0 +1,31 @@
+partdown 2
+part "Cell door" {
+  // Closes the driver's end of an energy cell's bay. Both cells use the same door.
+  // Its ring presses only on the metal rim of the cell, so the rubber plug stays free
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#6b7076"
+  made by print(walls: 4, infill: 100, supports: false)
+  or made by print(walls: 4, infill: 100, supports: false), material "PETG", warning "Winter tests only: PETG softens at about 75 degrees C"
+  param t: length = 2.2 in 1.6..2.6 "Thickness"
+  param ring_h: length = 1.8 in 1..3 "Height of the ring. It stops 0.2 before the longest cell that the maker allows"
+  let bore_r = 9.6
+  let edge = bore_r + 0.9
+  // The origin is the middle of the bore, on the face toward the cell
+  sketch plate_plan on xy(-t) {
+    plate = rect(2 * edge, bore_r + edge, center: [0, (edge - bore_r) / 2], corner: [0, 0, 1.2, 1.2])
+    feet = repeat(rect(6.5, 1.8), at: [[-7.25, -bore_r - 0.4], [7.25, -bore_r - 0.4]])
+    outline = plate + feet
+  }
+  plate = extrude(plate_plan, t)
+  // The door goes in tilted, feet first. This bevel lets it swing up without catching on the floor
+  bevel = chamfer(edges(near: [0, -bore_r, -t]), 0.6)
+  // Open at the top and at both sides, where the wires leave
+  sketch ring_plan on xy(-0.2) {
+    ring = circle(r: 9.2) - circle(r: 7.7) - rect(6.6, 6, center: [0, 9]) - rect(30, 6.6, center: [0, -1.5])
+  }
+  ring = extrude(ring_plan, ring_h + 0.2)
+  frame driver_side = place(origin: [0, 0, -t], z: [0, 0, -1], x: [1, 0, 0])
+  screws = hole(driver_side, at: [[-8.3, -8.3], [8.3, -8.3]], d: 2.3, countersink_d: 3.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -t], z: [0, 0, -1])
+}

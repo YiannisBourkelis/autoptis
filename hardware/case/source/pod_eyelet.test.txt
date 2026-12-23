@@ -10,8 +10,8 @@
  "partMaterial": "ASA",
  "partMade": {
   "formedBy": "",
-  "others": "drvouw2166136261:1m798,1t0rn,5gjkq,5jfcp,6gcxo,7w25x 5i0fq 6vwh8 0.05 91300 52.6 -1 24.4 -7.5,89s35,aejpe,aqusd,bzyrq,d19oa,f1lpl,ny4rz,q08ow,sipod,ta6bw,u4e30,ut9jg,uzgis 30oey yab2p 0.0527 90200 57 -1 24.4 -7.5,v1hxi,wummr,xxzzv,ydtvu,zidtq",
-  "ranOn": "drvouw2166136261z 645171937 3629257787 [0,0,1] 2847154781 1"
+  "others": "dkt1jns2166136261:07amp,1m798,1t0rn,5gjkq,5jfcp,6gcxo,7w25x 5i0fq 6vwh8 0.05 91300 52.6 -1 24.4 -7.5,89s35,aejpe,aqusd,bzyrq,d19oa,f1lpl,ny4rz,q08ow,sipod,ta6bw,u4e30,ut9jg,uzgis 30oey yab2p 0.0527 90200 57 -1 24.4 -7.5,v1hxi,wummr,xxzzv,ydtvu,zidtq",
+  "ranOn": "dkt1jns2166136261z 645171937 3629257787 [0,0,1] 2847154781 1"
  },
  "partBox": [
   [-25,-33.2,-23],

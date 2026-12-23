@@ -13,9 +13,9 @@
  "partMaterial": "ASA",
  "partMade": {
   "formedBy": "",
-  "others": "drvouw2166136261:1m798,1t0rn,36xnc wnno1 tntfp 0.0171 84900 0 40.5 -53.1 45.1,5jfcp,6gcxo u6ock ze1e2 0.045 65900 0 -12 7 37.3,7w25x,89s35,aejpe,aqusd,bzyrq,d19oa,f1lpl,ny4rz,q08ow,sipod,ta6bw,u4e30,ut9jg,uzgis g421x 82xcn 0.0527 90200 57 39.5 -10.6 32.5,v1hxi,wummr,xxzzv,ydtvu,zidtq mbybp lpmcc 0.0608 567000 0 0 6 25",
+  "others": "dkt1jns2166136261:07amp,1m798,1t0rn,36xnc wnno1 tntfp 0.0171 84900 0 40.5 -53.1 45.1,5jfcp,6gcxo u6ock ze1e2 0.045 65900 0 -12 7 37.3,7w25x,89s35,aejpe,aqusd,bzyrq,d19oa,f1lpl,ny4rz,q08ow,sipod,ta6bw,u4e30,ut9jg,uzgis g421x 82xcn 0.0527 90200 57 39.5 -10.6 32.5,v1hxi,wummr,xxzzv,ydtvu,zidtq wyh2m lpmcc 0.0647 567000 0 0 6 25",
   "touchedWhenRun": [1,1,1,1,1,1,0,0,0,1,1,1,1,0.68],
-  "ranOn": "drvouw2166136261z 1280419767 2673600362 [0,0,1] 4149310268 31"
+  "ranOn": "dkt1jns2166136261z 4221975323 2673600362 [0,0,1] 1110956116 6"
  },
  "partBox": [
   [-69,-35,3],
@@ -35,19 +35,19 @@
   {
    "name": "Left back screw",
    "faces": [
-    "insert_holes hole [0,0,1] from [-64.9,-29.5,3] to [-60.9,-25.5,9.4] 0t7z-m3x4-314-uz5u-@90eo"
+    "insert_holes hole [0,0,1] from [-64.9,-31,3] to [-60.9,-27,9.4] 0t7z-m3x4-314-l91t-@90eo"
    ]
   },
   {
    "name": "Right back screw",
    "faces": [
-    "insert_holes hole [0,0,1] from [60.9,-29.5,3] to [64.9,-25.5,9.4] 0t7z-s0yb-314-orvx-@iehz"
+    "insert_holes hole [0,0,1] from [60.9,-31,3] to [64.9,-27,9.4] 0t7z-s0yb-314-nscm-@iehz"
    ]
   },
   {
    "name": "Left side screw",
    "faces": [
-    "left_side_hole hole [1,0,0] from [-69,25.3,7.8] to [-66.4,28.7,11.2] 0t7z-lpm3-240-@w2f1"
+    "left_side_hole hole [1,0,0] from [-69,25.3,7.8] to [-67,28.7,11.2] 0t7z-lpm3-185-@w2f1"
    ]
   },
   {
@@ -59,7 +59,7 @@
   {
    "name": "Left side, pressed on its block",
    "faces": [
-    "hollow flat [1,0,0] from [-66.4,-32,3] to [-66.4,32,62.21] 0t7z-lpm3-72-@aerq"
+    "side_room flat [1,0,0] from [-67,-18.7,3] to [-67,32,45] 0t7z-lpm3-100-@wlps"
    ],
    "between": {
     "y": [23,31],
@@ -69,7 +69,7 @@
   {
    "name": "Right side, pressed on its block",
    "faces": [
-    "hollow flat [-1,0,0] from [66.4,-32,3] to [66.4,32,62.21] 0t7z-lpm3-69-@alv0"
+    "hollow flat [-1,0,0] from [66.4,-32,3] to [66.4,32,62.21] 0t7z-lpm3-70-@alv0"
    ],
    "between": {
     "y": [23,31],
