@@ -1,0 +1,47 @@
+{
+ "title": "Cord anchor, fall",
+ "format": "2.123",
+ "target": 2,
+ "body": "cord_anchor",
+ "dependsOn": [
+  "hood"
+ ],
+ "partMaterial": "ASA",
+ "partMade": {
+  "formedBy": "",
+  "others": "drvouw2166136261:1m798,1t0rn,36xnc,5gjkq pyxrj tntfp 0.106 1710000 0 0 -88.6 39.5,5jfcp,6gcxo,7w25x,89s35,aejpe,aqusd,bzyrq,d19oa,f1lpl,ny4rz,q08ow,sipod,ta6bw,u4e30,ut9jg,uzgis,v1hxi,wummr,xxzzv,ydtvu,zidtq",
+  "ranOn": "drvouw2166136261z 2458229894 1971637170 [0,0.5,-0.866] 2886025367 1"
+ },
+ "partBox": [
+  [-30,-27.5,0],
+  [30,27.5,18.6]
+ ],
+ "partUp": [0,0.5,-0.866],
+ "down": [0,0.5,0.87],
+ "seconds": 0,
+ "allowances": [
+  {
+   "name": "hot car, 80 °C",
+   "strength": 0.5,
+   "stiffness": 0.6
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Foam tape",
+   "faces": [
+    "plate flat [0,0,-1] from [-30,-27.5,0] to [30,27.5,0] 0t7z-lpm3-98-@cva5"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Safety cord",
+   "faces": [
+    "eye hole [-1,0,0] from [-7,-3.5,4.6] to [7,3.49,11.59] 0t7z-lpm3-242-@xqey"
+   ],
+   "newtons": [65,150,141],
+   "supports": false
+  }
+ ]
+}

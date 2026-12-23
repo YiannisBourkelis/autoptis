@@ -1,0 +1,82 @@
+partdown 2
+part "Quick-release hinge plate" {
+  // Stays screwed to the case, so the glass angle stays set when the case comes off.
+  // Its four tabs slide down behind the windscreen plate's lips, and a thumb latch locks it there.
+  // The hinge pin line is this part's origin, +Y points down the glass and +Z into it
+  use glass = part("glass_plate.part")
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#7d828a"
+  made by print(walls: 5, infill: 100, supports: false)
+  or made by print(walls: 5, infill: 100, supports: false), material "PETG", warning "Winter tests only: PETG softens at about 75 degrees C"
+
+  param thick: length = 5 in 4.4..6 "Thickness"
+  param ear_t: length = 11 in 10..11.2 "Ear thickness, 0.4 less than the room in the case's forks"
+  param play: length = 0.12 in 0.05..0.3 "Gap beside the wedge, each side"
+  param latch_t: length = 4 in 2.8..4.2 "Latch thickness"
+  let ear_out = 40.3
+  let face_z = glass.stand - 0.15
+  let under_z = face_z - thick
+  let pad_z = under_z - 3
+  let top_y = glass.high[0] + 1.2
+  let wedge_at = formula(y, is: glass.half_mid - y * tan(glass.wedge) - play)
+
+  // Tabs at the lips, and narrow places between them that let the lips through
+  sketch plate_plan on xy(face_z) {
+    right = polygon([[0, top_y], [wedge_at(top_y), top_y], [wedge_at(glass.high[1]), glass.high[1]], [45.3, glass.high[1]], [45.3, 1], [43.4, 1], [43.4, glass.low[0] + 0.5], [wedge_at(glass.low[0] + 0.5), glass.low[0] + 0.5], [wedge_at(18), 18], [40.8, 18], [40.8, 19.4], [16, 19.4], [12, 21.8], [0, 21.8]])
+    outline = right + mirror(right, across: y)
+  }
+  plate = extrude(plate_plan, thick, down: true)
+  soft_tips = fillet(edges(near: [wedge_at(top_y), top_y, face_z - 2]) + edges(near: [-wedge_at(top_y), top_y, face_z - 2]) + edges(near: [wedge_at(18), 18, face_z - 2]) + edges(near: [-wedge_at(18), 18, face_z - 2]), 2)
+  // The tabs' lower sides lean at 45 degrees, like the lips. Their upper corners clear the rounded roots of the lips
+  let bevel = thick - glass.blunt + 0.25
+  tab_bevels = chamfer(edges(near: [wedge_at(-20), -20, under_z]) + edges(near: [-wedge_at(-20), -20, under_z]) + edges(near: [wedge_at(9), 9, under_z]) + edges(near: [-wedge_at(9), 9, under_z]), bevel, run_on: false)
+  dull_tabs = chamfer(edges(near: [wedge_at(-20), -20, face_z]) + edges(near: [-wedge_at(-20), -20, face_z]) + edges(near: [wedge_at(9), 9, face_z]) + edges(near: [-wedge_at(9), 9, face_z]), 1.3, run_on: false)
+  // Thicker beside the ears. These pads pass under the lips.
+  // why: at 4.4 all over, the ears' roots gave way in the 20 g estimate
+  sketch pad_view on yz { pad = polygon([[top_y, under_z + 0.1], [top_y, pad_z], [-12, pad_z], [-1, under_z - 0.2], [-1, under_z + 0.1]]) }
+  right_pad = extrude(pad_view, 22.3, from: 18)
+  left_pad = extrude(pad_view, 22.3, from: -40.3)
+
+  sketch ear_view on yz {
+    disc = circle(d: 14)
+    root = polygon([[-25, under_z + 0.3], [19, under_z + 0.3], [19, under_z - 1.6], [6, -3.6], [-6, -3.6], [-25, pad_z - 2.2]])
+    outline = disc + root
+  }
+  left_ear = extrude(ear_view, ear_t, from: -ear_out)
+  right_ear = extrude(ear_view, ear_t, from: ear_out - ear_t)
+  // Wide roots, because hard braking and a crash pull hardest there
+  ear_roots = fillet(edges(plate + left_pad, left_ear, concave) + edges(plate + right_pad, right_ear, concave), 3)
+  soft_ears = fillet(edges(left_ear.start + left_ear.end, left_ear.sides) + edges(right_ear.start + right_ear.end, right_ear.sides), 1.5)
+  frame pin_line = place(origin: [ear_out, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  pin_holes = hole(pin_line, at: [0, 0], d: 5.3)
+
+  // The latch: a long finger in the plate. Press its end away from the glass to free the catch
+  let root_y = 13.5
+  sketch latch_gaps on xy(face_z) { gaps = slot(from: [-14.6, -40], to: [-14.6, root_y], width: 1.6) + slot(from: [14.6, -40], to: [14.6, root_y], width: 1.6) }
+  latch_sides = cut(latch_gaps, depth: thick)
+  sketch latch_thin_view on yz(14.7) { away = polygon([[-40, under_z - 1], [root_y, under_z - 1], [root_y, under_z], [root_y - 3, face_z - latch_t], [-40, face_z - latch_t]]) }
+  latch_thin = cut(latch_thin_view, depth: 29.4)
+  // The catch goes through the lower opening on the way in, lifts the bar, and drops into the upper one
+  sketch latch_windows on xy(face_z) {
+    lower = rect(12.6, 11, center: [0, -0.5], corner: 1.5)
+    upper = rect(12.6, 10, center: [0, glass.catch_y + 1 - 5], corner: [1.5, 1.5, 0.4, 0.4])
+  }
+  latch_openings = cut(latch_windows, depth: thick)
+  // The end bends away from the glass at 45 degrees, so that a fingertip fits behind it. It prints without supports
+  let bend_y = -32
+  let end_y = -41
+  let end_z = face_z - (bend_y - end_y)
+  sketch thumb_view on yz {
+    slope = polygon([[-25, face_z], [bend_y, face_z], [end_y, end_z], [end_y + 4.2, end_z], [bend_y - latch_t + 4.2, face_z - latch_t], [-25, face_z - latch_t]])
+    bead = circle(d: 6, center: [end_y + 2.12, end_z - 2.12])
+    outline = slope + bead
+  }
+  thumb = extrude(thumb_view, 27.6, both: true)
+  soft_thumb = fillet(edges(thumb.start + thumb.end, thumb.sides), 1.2)
+
+  frame pin = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame right_out = place(origin: [ear_out, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame left_out = place(origin: [-ear_out, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame slide_line = place(origin: [0, 0, glass.stand], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.start, at: [0, 0])
+}

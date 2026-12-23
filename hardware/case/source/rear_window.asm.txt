@@ -1,0 +1,28 @@
+partdown 2
+assembly "Rear camera at the back window" {
+  // The same camera pod, hung on the back window's mount
+  use rear_mount = part("rear_mount.part")
+  use rear_glass_plate = part("rear_glass_plate.part")
+  use rear_cord_anchor = part("cord_anchor.part", plate_w: 40, plate_l: 34)
+  use hinge_screw = part("screw_m5.part", length: 30)
+  use hinge_nut = part("nut_m5.part")
+  use pod_shell = part("pod_shell.part")
+  use pod_lid = part("pod_lid.part")
+  use rear_head = part("camera_head.part")
+  use rear_tilt_screw_left = part("screw_m3.part")
+  use rear_tilt_screw_right = part("screw_m3.part")
+  use rear_camera = part("camera.part")
+  use pod_studs = part("screw_m3.part", copies: 4)
+  joint rear_glass_angle = revolute(rear_mount.pin, rear_glass_plate.pin, limit: 20 deg..90 deg, at: 38 deg, same_way: true)
+  joint rear_cord_anchor_on = fixed(rear_glass_plate.anchor_place, rear_cord_anchor.seat, same_way: true)
+  joint hinge_screw_in = fixed(rear_glass_plate.left_out, hinge_screw.under_head)
+  joint hinge_nut_in = fixed(rear_glass_plate.nut_seat, hinge_nut.seat)
+  joint unhook = prismatic(rear_mount.seat, pod_lid.seat, limit: 0..9, same_way: true)
+  joint pod_shell_on = fixed(pod_lid.seat, pod_shell.seat, same_way: true)
+  // Up is positive. It turns in the pod, so it works on the unit and at the back window
+  joint rear_tilt = revolute(pod_shell.tilt_axis, rear_head.axis, limit: -15 deg..15 deg, at: 0 deg, same_way: true)
+  joint rear_camera_on = fixed(rear_head.cam_seat, rear_camera.front)
+  joint rear_tilt_screw_left_in = fixed(pod_shell.left_screw_seat, rear_tilt_screw_left.under_head)
+  joint rear_tilt_screw_right_in = fixed(pod_shell.right_screw_seat, rear_tilt_screw_right.under_head)
+  joint pod_studs_in = fixed(pod_lid.stud_seats, pod_studs.hang)
+}

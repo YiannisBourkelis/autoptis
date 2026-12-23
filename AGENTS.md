@@ -8,14 +8,24 @@ Autoptis is an open source dashcam built from scratch, both hardware and softwar
 
 ## Current state
 
-Early planning. There is no code, schematic or parts list yet, and nothing to build, test or lint.
+Early planning. There is no code yet, and nothing to build, test or lint. Proposed parts are in [hardware/parts-list.md](hardware/parts-list.md), an untested power board design is in [hardware/power-board/](hardware/power-board/README.md), an untested 3D-printed case is in [hardware/case/](hardware/case/README.md), and the airbag and mounting precautions are in [hardware/placement-guide.md](hardware/placement-guide.md).
+
+Decided for the first prototype:
+
+- One windscreen unit in a 3D-printed case, holding both cameras. The rear camera must be removable, so it can go at the back of the car on a long USB cable
+- Two USB cameras, 1080p
+- Linux
+- Power may only be present while the engine is on, so a supercapacitor must carry every shutdown
+- 10-minute loop by default
+- GPS for the correct date and time
+- Must work without internet
 
 These are **not decided yet**. Ask the owner instead of assuming an answer:
 
-- Board or chip
-- Camera sensor
-- Operating system or firmware base, and programming language
-- Feature list, target price and target user
+- Board
+- Camera model
+- Linux distribution and programming language
+- Final feature list, target price and target user
 
 When one is decided, record it here and remove it from this list. When the first build, test or lint command exists, add it here with the exact command to run.
 

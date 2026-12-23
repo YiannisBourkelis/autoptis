@@ -1,0 +1,23 @@
+partdown 2
+part "Pod lid" {
+  use shell = part("pod_shell.part")
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#c9ccc8"
+  made by print(walls: 4, infill: 40, supports: true)
+  or made by print(walls: 4, infill: 40, supports: true), material "PETG", warning "Winter tests only: PETG softens at about 75 degrees C"
+
+  sketch lid_plan on xz(shell.gap) { outline = rect(shell.pod_w, shell.pod_h, corner: shell.corner) }
+  lid = extrude(lid_plan, shell.lid_t)
+  // Pads behind the lid, deep enough for M3 heat-set inserts. Their screw heads hang in the hood's keyholes
+  let studs = [[-13, 0, 1], [13, 0, 1], [-13, 0, -15], [13, 0, -15]]
+  sketch pad_plan on xz(shell.gap + shell.lid_t - 0.2) { pads = repeat(circle(d: 8), at: [[-13, 1], [13, 1], [-13, -15], [13, -15]]) }
+  pads = extrude(pad_plan, 3.6)
+  insert_holes = hole(lid.start, at: studs, d: 4, depth: 6)
+  // A small bump that clicks into the hood's latch finger
+  sketch bump_plan on xz(shell.gap) { bump = circle(d: 3.8, center: [0, 1]) }
+  bump = extrude(bump_plan, 1.15, down: true, draft: 38 deg)
+  lid_screws = hole(lid.start, at: [[-shell.pod_w / 2 + 2.3, 0, -12], [shell.pod_w / 2 - 2.3, 0, -12], [-shell.pod_w / 2 + 2.3, 0, 12], [shell.pod_w / 2 - 2.3, 0, 12]], d: 2.3, countersink_d: 4.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame stud_seats = axis(insert_holes, at: lid.start)
+  frame print_bed = place(pads.end, at: [0, 0])
+}

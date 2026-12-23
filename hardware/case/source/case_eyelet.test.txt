@@ -1,0 +1,151 @@
+{
+ "title": "Cord eyelets, fall",
+ "format": "2.123",
+ "target": 2,
+ "body": "hood",
+ "dependsOn": [
+  "chassis",
+  "pod_shell",
+  "front_head",
+  "rear_head",
+  "power_board"
+ ],
+ "partMaterial": "ASA",
+ "partMade": {
+  "formedBy": "",
+  "others": "drvouw2166136261:1m798,1t0rn,36xnc wnno1 tntfp 0.0171 84900 0 40.5 -53.1 45.1,5jfcp,6gcxo u6ock ze1e2 0.045 65900 0 -12 7 37.3,7w25x,89s35,aejpe,aqusd,bzyrq,d19oa,f1lpl,ny4rz,q08ow,sipod,ta6bw,u4e30,ut9jg,uzgis g421x 82xcn 0.0527 90200 57 39.5 -10.6 32.5,v1hxi,wummr,xxzzv,ydtvu,zidtq mbybp lpmcc 0.0608 567000 0 0 6 25",
+  "touchedWhenRun": [1,1,1,1,1,1,0,0,0,1,1,1,1,0.68],
+  "ranOn": "drvouw2166136261z 1280419767 2673600362 [0,0,1] 4149310268 31"
+ },
+ "partBox": [
+  [-69,-35,3],
+  [69,46.87,84.29]
+ ],
+ "partUp": [0,0,1],
+ "down": [0.15,0.4,-0.9],
+ "seconds": 0,
+ "allowances": [
+  {
+   "name": "hot car, 80 °C",
+   "strength": 0.5,
+   "stiffness": 0.6
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Left back screw",
+   "faces": [
+    "insert_holes hole [0,0,1] from [-64.9,-29.5,3] to [-60.9,-25.5,9.4] 0t7z-m3x4-314-uz5u-@90eo"
+   ]
+  },
+  {
+   "name": "Right back screw",
+   "faces": [
+    "insert_holes hole [0,0,1] from [60.9,-29.5,3] to [64.9,-25.5,9.4] 0t7z-s0yb-314-orvx-@iehz"
+   ]
+  },
+  {
+   "name": "Left side screw",
+   "faces": [
+    "left_side_hole hole [1,0,0] from [-69,25.3,7.8] to [-66.4,28.7,11.2] 0t7z-lpm3-240-@w2f1"
+   ]
+  },
+  {
+   "name": "Right side screw",
+   "faces": [
+    "right_side_hole hole [1,0,0] from [66.4,25.3,7.8] to [69,28.7,11.2] 0t7z-lpm3-240-@qhf8"
+   ]
+  },
+  {
+   "name": "Left side, pressed on its block",
+   "faces": [
+    "hollow flat [1,0,0] from [-66.4,-32,3] to [-66.4,32,62.21] 0t7z-lpm3-72-@aerq"
+   ],
+   "between": {
+    "y": [23,31],
+    "z": [5.5,13.5]
+   }
+  },
+  {
+   "name": "Right side, pressed on its block",
+   "faces": [
+    "hollow flat [-1,0,0] from [66.4,-32,3] to [66.4,32,62.21] 0t7z-lpm3-69-@alv0"
+   ],
+   "between": {
+    "y": [23,31],
+    "z": [5.5,13.5]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Cord, left",
+   "faces": [
+    "right_eyelet hole [-1,0,0] from [-48,-21.49,70.8] to [-42.5,-14.5,77.78] 0t7z-lpm3-247-@t9w0"
+   ],
+   "newtons": [37.5,-32.2,73.5],
+   "supports": false
+  },
+  {
+   "name": "Cord, right",
+   "faces": [
+    "left_eyelet hole [-1,0,0] from [42.5,-21.49,70.8] to [48,-14.5,77.78] 0t7z-lpm3-247-@1r0j"
+   ],
+   "newtons": [-37.5,-32.2,73.5],
+   "supports": false
+  },
+  {
+   "name": "GPS receiver",
+   "faces": [
+    "hollow flat [0,-0.34,-0.94] from [-59,-32,46.1] to [59,33.89,70.09] 0t7z-lpm3-94-@3h2e"
+   ],
+   "spot": [45,1.29,57.97],
+   "newtons": [1.8,4.8,-10.8],
+   "supports": false
+  },
+  {
+   "name": "Pod, upper left",
+   "faces": [
+    "block flat [0,-1,0] from [-64.92,-35,3] to [64.92,-35,70.12] 0t7z-169z-81-en1w-nj5c-@v2bs"
+   ],
+   "spot": [19.8,-35,48],
+   "newtons": [0.9,-11.8,-5.6],
+   "supports": false
+  },
+  {
+   "name": "Pod, upper right",
+   "faces": [
+    "block flat [0,-1,0] from [-64.92,-35,3] to [64.92,-35,70.12] 0t7z-169z-81-en1w-nj5c-@v2bs"
+   ],
+   "spot": [60,-35,48],
+   "newtons": [0.9,-11.8,-5.6],
+   "supports": false
+  },
+  {
+   "name": "Pod, lower left",
+   "faces": [
+    "block flat [0,-1,0] from [-64.92,-35,3] to [64.92,-35,70.12] 0t7z-169z-81-en1w-nj5c-@v2bs"
+   ],
+   "spot": [19.8,-35,32],
+   "newtons": [0.9,16.7,-5.6],
+   "supports": false
+  },
+  {
+   "name": "Pod, lower right",
+   "faces": [
+    "block flat [0,-1,0] from [-64.92,-35,3] to [64.92,-35,70.12] 0t7z-169z-81-en1w-nj5c-@v2bs"
+   ],
+   "spot": [60,-35,32],
+   "newtons": [0.9,16.7,-5.6],
+   "supports": false
+  },
+  {
+   "name": "Hood's own weight",
+   "faces": [
+    "block flat [0,-1,0] from [-64.92,-35,3] to [64.92,-35,70.12] 0t7z-169z-81-en1w-nj5c-@v2bs"
+   ],
+   "newtons": [5.7,15.3,-34.4],
+   "supports": false
+  }
+ ]
+}

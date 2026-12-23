@@ -1,0 +1,1513 @@
+{
+ "title": "Build it",
+ "about": "Print the case, wire the boards and put it together",
+ "show": "build",
+ "format": "2.118",
+ "before": [
+  {
+   "title": "This is an untested design",
+   "note": "Nobody has built it or tried it in a car. The sizes, temperatures and strength figures are calculations. Have someone qualified check the design, above all the power board, before you use it."
+  },
+  {
+   "title": "Read your car manual about airbags",
+   "note": "Look up the airbag pages. If they forbid objects on the windscreen, don't fit this unit: some makers do.\nLook for airbags in the wheel, the dashboard, the pillars, the seats and the edges of the roof. Try it shows the places to keep clear of."
+  },
+  {
+   "title": "Record from both cameras for an hour",
+   "note": "On the bench, connect both cameras, the card reader and the GPS receiver to the computer through the USB hub, and record for an hour. If a camera drops out, the computer board has to change, and this case with it."
+  },
+  {
+   "title": "Check that the car socket goes dead",
+   "note": "Stop the engine and lock the car. Check the 12 V socket with a phone after ten minutes, and again after at least an hour, because some cars wait. If it still charges, don't use that socket: the camera has no off switch.\nMeasure the adapter too. It must give 5.25 V or less."
+  },
+  {
+   "title": "Measure what the drawings leave out",
+   "note": "Compare your parts with the model before you print: the short brass spacers from the hub's kit (6 mm), the camera's lens holder (17 mm square, up to 14 mm tall), where the GPS cable comes out, and the corner holes of your perfboards."
+  }
+ ],
+ "buy": [
+  {
+   "name": "ASA filament",
+   "note": "About {hood.grams + chassis.grams + pod_shell.grams + pod_lid.grams + camera_head.grams + glass_plate.grams + hinge_plate.grams + cord_anchor.grams * 2 + save_button.grams + small_button.grams + rear_mount.grams + rear_glass_plate.grams + hinge_plate.grams + cord_anchor.grams * 2 as mass} in all: light grey, dark grey, near-black for the camera heads, and a little red and white"
+  },
+  {
+   "name": "M3 heat-set insert",
+   "note": "5.7 mm long, for a 4.0 mm hole",
+   "count": 12
+  },
+  {
+   "name": "M2 × 8 pan head screw",
+   "note": "Eight for the cameras, two for the power board, two for the power socket, four for the button board",
+   "count": 16
+  },
+  {
+   "name": "M2.5 nut",
+   "note": "For the hub's fourth spacer, which has no post under it",
+   "count": 1
+  },
+  {
+   "name": "M2 × 8 countersunk screw",
+   "note": "For the pod lid",
+   "count": 4
+  },
+  {
+   "name": "Acrylic foam tape",
+   "note": "3M VHB 5952 or similar, rated for at least 90 °C, 25 mm wide. For the windscreen plate, both cord anchors, the GPS receiver and the rear window"
+  },
+  {
+   "name": "Polyester cord, 3 mm",
+   "note": "About 1 m, for the two safety cords and their loops"
+  },
+  {
+   "name": "Small steel snap hook",
+   "note": "With a gate that springs shut, about 40 mm long. One for each cord",
+   "count": 2
+  },
+  {
+   "name": "Isopropyl alcohol and lint-free cloths",
+   "note": "For the glass and the printed plates, before the tape"
+  },
+  {
+   "name": "Flat cable clips with tape",
+   "note": "One for every 15 cm of cable"
+  },
+  {
+   "name": "Power board: converter, diodes, C3",
+   "note": "Pololu S13V20F5 converter, 3 × 1N5822 diode, 470 µF 16 V 105 °C capacitor. Buy a second capacitor for the bench test"
+  },
+  {
+   "name": "Power board: fuse F1 with holder",
+   "note": "3.15 A slow, 5 × 20 mm, such as Schurter FST 0034.3122. Never fit a larger one"
+  },
+  {
+   "name": "Power board: thermal cut-offs",
+   "note": "2 × SCHOTT SEFUSE SF129R (129 °C) for TF1 and TF2, 1 × SF139R (139 °C) for TF3. Buy a spare SF129R, because the bench test may open TF2"
+  },
+  {
+   "name": "Power board: main resistors",
+   "note": "R1: 4.7 Ω 10 W, Yageo SQP10AJB-4R7. R2, R3: 220 Ω 1 % 0.25 W. R4, R5: 10 kΩ 1 %. R6: 220 Ω 0.5 W"
+  },
+  {
+   "name": "Power board: two cell limiters",
+   "note": "2 each of: TLV431BQ in TO-92, D45H11 in TO-220, 3.9 Ω 3 W, 68 Ω, 1 kΩ, 12 kΩ 1 %, 10 kΩ 1 %"
+  },
+  {
+   "name": "Power board: input protector",
+   "note": "BTA16-600CW triac (BTA, not BTB), TL431BQ in TO-92, 15 kΩ 1 %, 10 kΩ 1 %, 470 Ω, 22 Ω 0.5 W, 100 nF ceramic"
+  },
+  {
+   "name": "High-temperature sleeves and clips",
+   "note": "To hold the three cut-offs. They must touch no lead"
+  },
+  {
+   "name": "Polyimide tape",
+   "note": "To insulate the finished power board"
+  },
+  {
+   "name": "Button board extras",
+   "note": "3 × 330 Ω and 1 × 1 kΩ resistor, a small NPN transistor such as BC337, a 1N4148 diode, and a Same Sky CMI-1295-0585T buzzer: 5 V active, 12 mm across, 9.5 mm tall, rated to 85 °C. Its datasheet: sameskydevices.com/product/resource/cmi-1295-0585t.pdf"
+  },
+  {
+   "name": "Perfboard, 60 × 40 mm",
+   "note": "With 2.2 mm corner holes, for the button board",
+   "count": 1
+  },
+  {
+   "name": "Perfboard, 70 × 50 mm",
+   "note": "You cut it to 61 × 48 mm for the power board",
+   "count": 1
+  },
+  {
+   "name": "Bare USB-A plug to solder",
+   "note": "Without a moulded body, for the front camera and the GPS receiver",
+   "count": 2
+  },
+  {
+   "name": "10-way inline plug and socket",
+   "note": "2.54 mm pitch, so that the hood can come off"
+  },
+  {
+   "name": "Car USB adapter",
+   "note": "5 V, 3 A or more, and 5.25 V at most when you measure it"
+  },
+  {
+   "name": "USB-A to USB-C lead",
+   "note": "Rated for 3 A, as short and thick as you can get for the way to the socket. It unplugs from the case"
+  },
+  {
+   "name": "microSD card",
+   "note": "One for the system, one high-endurance card for video",
+   "count": 2
+  },
+  {
+   "name": "USB extension lead",
+   "note": "Only for the rear window. 5 m at most, counting the camera's own lead"
+  },
+  {
+   "name": "5 Ω, 10 W resistor",
+   "note": "For the bench test and for discharging the energy cells"
+  },
+  {
+   "name": "Cable tie, 2.5 mm wide",
+   "note": "One for the pod lead and three on the rear mount",
+   "count": 4
+  },
+  {
+   "name": "Wire and heat-shrink",
+   "note": "0.75 mm² or thicker for power, thin stranded wire for the buttons and the signal"
+  }
+ ],
+ "tools": [
+  "Soldering iron",
+  "Multimeter",
+  "Wire cutters and strippers",
+  "2 mm and 3 mm hex keys",
+  "Small Phillips screwdriver",
+  "5 mm nut driver",
+  "Heat gun or lighter",
+  "Fine saw, and a drill with a 2.2 mm bit",
+  "Pliers",
+  "Eye protection",
+  "Adjustable power supply with a current limit",
+  "Thermometer with a thin, insulated wire probe"
+ ],
+ "making": [
+  {
+   "parts": [
+    "hood.part",
+    "chassis.part",
+    "pod_shell.part",
+    "camera_head.part",
+    "glass_plate.part",
+    "hinge_plate.part",
+    "cord_anchor.part",
+    "rear_mount.part",
+    "rear_glass_plate.part",
+    "save_button.part",
+    "small_button.part"
+   ],
+   "steps": [
+    {
+     "title": "Print the case without supports",
+     "note": "None of these needs supports. Use ASA, and air the room, because it gives off fumes. The two plates and the anchors carry the unit, so print them solid, with 5 walls. PETG will do for winter tests only. PLA is no use here: it softens in a warm car.",
+     "by": "print"
+    },
+    {
+     "title": "Look over every printed part",
+     "note": "Our strength figures are estimates, not tests, and most of them say that a poor print could break.\nPrint the case, the hinge plate, the windscreen plate and the anchors with the walls and infill stated here.\nBend each one gently and look along its layers. Don't use a part that has cracks, or gaps between its layers."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "pod_lid.part"
+   ],
+   "steps": [
+    {
+     "title": "Print the pod lid on supports",
+     "note": "The four pads face the bed, so the slicer has to hold up the plate around them. The marks end up inside, out of sight.",
+     "by": "print"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "camera.part"
+   ],
+   "steps": [
+    {
+     "title": "Shorten the front camera's lead",
+     "note": "Check with a meter which wire goes to which contact of its plug. Cut the lead to about 120 mm, solder on a bare USB-A plug in the same order, and sleeve it. A moulded plug is too long for the {hood.w / 2 - hood.wall - usb_hub.xmax as length} beside the hub."
+    },
+    {
+     "title": "Shorten the rear camera's lead",
+     "note": "Keep its moulded plug, because this one stays outside. Cut out the middle so that about 150 mm is left, then join the four wires and the shield, each in its own heat-shrink."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "power_board.part"
+   ],
+   "steps": [
+    {
+     "title": "Cut and drill the perfboard",
+     "note": "Cut it to 61 × 48 mm. Drill two 2.2 mm holes.\nThe first is 2.4 mm from the left edge and 2.4 mm from the driver's edge.\nThe second is 3.1 mm from the right edge and 36.4 mm from the driver's edge."
+    },
+    {
+     "title": "Set out the parts as drawn",
+     "note": "Keep the power board guide beside you for the circuit.\nDriver's edge: the two D45H11, then Q3, all standing with their tabs toward the driver. Next R1, then the two 3.9 Ω resistors.\nWindscreen edge, from the left: F1, D1, TF3 and U1. D3 is at the left edge, C3 and D2 at the right.\nLift R1 and the 3.9 Ω resistors 4 mm. Keep the gaps as drawn, because they keep the hot parts away from the plastic."
+    },
+    {
+     "title": "Solder the power board",
+     "note": "Follow the guide's table of connections, line by line.\nCheck the pin order of each transistor and reference in its own maker's datasheet first.\nUse wire of at least 0.75 mm² for VIN, BUS, BANK, MIDDLE, 5 V out and GND.\nThe two D45H11 tabs are live. They must not touch each other, or anything else."
+    },
+    {
+     "title": "Fit the three thermal cut-offs",
+     "note": "TF1 against Q3's tab, TF2 on top of R1, TF3 against U1.\nHold each with a high-temperature clip or sleeve that touches no lead.\nWhile you solder a lead, grip it with pliers between the joint and the cut-off, or the heat can open it."
+    },
+    {
+     "title": "Bench test 1 and 2: first power",
+     "note": "Use a surface that can't burn, and wear eye protection. Leave the energy cells and the computer off. The power board guide has every step in full.\n1. Look for shorts. Check the direction of C3, the diodes, the transistors and the references.\n2. Connect 5.0 V, limited to 1.2 A, to F1 and GND. U1 must give 4.9 to 5.1 V, and the signal about 2.5 V."
+    },
+    {
+     "title": "Bench test 3 to 5: the limiters",
+     "note": "3. Switch off. Put the spare 470 µF capacitor from BANK (plus) to GND.\n4. Join MIDDLE to GND with a test wire and switch on. BANK must stay between 2.65 and 2.85 V for 10 minutes.\n5. Switch off, move the wire to join BANK and MIDDLE, and switch on. MIDDLE must stay between 2.65 and 2.85 V for 10 minutes. The 3.9 Ω resistors get hot."
+    },
+    {
+     "title": "Bench test 6: the input protector",
+     "note": "Switch off and remove the test wire. Limit the supply to 1 A, and turn it up slowly from 5 V.\nBetween 6.0 and 6.6 V, the voltage must suddenly fall to about 1 V. Don't go above 6.7 V.\nThe signal must never go above 3.3 V. Switch off at once, which also resets it."
+    },
+    {
+     "title": "Bench test 7: R1's cut-off",
+     "note": "Join BANK to GND with the test wire. Set 5.0 V and 1.2 A, and stay with it for 30 minutes. R1 gets hot enough to burn you and to melt plastic.\nTF2 should open. If it does, fit a new one. If not, note three temperatures: R1, the air 10 mm from R1, and the air 2 mm from D3. The last two, plus 55 °C, must stay well below your filament's softening temperature.\nSwitch off, let it cool, and remove the wire and the spare capacitor.\nIf any of these seven steps fails, don't fit the energy cells."
+    },
+    {
+     "title": "Insulate the whole board",
+     "note": "Cover the joints underneath and every bare lead with polyimide tape or sleeve. Leave the resistors open to the air. Cover the back of the button board too, because it stands close to the live tabs.\nLeave a way to reach D3's stripe (BANK) and GND, because you need them to discharge the cells."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "energy_cell.part"
+   ],
+   "steps": [
+    {
+     "title": "Solder a fuse to each plus leg",
+     "note": "Take rings and watches off, and check with the meter that both cells are empty.\nSolder a 5 A fuse straight to the plus leg of each cell, within 20 mm, and sleeve it. The wire before a fuse has no protection.\nUse two 3.0 V cells from the same batch, never 2.7 V ones."
+    },
+    {
+     "title": "Put leads on the energy cells",
+     "note": "0.75 mm² wire, 120 mm long. Sleeve every joint and label each lead.\nHigh cell, C1: fuse to BANK, minus to MIDDLE.\nLow cell, C2: fuse to MIDDLE, minus to GND."
+    },
+    {
+     "title": "How to discharge the cells",
+     "note": "Do this before you close the case, and every time you open it.\nUnplug, and wait until every light is off. Hold the 5 Ω, 10 W resistor between BANK and GND for about 10 minutes.\nMeasure each cell on its own two legs, not after its fuse. Both must be under 0.1 V. If one isn't, hold the resistor across that cell's own legs.\nNever short a cell: it can give over 100 A for a moment."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "button_board.part"
+   ],
+   "steps": [
+    {
+     "title": "Solder the switches and the buzzer",
+     "note": "Seat them flat on the front, as shown. The buzzer's pins are 7.6 mm apart, which is three holes, and one side is marked +. Peel off its label when the soldering is done. Push the three lights in loosely and solder them later, in the hood. Keep the back under 1.8 mm tall, because an energy cell sits right behind it."
+    },
+    {
+     "title": "Wire the buttons, lights and buzzer",
+     "note": "Each switch joins its pin to ground. Each light runs from its pin through 330 Ω to ground. The buzzer needs more than a pin can give: run its pin through 1 kΩ to the transistor's base, the emitter to ground, the collector to buzzer minus, and buzzer plus to 5 V. Put the 1N4148 across the buzzer, stripe to plus."
+    },
+    {
+     "title": "Fit half of the 10-way plug",
+     "note": "Use thin wires, 100 mm long, and write down the order: REC, WIFI, MIC and SAVE buttons, REC, WIFI and MIC lights, buzzer, 5 V, ground."
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Melt two inserts into the hood",
+   "note": "Heat the iron to about 250 °C. Sink an M3 insert into each corner block until it is level, and hold it straight while it cools.",
+   "moves": [
+    {
+     "on": "hood",
+     "up": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Drop in the four buttons",
+   "note": "Lay the hood on its face. The flat side of the SAVE button's rim sits on the raised key.",
+   "moves": [
+    {
+     "on": "hood",
+     "up": "+y"
+    },
+    {
+     "add": "save_button",
+     "on": "hood",
+     "from": "-z",
+     "slide": [
+      0,
+      13,
+      0
+     ]
+    },
+    {
+     "add": [
+      "rec_button",
+      "wifi_button",
+      "mic_button"
+     ],
+     "on": "hood",
+     "from": "-z",
+     "slide": [
+      0,
+      13,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Screw in the button board",
+   "note": "Push the loose lights back first, then bring the board up from below. Four M2 × 8 screws cut their own thread in the posts. Every button must click and spring back.",
+   "moves": [
+    {
+     "add": "button_board",
+     "on": "hood",
+     "from": "-z",
+     "slide": [
+      0,
+      7,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Solder the three lights in place",
+   "note": "Push each light into its hole in the face, then solder it from behind and trim its legs. Green is REC, blue is WIFI, amber is MIC.",
+   "show": [
+    "button_board"
+   ]
+  },
+  {
+   "title": "Slide in the GPS receiver",
+   "note": "Shorten its lead to about 200 mm and fit a bare USB-A plug, as on the front camera. Put a strip of foam tape on top, then slide it along the rails, so that it can't creep back out.",
+   "moves": [
+    {
+     "add": "gps_receiver",
+     "on": "hood",
+     "from": [
+      0,
+      0.94,
+      -0.342
+     ],
+     "slide": [
+      0,
+      56,
+      -20.4
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Melt two inserts into the chassis",
+   "note": "Into the blocks at its two front corners, from the outside.",
+   "moves": [
+    {
+     "on": "chassis",
+     "up": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Melt two inserts into each camera head",
+   "note": "Both heads are the same. The holes are in the middle of the flat sides. Sink each insert until it is level.",
+   "moves": [
+    {
+     "on": "front_head",
+     "up": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Screw the front camera to its head",
+   "note": "Plug it into a computer first and look at the picture. Focus the lens on something 10 m away or more. Push the lens into the head from behind, turn the board until the picture is upright, and put in four M2 × 8 screws until they are snug. The head has no top or bottom, so it fits either way up.",
+   "moves": [
+    {
+     "on": "front_head",
+     "up": "-y"
+    },
+    {
+     "add": "front_camera",
+     "on": "front_head",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Put the front camera in the case",
+   "note": "Do this before the hub goes in, because the head needs its space. Lower it behind the front wall, then push it forward, with its two studs in the slots, until the side holes line up. Turn in an M3 × 8 screw from each side. Use screws with a nylon patch, so that they hold their setting. Don't use liquid threadlocker, because it can crack ASA.",
+   "moves": [
+    {
+     "on": "chassis",
+     "up": "+z"
+    },
+    {
+     "add": "front_head",
+     "on": "chassis",
+     "from": "+z",
+     "slide": [
+      0,
+      -30,
+      0
+     ]
+    },
+    {
+     "add": "front_tilt_screw_left",
+     "on": "chassis",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "front_tilt_screw_right",
+     "on": "chassis",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Solder two wires to the power socket",
+   "note": "Red, 0.75 mm², to VBUS, and black to GND. Make them 120 mm long and sleeve the joints.",
+   "show": [
+    "power_socket"
+   ]
+  },
+  {
+   "title": "Screw in the power socket",
+   "note": "Slide it back until its board touches the rib, with the opening toward the windscreen. Two M2 × 8 screws cut their own thread in the posts. The rib takes the push when you plug in the lead.",
+   "moves": [
+    {
+     "on": "chassis",
+     "up": "+z"
+    },
+    {
+     "add": "power_socket",
+     "on": "chassis",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Screw the USB hub to its posts",
+   "note": "Ports face down. Put the threaded ends of the short brass spacers through the hub and turn three of them into the posts, gently. Hold the fourth, beside the front camera, with an M2.5 nut. That corner rests on the low pad under its port.",
+   "moves": [
+    {
+     "add": "usb_hub",
+     "on": "chassis",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Plug in the front camera",
+   "note": "It goes in the port at the camera's end of the hub.",
+   "wires": [
+    {
+     "color": [
+      "#5a5c60"
+     ],
+     "d": 3.2,
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "front_camera",
+      0,
+      14,
+      -7.1
+     ],
+     "to": [
+      "usb_hub",
+      65.4,
+      15,
+      -3.4
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Mount the computer on the hub",
+   "note": "Put the system microSD card in first. Line up the hub's spring pins with the pads under the computer, and fix it with the four M2.5 screws from the hub's kit.",
+   "moves": [
+    {
+     "add": "computer",
+     "on": "usb_hub",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Solder the button wires to the computer",
+   "note": "There is little room above the computer, so solder the wires straight into its holes and sleeve them. REC 29, WIFI 31, MIC 33, SAVE 35. Lights: REC 36, WIFI 38, MIC 40. Buzzer 32, ground 39, 5 V 4.\nFit the other half of the 10-way plug, in the same order. These pins are a proposal, so give the list to whoever writes the software.",
+   "wires": [
+    {
+     "color": [
+      "#e0452c",
+      "#222222",
+      "#2f7d4f",
+      "#4b8dff",
+      "#ffb02e",
+      "#f2f1ec",
+      "#8a5a2b",
+      "#8a8d92",
+      "#7d4fa8",
+      "#d86fa0"
+     ],
+     "d": 1,
+     "ends": [
+      "solder",
+      "attached"
+     ],
+     "from": [
+      [
+       "computer",
+       41.4,
+       26.5,
+       1.4
+      ],
+      [
+       "computer",
+       56.6,
+       26.5,
+       1.4
+      ]
+     ],
+     "to": [
+      [
+       8,
+       -22,
+       46
+      ],
+      [
+       8,
+       -22,
+       58
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Solder the power wires to the computer",
+   "note": "Red, 0.75 mm², to pins 2 and 4 together. Black, 0.75 mm², to pin 6. A thin one, for the signal, to pin 16.\nMake them 80 mm long and sleeve them. Count the pins twice: 5 V on a wrong pin can kill the computer.",
+   "wires": [
+    {
+     "color": [
+      "#d23b2c",
+      "#222222"
+     ],
+     "d": 1.8,
+     "ends": [
+      "solder",
+      "attached"
+     ],
+     "from": [
+      [
+       "computer",
+       9.6,
+       27.8,
+       1.45
+      ],
+      [
+       "computer",
+       13.45,
+       27.8,
+       1.45
+      ]
+     ],
+     "to": [
+      [
+       -14,
+       -24,
+       44
+      ],
+      [
+       -9,
+       -24,
+       44
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#ffb02e"
+     ],
+     "d": 1.2,
+     "ends": [
+      "solder",
+      "attached"
+     ],
+     "from": [
+      "computer",
+      26.15,
+      27.8,
+      1.45
+     ],
+     "to": [
+      -4,
+      -24,
+      44
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Slide in the energy cells",
+   "note": "Only when each one measures under 0.1 V on its own legs. Pass the fuse and the wires through the hole first, from the driver's side, then push the cell in until it stops. C1 goes on top.\nA dab of neutral-cure silicone keeps each one from sliding back.",
+   "moves": [
+    {
+     "add": [
+      "low_cell",
+      "high_cell"
+     ],
+     "on": "chassis",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fold in the two fuses",
+   "note": "Bend each fuse up or down beside its cell's legs, as drawn, so that it stands behind the front wall. No bare metal may show.",
+   "moves": [
+    {
+     "add": "high_fuse",
+     "on": "chassis",
+     "from": "+z",
+     "slide": [
+      7.5,
+      0,
+      0
+     ]
+    },
+    {
+     "add": "low_fuse",
+     "on": "chassis",
+     "from": "+z"
+    }
+   ],
+   "wires": [
+    {
+     "color": [
+      "#d23b2c"
+     ],
+     "d": 0.8,
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "high_cell",
+      3.75,
+      0,
+      -6
+     ],
+     "to": [
+      "high_fuse",
+      0,
+      0,
+      24.5
+     ]
+    },
+    {
+     "color": [
+      "#d23b2c"
+     ],
+     "d": 0.8,
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "low_cell",
+      -3.75,
+      0,
+      -6
+     ],
+     "to": [
+      "low_fuse",
+      0,
+      0,
+      -3
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wire the socket and the cells",
+   "note": "Lay the board beside the chassis, on a surface that can't burn.\nSocket: VBUS to F1, GND to GND.\nC1: fuse to BANK, minus to MIDDLE. C2: fuse to MIDDLE, minus to GND.\nCheck each one twice before you solder it.",
+   "wires": [
+    {
+     "color": [
+      "#d23b2c"
+     ],
+     "d": 1.8,
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      "power_socket",
+      -8.89,
+      -11.43,
+      1.1
+     ],
+     "to": [
+      "power_board",
+      26.5,
+      45.5,
+      0
+     ]
+    },
+    {
+     "color": [
+      "#222222"
+     ],
+     "d": 1.8,
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      "power_socket",
+      8.89,
+      -11.43,
+      1.1
+     ],
+     "to": [
+      "power_board",
+      48,
+      45.5,
+      0
+     ]
+    },
+    {
+     "color": [
+      "#d23b2c"
+     ],
+     "d": 1.8,
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      "high_fuse",
+      0,
+      0,
+      -3
+     ],
+     "to": [
+      "power_board",
+      2.4,
+      36,
+      0
+     ]
+    },
+    {
+     "color": [
+      "#8a8d92"
+     ],
+     "d": 1.8,
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      "high_cell",
+      -3.75,
+      0,
+      -6
+     ],
+     "to": [
+      "power_board",
+      2.4,
+      30,
+      0
+     ]
+    },
+    {
+     "color": [
+      "#8a8d92"
+     ],
+     "d": 1.8,
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      "low_fuse",
+      0,
+      0,
+      24.5
+     ],
+     "to": [
+      "power_board",
+      2.4,
+      26,
+      0
+     ]
+    },
+    {
+     "color": [
+      "#222222"
+     ],
+     "d": 1.8,
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      "low_cell",
+      3.75,
+      0,
+      -6
+     ],
+     "via": [
+      [
+       -50.5,
+       27,
+       7.2
+      ],
+      [
+       -43,
+       26,
+       7.6
+      ]
+     ],
+     "to": [
+      "power_board",
+      18.5,
+      45.5,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bench test 8 to 10: with the cells",
+   "note": "The computer stays off. Wear eye protection.\n8. Check the direction of both cells. Connect 5 V and watch each cell while it charges. Neither may go above 2.85 V.\n9. Put the 5 Ω resistor on the 5 V output, and unplug the input. The output must stay near 5 V, and the signal must fall below 0.5 V.\n10. Discharge both cells through the resistor, until each is under 0.1 V on its own legs.",
+   "show": [
+    "power_board"
+   ]
+  },
+  {
+   "title": "Wire the computer to the board",
+   "note": "Only when both cells are empty. Join its red wire to the 5 V output (C3 plus), the black one to GND, and the thin one to the signal, where R4 meets R5.\nKeep them clear of R1. Never use the computer's own power socket as well.",
+   "wires": [
+    {
+     "color": [
+      "#d23b2c",
+      "#222222"
+     ],
+     "d": 1.8,
+     "ends": [
+      "solder",
+      "attached"
+     ],
+     "from": [
+      [
+       "power_board",
+       36,
+       45.5,
+       0
+      ],
+      [
+       "power_board",
+       40,
+       45.5,
+       0
+      ]
+     ],
+     "to": [
+      [
+       "computer",
+       9.6,
+       27.8,
+       1.45
+      ],
+      [
+       "computer",
+       13.45,
+       27.8,
+       1.45
+      ]
+     ]
+    },
+    {
+     "color": [
+      "#ffb02e"
+     ],
+     "d": 1.2,
+     "ends": [
+      "solder",
+      "attached"
+     ],
+     "from": [
+      "power_board",
+      44,
+      45.5,
+      0
+     ],
+     "to": [
+      "computer",
+      26.15,
+      27.8,
+      1.45
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Screw down the power board",
+   "note": "Lower it a little toward the driver, then push it forward under the ledge. Two M2 × 8 screws: one at the driver's left corner, one near the right edge. The other two posts only carry it.\nNo wire may touch R1, the 3.9 Ω resistors or the three tabs.",
+   "moves": [
+    {
+     "add": "power_board",
+     "on": "chassis",
+     "from": "+z",
+     "slide": [
+      0,
+      -6,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Plug in the card reader",
+   "note": "It goes in the port under the CARD label. The card's end faces the driver.",
+   "moves": [
+    {
+     "add": "card_reader",
+     "on": "usb_hub",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Join the plugs between the halves",
+   "note": "Lay hood and chassis side by side. Push the 10-way plug together, and plug the GPS receiver into the hub's free end port.",
+   "wires": [
+    {
+     "color": [
+      "#5a5c60"
+     ],
+     "d": 3.2,
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "gps_receiver",
+      0,
+      49,
+      -8
+     ],
+     "to": [
+      "usb_hub",
+      -0.2,
+      15,
+      -3.4
+     ]
+    },
+    {
+     "color": [
+      "#e0452c",
+      "#222222",
+      "#2f7d4f",
+      "#4b8dff",
+      "#ffb02e",
+      "#f2f1ec",
+      "#8a5a2b",
+      "#8a8d92",
+      "#7d4fa8",
+      "#d86fa0"
+     ],
+     "d": 1,
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "from": [
+      [
+       "button_board",
+       26,
+       -12,
+       1.6
+      ],
+      [
+       "button_board",
+       26,
+       12,
+       1.6
+      ]
+     ],
+     "to": [
+      [
+       8,
+       -22,
+       46
+      ],
+      [
+       8,
+       -22,
+       58
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bench test 11 to 14: the whole unit",
+   "note": "Plug the rear camera in loosely. This needs the recording software.\n11. Record with both cameras. Check the GPS, every button and light, and the buzzer. Unplug, and time how long it runs.\n12. Let the cells run empty. The output must not switch on and off again and again.\n13. Cut the power at random moments, at least 50 times. It must always record again.\n14. After 10 minutes of charging and full load, measure R1, D1, U1 and the USB-C socket with the probe. Don't feel them. The socket and its plug must not be hot.",
+   "show": [
+    "chassis"
+   ]
+  },
+  {
+   "title": "Close the case",
+   "note": "Discharge both cells first, and measure each on its own legs.\nTuck the wires in, clear of R1, the 3.9 Ω resistors and the three tabs. Bring the chassis up from below, so that the hood's two tongues drop into the grooves behind the front wall and its visor closes the top of the front camera's opening. Turn in two M3 × 8 screws from below and one through each side.",
+   "moves": [
+    {
+     "add": "chassis",
+     "on": "hood",
+     "from": "-z"
+    },
+    {
+     "add": "chassis_screws",
+     "on": "chassis",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "left_side_screw",
+     "on": "hood",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "right_side_screw",
+     "on": "hood",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Melt four inserts into the pod lid",
+   "note": "From its flat side, as you did in the hood.",
+   "moves": [
+    {
+     "on": "pod_lid",
+     "up": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Screw the rear camera to its head",
+   "note": "As at the front: check the focus and which way is up, then four M2 × 8 screws.",
+   "moves": [
+    {
+     "on": "rear_head",
+     "up": "+y"
+    },
+    {
+     "add": "rear_camera",
+     "on": "rear_head",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Put the rear camera in the pod",
+   "note": "Push the head in from behind, with its studs in the slots, then turn in an M3 × 8 screw with a nylon patch from each side.",
+   "moves": [
+    {
+     "on": "pod_shell",
+     "up": "+y"
+    },
+    {
+     "add": "rear_head",
+     "on": "pod_shell",
+     "from": "+y"
+    },
+    {
+     "add": "rear_tilt_screw_left",
+     "on": "pod_shell",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "rear_tilt_screw_right",
+     "on": "pod_shell",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Close the camera pod",
+   "note": "Lay the lead in the notch at the bottom, with a small cable tie inside as a stop. Fix the lid with four M2 × 8 countersunk screws.",
+   "moves": [
+    {
+     "add": "pod_lid",
+     "on": "pod_shell",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Set the four hanging screws",
+   "note": "Turn M3 × 8 screws into the lid until a 3.35 mm gap is left under each head. That is the {hood.face_t as length} face of the hood plus a little play.",
+   "moves": [
+    {
+     "add": "pod_studs",
+     "on": "pod_lid",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Hang the rear camera on the case",
+   "note": "Put the four heads in the round openings and slide the pod down until it clicks. To take it off, lift it {9 mm as length} and pull. If it rattles or won't go on, turn the screws a little.",
+   "moves": [
+    {
+     "add": "pod_lid",
+     "on": "hood",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      9
+     ],
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Plug in the rear camera",
+   "note": "It uses the open port beside the card.",
+   "wires": [
+    {
+     "color": [
+      "#5a5c60"
+     ],
+     "d": 3.2,
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "rear_camera",
+      0,
+      14,
+      -7.1
+     ],
+     "via": [
+      [
+       35,
+       -43.6,
+       50
+      ],
+      [
+       34.7,
+       -43.6,
+       24
+      ],
+      [
+       30.8,
+       -40.6,
+       20
+      ],
+      [
+       30.8,
+       -40.6,
+       13
+      ]
+     ],
+     "to": [
+      "usb_hub",
+      44.3,
+      -0.6,
+      -3.4
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bench test 15: one hour, closed",
+   "note": "Do this indoors, before the unit goes in a car.\nPush the thin probe in through the roof slot nearest the GPS, until its tip rests on the plastic rail beside the GPS. That is the printed plastic nearest R1.\nRecord for an hour, and note how much warmer than the room it gets. Add that to 80 °C, about the hottest that a parked car gets inside.\nThe result must stay well below your filament's softening temperature. If it doesn't, don't use the unit.",
+   "show": [
+    "hood"
+   ]
+  },
+  {
+   "title": "Press the lock nuts into the case",
+   "note": "Each hinge fork has a pocket on its inner side, facing the middle. Push an M5 lock nut into each.",
+   "moves": [
+    {
+     "add": "hinge_nut_left",
+     "on": "hood",
+     "from": "+z",
+     "slide": [
+      7,
+      0,
+      0
+     ],
+     "by": "press"
+    },
+    {
+     "add": "hinge_nut_right",
+     "on": "hood",
+     "from": "+z",
+     "slide": [
+      -7,
+      0,
+      0
+     ],
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Screw the hinge plate to the case",
+   "note": "Lower its two ears into the forks, with the latch toward the driver. Turn in the two M5 × 40 screws until it moves stiffly. This plate stays on the case for good, so the angle that you set stays too.",
+   "moves": [
+    {
+     "add": "hinge_plate",
+     "on": "hood",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "hinge_screw_left"
+     ],
+     "on": "hood",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "hinge_screw_right"
+     ],
+     "on": "hood",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Choose a place away from the airbags",
+   "note": "High up behind the mirror, as close to the middle as you can get, and never further toward the passenger.\nNothing goes above the passenger's airbag, on the wheel or dashboard covers, on a pillar, along the roof edge above the doors, or beside a seat: no case, cord, cable or clip.\nIt must not hide the road, or the car's own camera or rain sensor. If your manual forbids it, stop here.",
+   "show": [
+    "glass_plate"
+   ]
+  },
+  {
+   "title": "Stick the plate to the windscreen",
+   "note": "Clean the glass and the plate with isopropyl alcohol and water, and let them dry. The glass should be 21 to 38 °C, and never under 10 °C.\nCover the whole plate with tape. Its wide block goes at the bottom. Press hard, all over.\nWait 72 hours before you hang anything on it.",
+   "show": [
+    "glass_plate"
+   ]
+  },
+  {
+   "title": "Stick up the cord's own anchor",
+   "note": "Tie a small loop of cord in its eyelet first. Then stick it above the plate, in the middle, about {20 mm as length} away, with its own tape. Clean, press and wait 72 hours, as for the plate.",
+   "show": [
+    "cord_anchor"
+   ]
+  },
+  {
+   "title": "Hook on the safety cord",
+   "note": "Pass the cord through both eyelets on top of the case, and tie its two ends to the snap hook. Hook that to the anchor's loop. It should have about 3 cm of slack, enough to slide the case off and no more.\nKeep it hooked on whenever the case is on the glass.",
+   "wires": [
+    {
+     "color": [
+      "#d9d4c5",
+      "#d9d4c5"
+     ],
+     "d": 3,
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      [
+       "hood",
+       -51.5,
+       -18,
+       74.3
+      ],
+      [
+       "hood",
+       51.5,
+       -18,
+       74.3
+      ]
+     ],
+     "to": [
+      [
+       "cord_anchor",
+       -8.5,
+       0,
+       8.1
+      ],
+      [
+       "cord_anchor",
+       8.5,
+       0,
+       8.1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Slide the case onto its plate",
+   "note": "Hold the case {glass_plate.slide as length} higher than it will hang, press it flat to the plate, and slide it down until the latch clicks. Pull it toward you and up the glass: it must not move.\nTo take it off, hold the case, unplug the cables, press the latch's end away from the glass, slide the case up, and lift it off. Unhook the cord last.",
+   "moves": [
+    {
+     "add": [
+      "glass_plate",
+      "cord_anchor"
+     ],
+     "on": "hood",
+     "from": [
+      0,
+      0.5,
+      0.866
+     ],
+     "slide": [
+      0,
+      14.7,
+      -8.5
+     ],
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Level the case and lock the angle",
+   "note": "Turn the case until the front camera looks straight ahead, then tighten both hinge screws. It suits glass from 20° to 43° above flat.",
+   "show": [
+    "hood",
+    "hinge_plate"
+   ]
+  },
+  {
+   "title": "Run the power cable down the middle",
+   "note": "Only if the manual or a dealer confirms that no airbag opens there. If not, have an installer run it behind the trim.\nKeep it flat, with a clip about every 15 cm, off the airbag covers and out of the driver's view. Never run it down a front pillar yourself. It shows as a thin line low in the front camera's picture.",
+   "show": [
+    "chassis"
+   ]
+  },
+  {
+   "title": "Plug it in and feel the socket",
+   "note": "Push the USB-C plug in under the front of the case. After 15 minutes of recording, with the engine on, feel the plug, the socket and the car adapter. None may be hot: the maker gives no current rating for this socket.",
+   "show": [
+    "power_socket"
+   ]
+  },
+  {
+   "title": "Watch the airbag light",
+   "note": "Start the car. The light must go off as usual. If it doesn't, stop and have the car checked.",
+   "show": [
+    "hood"
+   ]
+  },
+  {
+   "title": "Aim each camera and lock it",
+   "note": "With the picture open on a phone or computer, loosen that camera's two side screws half a turn with a 2 mm hex key. Tilt its round head with a finger beside the lens, up to 15° up or down, and tighten both screws. The two cameras and the glass hinge don't affect each other.",
+   "show": [
+    "front_head",
+    "rear_head"
+   ]
+  },
+  {
+   "title": "Take it down on hot days",
+   "note": "Do this whenever the car will stand in the sun. The camera lenses are rated to only 60 °C and the computer to 70 °C, and hot tape is weaker.\nAfter a crash or a fall, don't use the plates, the tape or the cord again.",
+   "show": [
+    "hood"
+   ]
+  },
+  {
+   "title": "Check it every month and every year",
+   "note": "Every month, pull gently on the case, the plate and the anchor. After a drive of 15 minutes or more, the unit must keep running for at least 10 seconds after you stop the engine. If it doesn't, stop using it.\nEvery year, after a crash, and when the running time gets shorter, repeat steps 1 to 7 of the bench test. A failed protector gives no sign. Discharge and disconnect both cells first.",
+   "show": [
+    "hood"
+   ]
+  },
+  {
+   "title": "If it smells, smokes or swells",
+   "note": "Stop somewhere safe and switch off the engine. Pull the adapter out of the car's socket, and don't touch the unit. Get everyone out, stay away, and call the fire service if there is smoke.",
+   "show": [
+    "hood"
+   ]
+  },
+  {
+   "title": "Make up the mount for the back window",
+   "note": "Only if the rear camera goes there. Press an M5 lock nut into the plate, put the mount's arm between its two ears, and turn in the M5 × 30 screw until the hinge just holds its angle.",
+   "moves": [
+    {
+     "add": "rear_mount",
+     "on": "hood",
+     "from": "+x"
+    },
+    {
+     "add": "rear_glass_plate",
+     "on": "rear_mount",
+     "from": "+z"
+    },
+    {
+     "add": "rear_hinge_nut",
+     "on": "rear_glass_plate",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "rear_hinge_screw",
+     "on": "rear_glass_plate",
+     "from": [
+      0,
+      -0.788,
+      -0.6157
+     ],
+     "by": "screw",
+     "slide": [
+      -32,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Stick it to the back window",
+   "note": "High up, where the wiper cleans the glass, and clear of the brake light. Clean, press and wait 72 hours, as at the front. Tilt the mount until its long plate hangs upright. It suits glass from 20° above flat to upright.",
+   "show": [
+    "rear_mount",
+    "rear_glass_plate"
+   ]
+  },
+  {
+   "title": "Give the rear camera its own cord",
+   "note": "Stick the small anchor beside the mount, with its own tape. Tie a cord to the eyelet on top of the pod, with a snap hook at its other end, and hook that to the anchor's loop. On the unit, hook it to the case's right eyelet instead.",
+   "moves": [
+    {
+     "add": "rear_cord_anchor",
+     "on": "rear_glass_plate",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Move the camera and lay its cable",
+   "note": "Hang the pod on the mount until it clicks, and hook on its cord. Lay the plug joint on the tail, with a cable tie over each half and a third over the extension.\nHave an installer run the extension, or lay it low along the floor, clear of pedals and seat rails. Never lead it along the roof edge. Until then, leave this camera on the unit.",
+   "show": [
+    "rear_mount"
+   ]
+  }
+ ],
+ "flexible": [
+  "button_board",
+  "hinge_plate"
+ ]
+}

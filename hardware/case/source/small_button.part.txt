@@ -1,0 +1,18 @@
+partdown 2
+part "Small button" {
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#f2f1ec"
+  made by print(walls: 3, infill: 40, supports: false)
+  or made by print(walls: 3, infill: 40, supports: false), material "PETG"
+  // The visible face is at y = 0 and looks toward -Y
+  param across: length = 9 in 8..9.2 "Diameter"
+  sketch cap_plan on xz { outline = circle(d: across) }
+  cap = extrude(cap_plan, 4.8, down: true)
+  rim = fillet(edges(cap.start, cap.sides), 0.8)
+  sketch flange_plan on xz(-4.3) { flange = circle(d: 12.4) }
+  flange = extrude(flange_plan, 1.4, down: true)
+  sketch pad_plan on xz(-5.5) { pad = circle(d: 5) }
+  pad = extrude(pad_plan, 1.4, down: true)
+  frame face = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(cap.start, at: [0, 0])
+}

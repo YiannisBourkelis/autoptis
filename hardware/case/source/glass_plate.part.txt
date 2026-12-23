@@ -1,0 +1,81 @@
+partdown 2
+part "Windscreen plate" {
+  // Stays on the windscreen, on foam tape. The case's hinge plate slides down into its four lips and locks.
+  // The hinge pin line is this part's origin, +Y points down the glass and +Z into it
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#6b7076"
+  made by print(walls: 5, infill: 100, supports: false)
+  or made by print(walls: 5, infill: 100, supports: false), material "PETG", warning "Winter tests only: PETG softens at about 75 degrees C"
+
+  param plate_w: length = 126 in 110..130 "Width"
+  param plate_l: length = 62 in 60..66 "Length along the glass"
+  param plate_t: length = 3 in 2.6..5 "Thickness"
+  param stand: length = 14 in 13.4..16 "Pin to plate"
+  param slide: length = 17 in 16.8..18 "Travel of the quick release"
+  param wedge: angle = 8 in 5..12 "Wedge angle of the lips"
+  param lip_h: length = 5.6 in 5..5.8 "Height of the lips"
+  param half_mid: length = 46 in 45.6..49 "Half the wedge's width, at the hinge line"
+  // Half the width of the wedge at a place along the glass, on the plate's face. It narrows down the glass
+  let wedge_at = formula(y, is: half_mid - y * tan(wedge))
+  // The lips stand here along the glass, and the hinge plate's tabs pass between them
+  let high = [-32, -13.5]
+  let mid_y = 30 - plate_l / 2
+  let low = [2.5, 21]
+  // The gap between a rail's two lips, where the tabs go in
+  let gap_x = half_mid + 0.6
+  // The catch the thumb latch drops over
+  let catch_y = -13.6
+  let catch_h = 1.7
+  let stop_y = 22.8
+
+  sketch plate_plan on xy(stand) { outline = rect(plate_w, plate_l, center: [0, mid_y], corner: 5) }
+  plate = extrude(plate_plan, plate_t)
+  // A rail along each side, with two lips that lean in at 45 degrees, so that they print without supports.
+  // why: as four separate lips they pulled off along the print's layers in the 20 g estimate
+  sketch rail_plan on xy(stand + 0.2) {
+    right = polygon([[36, -40], [70, -40], [70, low[1]], [36, low[1]], [36, low[0]], [gap_x, low[0]], [gap_x, high[1]], [36, high[1]]])
+    all = right + mirror(right, across: y)
+    rails = rect(plate_w, plate_l, center: [0, mid_y], corner: 5) - (rect(300, 300) - all)
+  }
+  rails = extrude(rail_plan, lip_h + 0.2, down: true)
+  // why: the wedge takes up the play of a printed fit, so the unit shouldn't rattle. Weight and hard braking push it tighter
+  // Their sides go straight down first and then lean in, so that the root is a rounded square corner and not a sharp one
+  let blunt = 2.5
+  let lean = 1.6
+  sketch wedge_wide on xy(stand - blunt) { outline = polygon([[-wedge_at(-40), -40], [wedge_at(-40), -40], [wedge_at(40), 40], [-wedge_at(40), 40]]) }
+  sketch wedge_narrow on xy(stand - blunt - lean) { outline = polygon([[-wedge_at(-40) + lean, -40], [wedge_at(-40) - lean, -40], [wedge_at(40) - lean, 40], [-wedge_at(40) + lean, 40]]) }
+  sketch wedge_plan on xy(stand) { outline = polygon([[-wedge_at(-40), -40], [wedge_at(-40), -40], [wedge_at(40), 40], [-wedge_at(40), 40]]) }
+  wedge_top = cut(wedge_plan, depth: blunt)
+  wedge_room = cut(loft: [wedge_wide, wedge_narrow])
+  // Their tips are blunt too, because a thin edge would shear off along the layers
+  wedge_mouth = cut(wedge_narrow, depth: 6)
+  soft_roots = fillet(edges(plate.start, wedge_top, concave), 1.8)
+  soft_knees = fillet(edges(wedge_top, wedge_room, concave), 1.6)
+  let tip_z = stand - blunt - lean / 2
+  let tip_in = lean / 2
+  soft_lip_ends = fillet(edges(near: [wedge_at(high[1]) - tip_in, high[1], tip_z]) + edges(near: [tip_in - wedge_at(high[1]), high[1], tip_z]) + edges(near: [wedge_at(low[0]) - tip_in, low[0], tip_z]) + edges(near: [tip_in - wedge_at(low[0]), low[0], tip_z]), 1)
+  // A hard stop, so that a crash can't drive the wedge in and spread the lips
+  sketch stop_plan on xy(stand + 0.2) { stop = rect(24, 4.4, center: [0, stop_y + 2.2], corner: 1.5) }
+  stop = extrude(stop_plan, lip_h + 0.2, down: true)
+  // The latch catches behind this block. Its lower side leans back, so that a pull draws the latch in instead of out
+  sketch catch_view on yz { block = polygon([[catch_y - 8, stand + 0.2], [catch_y - 0.3, stand + 0.2], [catch_y, stand - catch_h], [catch_y - 5.4, stand - catch_h]]) }
+  catch = extrude(catch_view, 11, both: true)
+  catch_root = fillet(edges(plate, catch, concave), 0.9)
+
+  // Where the cord's own anchor goes on the same glass: above the unit's middle, clear of it as it slides off
+  frame anchor_place = place(origin: [0, -78, stand + plate_t], z: [0, 0, -1], x: [1, 0, 0])
+  // Rounded, because a head or a hand could reach these edges
+  let side = plate_w / 2
+  let under = stand - lip_h
+  soft_corners = fillet(edges(near: [side, low[1], under + 2]) + edges(near: [-side, low[1], under + 2]), 4)
+  soft_rails = fillet(edges(near: [side, 0, under]) + edges(near: [-side, 0, under]), 2.5)
+  soft_rim = fillet(edges(near: [0, mid_y + plate_l / 2, stand]), 2.5)
+  let rim_y = mid_y - plate_l / 2 + 2.5
+  sketch upper_rim_view on yz { away = rect(3, 3, center: [rim_y - 1.5, stand + 1]) - circle(r: 2.5, center: [rim_y, stand + 2.5]) }
+  // Only between the rails, so that the lips keep a full root right to their ends
+  upper_rim = cut(upper_rim_view, depth: 88, both: true)
+  sketch rail_end_view on yz { away = rect(3, 3, center: [rim_y - 1.5, under - 0.5]) - circle(r: 2, center: [rim_y - 0.5, under + 2]) }
+  rail_ends = cut(rail_end_view, depth: 130, both: true)
+  frame slide_line = place(origin: [0, 0, stand], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.end, at: [0, 0])
+}

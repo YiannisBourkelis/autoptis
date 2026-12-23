@@ -1,0 +1,11 @@
+partdown 2
+part "M5 lock nut" {
+  // DIN 985: 8 across flats, 5 high
+  material "304 stainless"
+  color "#b9bcc0"
+  bought
+  designation "DIN 985 M5"
+  sketch plan on xy { outline = ngon(6, across: 8) - circle(d: 5) }
+  nut = extrude(plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

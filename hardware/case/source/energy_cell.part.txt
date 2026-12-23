@@ -1,0 +1,15 @@
+partdown 2
+part "Energy cell" {
+  // 50 F, 3.0 V supercapacitor, 18 x 40, from the maker's datasheet (up to 19 x 42 with tolerances)
+  mass 16 g
+  color "#5c6f8f"
+  bought
+  designation "Kyocera AVX SCCV40E506SRB, 50 F 3.0 V"
+  sketch can_plan on xy { outline = circle(d: 18.5) }
+  can = extrude(can_plan, 40)
+  rim = fillet(edges(can), 1)
+  sketch leads_plan on xy { leads = circle(d: 0.8, center: [-3.75, 0]) + circle(d: 0.8, center: [3.75, 0]) }
+  leads = extrude(leads_plan, 6, down: true)
+  color leads "#c9ccd0"
+  frame lead_end = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

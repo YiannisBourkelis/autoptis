@@ -1,0 +1,48 @@
+partdown 2
+part "Button board" {
+  // 60 x 40 perfboard with four switches, three lights and the buzzer. z = 0 is its front, facing the driver
+  mass 15 g
+  color "#c9a15a"
+  bought
+  designation "Home-made: 3 x Omron B3F-1060, 1 x B3F-4055, 3 x 3 mm LED, Same Sky CMI-1295-0585T 5 V active buzzer, 60 x 40 perfboard"
+  sketch board_plan on xy { outline = rect(60, 40) - repeat(circle(d: 2.2), at: [[-28, -18], [28, -18], [-28, 18], [28, 18]]) }
+  board = extrude(board_plan, 1.6)
+  sketch joints_plan on board.end { joints = rect(46, 32) }
+  joints = extrude(joints_plan, 1.8)
+  // Positions measured from the middle of the board. y points down here, because z points into the case
+  let small_y = -9.5
+  let light_y = -18.5
+  sketch small_plan on xy { bodies = repeat(rect(6, 6), at: [[-20, small_y], [-6, small_y], [8, small_y]]) }
+  small_bodies = extrude(small_plan, 3.5, down: true)
+  sketch small_tips_plan on xy { tips = repeat(circle(d: 3.5), at: [[-20, small_y], [-6, small_y], [8, small_y]]) }
+  small_tips = extrude(small_tips_plan, 7, down: true)
+  sketch save_plan on xy { body = rect(12, 12, center: [-6, 11.5]) }
+  save_body = extrude(save_plan, 3.5, down: true)
+  sketch save_tip_plan on xy { tip = rect(3.8, 3.8, center: [-6, 11.5]) }
+  save_tip = extrude(save_tip_plan, 7.3, down: true)
+  // CMI-1295-0585T, a 5 V buzzer that makes its own tone: 12 across and 9.5 tall, 0.5 either way, in its datasheet
+  sketch buzzer_plan on xy { buzzer = circle(d: 12, center: [16, 11.5]) }
+  buzzer = extrude(buzzer_plan, 9.5, down: true)
+  sketch flange_plan on xy(-9.9) { flanges = repeat(circle(d: 4), at: [[-20, light_y], [-6, light_y], [8, light_y]]) }
+  flanges = extrude(flange_plan, 1.1)
+  sketch rec_plan on xy(-9.5) { dome = circle(d: 3, center: [-20, light_y]) }
+  rec_light = extrude(rec_plan, 4.2, down: true)
+  sketch wifi_plan on xy(-9.5) { dome = circle(d: 3, center: [-6, light_y]) }
+  wifi_light = extrude(wifi_plan, 4.2, down: true)
+  sketch mic_plan on xy(-9.5) { dome = circle(d: 3, center: [8, light_y]) }
+  mic_light = extrude(mic_plan, 4.2, down: true)
+  domes = fillet(edges(rec_light.end, rec_light.sides) + edges(wifi_light.end, wifi_light.sides) + edges(mic_light.end, mic_light.sides), 1.4)
+  sketch leads_plan on xy { leads = repeat(rect(3.4, 0.6), at: [[-20, light_y], [-6, light_y], [8, light_y]]) }
+  leads = extrude(leads_plan, 9.5, down: true)
+  color joints "#b9bcc0"
+  color small_bodies "#606368"
+  color save_body "#606368"
+  color small_tips "#8a8d92"
+  color save_tip "#8a8d92"
+  color buzzer "#5a5c60"
+  color rec_light "#39c36b"
+  color wifi_light "#4b8dff"
+  color mic_light "#ffb02e"
+  color flanges "#e8e6dc"
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,22 @@
+partdown 2
+part "Card reader" {
+  // SanDisk MobileMate SDDR-B531, 30.5 x 20.7 x 8.8 with its plug, from the maker's page
+  mass 7 g
+  color "#5c5f66"
+  bought
+  designation "SanDisk MobileMate USB 3.0 microSD reader"
+  // y = 0 is the mouth of the USB port
+  sketch body_plan on xz { outline = rect(20.7, 8.8, corner: 2.5) }
+  body = extrude(body_plan, 18.5)
+  sketch plug_plan on xz { plug = rect(11.6, 4.5) }
+  // rough: how much of the length is plug isn't published
+  plug = extrude(plug_plan, 8.5, down: true)
+  sketch slot_plan on body.end { slot = rect(11.4, 1.2, center: [0, 1]) }
+  slot = cut(slot_plan, depth: 14)
+  sketch card_plan on xz(18.5) { card = rect(11, 0.9, center: [0, 1]) }
+  card = extrude(card_plan, 14, down: true)
+  card_end = extrude(card_plan, 0.8)
+  color plug "#c3c6ca"
+  color card_end "#d4483a"
+  frame mouth = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

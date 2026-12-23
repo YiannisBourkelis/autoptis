@@ -1,0 +1,51 @@
+{
+ "title": "Rear pod's eyelet, fall",
+ "format": "2.123",
+ "target": 2,
+ "body": "pod_shell",
+ "dependsOn": [
+  "rear_head",
+  "rear_camera"
+ ],
+ "partMaterial": "ASA",
+ "partMade": {
+  "formedBy": "",
+  "others": "drvouw2166136261:1m798,1t0rn,5gjkq,5jfcp,6gcxo,7w25x 5i0fq 6vwh8 0.05 91300 52.6 -1 24.4 -7.5,89s35,aejpe,aqusd,bzyrq,d19oa,f1lpl,ny4rz,q08ow,sipod,ta6bw,u4e30,ut9jg,uzgis 30oey yab2p 0.0527 90200 57 -1 24.4 -7.5,v1hxi,wummr,xxzzv,ydtvu,zidtq",
+  "ranOn": "drvouw2166136261z 645171937 3629257787 [0,0,1] 2847154781 1"
+ },
+ "partBox": [
+  [-25,-33.2,-23],
+  [25,-3.05,33.3]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "allowances": [
+  {
+   "name": "hot car, 80 °C",
+   "strength": 0.5,
+   "stiffness": 0.6
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Lid screws",
+   "faces": [
+    "lid_screws hole [0,-1,0] from [-23.55,-11.05,-12.85] to [-21.85,-3.05,-11.15] 0t7z-lbb2-314-4bfp-nwgh-@3jqq",
+    "lid_screws hole [0,-1,0] from [21.85,-11.05,-12.85] to [23.55,-3.05,-11.15] 0t7z-em1k-314-0fqe-ia4k-@bfih",
+    "lid_screws hole [0,-1,0] from [-23.55,-11.05,11.15] to [-21.85,-3.05,12.85] 0t7z-c520-314-ia4k-0fqe-@j9h0",
+    "lid_screws hole [0,-1,0] from [21.85,-11.05,11.15] to [23.55,-3.05,12.85] 0t7z-nsam-314-nwgh-4bfp-@9ecb"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Safety cord",
+   "faces": [
+    "eye hole [-1,0,0] from [16.8,-12.89,23.9] to [22.4,-7.5,29.3] 0t7z-lpm3-314-@xqey"
+   ],
+   "newtons": [12,-20,41],
+   "supports": false
+  }
+ ]
+}

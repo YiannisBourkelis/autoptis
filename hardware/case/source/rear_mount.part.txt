@@ -1,0 +1,72 @@
+partdown 2
+part "Rear window mount" {
+  // Holds the rear camera at the back window, with the hood's keyholes and latch. Drawn with the
+  // camera's side at y = 0 and the camera's middle at x = 0, z = 0
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#6b7076"
+  made by print(walls: 4, infill: 40, supports: false)
+  or made by print(walls: 4, infill: 40, supports: false), material "PETG", warning "Winter tests only: PETG softens at about 75 degrees C"
+
+  param plate_t: length = 3 in 3..3.2 "Plate thickness, same as the hood's face"
+  param reach: length = 39.5 in 39..48 "Hinge ahead of the plate, over the lens"
+  param pin_up: length = 42 in 41..55 "Hinge above the camera's middle"
+  param tail: length = 72 in 66..90 "Length below the camera's middle"
+
+  sketch plate_plan on xz(-plate_t) {
+    behind_camera = rect(50, 46, corner: 9)
+    neck = polygon([[-20, 20], [20, 20], [10, pin_up + 7], [-10, pin_up + 7]])
+    cable_tail = rect(27, tail - 16, center: [0, -(tail + 16) / 2], corner: 5)
+    outline = behind_camera + neck + cable_tail
+  }
+  plate = extrude(plate_plan, plate_t)
+  // Rounded, because a head could reach these edges. The side on the print bed gets a bevel with softened edges
+  bed_bevel = chamfer(edges(plate.start, plate.sides), 1.8)
+  soft_bed = fillet(edges(bed_bevel), 2.5)
+  // Thicker where the camera doesn't cover the plate, so that the front edges can be rounded too
+  let pad = 2.4
+  sketch pads_plan on xz(-0.4) {
+    tail_pad = rect(27, tail - 23.8, center: [0, -(tail + 23.8) / 2], corner: 5)
+    neck_pad = polygon([[-15.2, 33.6], [15.2, 33.6], [10, pin_up + 7], [-10, pin_up + 7]])
+    pads = tail_pad + neck_pad
+  }
+  pads = extrude(pads_plan, pad + 0.4)
+  soft_pads = fillet(edges(pads.end, pads.sides), 2.3)
+  // Reaches over the camera, so that glass from 20 degrees to upright clears the lens
+  sketch arm_view on yz {
+    arm = polygon([[0.5, 34], [0.5, pin_up + 7], [-reach, pin_up + 7], [-reach, pin_up - 7]])
+    knuckle = circle(d: 14, center: [-reach, pin_up])
+    outline = arm + knuckle
+  }
+  arm = extrude(arm_view, 14, both: true)
+  soft_arm = fillet(edges(arm.start + arm.end, arm.sides), 2.5)
+  frame pin_line = place(origin: [7, -reach, pin_up], z: [1, 0, 0], x: [0, 1, 0])
+  pin_hole = hole(pin_line, at: [0, 0], d: 5.3)
+
+  // The same keyholes, latch finger and groove as in the hood
+  sketch keyholes on xz {
+    way_in = repeat(circle(d: 6.8), at: [[-13, 10], [13, 10], [-13, -6], [13, -6]])
+    way_down = repeat(slot(from: [0, 0], to: [0, 9], width: 3.6), at: [[-13, 1], [13, 1], [-13, -15], [13, -15]])
+  }
+  pod_keyholes = cut(keyholes, depth: plate_t + 1)
+  sketch finger_gap on xz {
+    around = rect(10, 27, center: [0, -7.5]) - rect(8, 30, center: [0, -10])
+    catch = circle(d: 4.6, center: [0, 1])
+  }
+  latch_finger = cut(finger_gap, depth: plate_t + 1)
+  sketch bump_path on xz { path = slot(from: [0, 8.4], to: [0, 16], width: 5.4) }
+  bump_groove = cut(bump_path, depth: 1.3)
+
+  // Slots for cable ties: the camera's plug, the extension's socket, then the extension cable itself.
+  // Both halves of the plug are tied to the same plate, so a pull on the cable shouldn't part them
+  // rough: sized for USB plugs up to 17 wide
+  sketch tie_plan on xz(pad + 0.1) {
+    plug = repeat(rect(2.2, 5.2), at: [[-10, -34], [10, -34]])
+    socket = repeat(rect(2.2, 5.2), at: [[-10, -50], [10, -50]])
+    cable = repeat(rect(2.2, 5.2), at: [[-4.5, -64], [4.5, -64]])
+  }
+  tie_slots = cut(tie_plan, depth: plate_t + pad + 1)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame pin = place(origin: [0, -reach, pin_up], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(plate.start, at: [0, -30])
+}

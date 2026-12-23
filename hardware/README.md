@@ -1,6 +1,6 @@
 # Hardware
 
-Electronics, enclosure and parts list for Autoptis. Nothing here yet.
+Electronics, enclosure and parts list for Autoptis. So far there is a proposed [prototype parts list](parts-list.md), an untested [power board](power-board/README.md), an untested [case](case/README.md) to 3D print, and a [placement guide](placement-guide.md) with the airbag and mounting precautions.
 
 ## Licence
 

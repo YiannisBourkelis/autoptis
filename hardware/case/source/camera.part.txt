@@ -1,0 +1,33 @@
+partdown 2
+part "Camera board" {
+  // Arducam B0200. Board, hole pattern, lens and holder outline from the maker's datasheet
+  mass 25 g
+  color "#2f7d4f"
+  bought
+  designation "Arducam B0200 USB camera, IMX291, H.264"
+  sketch board_plan on xy {
+    outline = rect(38, 38) - repeat(circle(d: 2.2), at: [[-14, -14], [14, -14], [-14, 14], [14, 14]])
+  }
+  board = extrude(board_plan, 1.6, down: true)
+  // rough: holder height and rear connector aren't in the drawing
+  sketch holder_plan on xy(-0.1) { outline = rect(17, 17, corner: 1.5) }
+  holder = extrude(holder_plan, 13.1)
+  sketch thread_plan on xy(12.9) { outline = circle(d: 12) }
+  thread_body = extrude(thread_plan, 7.6)
+  // The lens front stands 23.5 above the sensor, and the sensor about 1 above the board
+  sketch lens_plan on xy(20) { outline = circle(d: 14) }
+  lens = extrude(lens_plan, 4.5)
+  sketch glass_plan on lens.end { outline = circle(d: 10) }
+  glass = cut(glass_plan, depth: 0.8)
+  sketch plug_plan on board.end { outline = rect(10, 5, center: [0, -14]) }
+  plug = extrude(plug_plan, 5.5)
+  sketch chip_plan on board.end { outline = rect(9, 9, center: [0, 3]) }
+  chip = extrude(chip_plan, 1.2)
+  color holder "#6a6c70"
+  color thread_body "#6a6c70"
+  color lens "#62646a"
+  color glass "#7f8fb8"
+  color plug "#e8e6dc"
+  color chip "#606368"
+  frame front = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

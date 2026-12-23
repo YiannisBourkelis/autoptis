@@ -1,0 +1,21 @@
+partdown 2
+part "USB-C power socket board" {
+  // Pololu item 3411. All sizes are from the maker's dimension drawing (30 July 2020)
+  mass 1.5 g
+  color "#2c7a4b"
+  bought
+  designation "Pololu USB 2.0 Type-C breakout, item 3411"
+  // The origin is the middle of the board's front edge, on its lower face. The socket looks toward +Y
+  sketch board_plan on xy {
+    outline = rect(20.3, 12.7, center: [0, -6.35]) - repeat(circle(d: 2.18), at: [[-7.6, -2.5], [7.6, -2.5]]) - repeat(circle(d: 1.02), at: row(from: [-8.89, -11.43], to: [8.89, -11.43], count: 8)) - repeat(circle(d: 1.02), at: [[-8.89, -8.89], [8.89, -8.89]])
+  }
+  board = extrude(board_plan, 1.02)
+  let top_z = 1.02
+  sketch shell_view on xz(-1) { shell = rect(8.9, 3.3, center: [0, top_z + 1.65], corner: 1.4) }
+  shell = extrude(shell_view, 7.3)
+  sketch mouth_view on xz(5) { mouth = rect(8.3, 2.5, center: [0, top_z + 1.65], corner: 1.2) - rect(6.6, 0.7, center: [0, top_z + 1.65]) }
+  mouth = cut(mouth_view, depth: 7)
+  color shell "#c3c6ca"
+  color mouth "#55575b"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

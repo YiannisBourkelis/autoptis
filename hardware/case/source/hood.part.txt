@@ -1,0 +1,283 @@
+partdown 2
+part "Hood" {
+  use head = part("camera_head.part")
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#c9ccc8"
+  made by print(walls: 5, infill: 100, supports: false)
+  or made by print(walls: 5, infill: 100, supports: false), material "PETG", warning "Winter tests only: PETG softens at about 75 degrees C"
+
+  param w: length = 138 in 130..160 "Width"
+  param d: length = 70 in 68..90 "Depth"
+  param front_h: length = 49 in 48..60 "Height at the windscreen side"
+  param slope: angle = 20 in 15..28 "Slope of the top"
+  param wall: length = 2.6 in 2..4 "Side and top wall"
+  param face_t: length = 3 in 2.6..4 "Driver's face thickness"
+  param floor_t: length = 3 in 2.6..4 "Floor thickness, used by the chassis"
+  param front_t: length = 3 in 2.6..4 "Front wall thickness, used by the chassis"
+  param pin_y: length = 8 in -5..12 "Hinge position"
+  param pin_up: length = 9 in 8.5..14 "Hinge height above the top"
+  param ear_t: length = 9.5 in 8..10 "Hinge plate thickness"
+  param fork_gap: length = 11.4 in 11.2..12 "Room between the two hinge plates"
+  param rail_h: length = 6 in 3..7 "Height of the rails on top"
+  param pod_x: length = 40.5 in 36..41 "Rear camera position, sideways"
+  param pod_z: length = 40 in 38..42 "Rear camera position, height"
+  param cam_x: length = 38.5 in 36..40 "Front camera position, sideways"
+  param cam_z: length = 25 in 24..26 "Front camera height"
+  param tilt_out: length = 38 in 38..42 "Front camera tilt axis, ahead of the middle"
+  param lip: length = 9 in 9..12 "Front camera collar, ahead of the tilt axis"
+
+  let half_w = w / 2
+  let half_d = d / 2
+  let rise = tan(slope)
+  let top_at = formula(y, is: front_h + (half_d - y) * rise)
+  let skin = (wall + 0.5) / cos(slope)
+  let in_x = half_w - wall
+  let in_y = half_d - face_t
+  let open_y = half_d - front_t
+  let pin_z = top_at(pin_y) + pin_up / cos(slope)
+
+  // The whole outside: low at the windscreen, high at the driver, so it tucks under the glass
+  sketch side_view on yz {
+    outline = polygon([[-half_d, 0], [half_d, 0], [half_d, front_h], [-half_d, top_at(-half_d)]])
+  }
+  block = extrude(side_view, w, both: true)
+  // The hollow, open at the bottom and the front
+  sketch hollow_view on yz {
+    space = polygon([[-in_y, -5], [half_d + 5, -5], [half_d + 5, top_at(half_d + 5) - skin], [-in_y, top_at(-in_y) - skin]])
+  }
+  hollow = cut(hollow_view, depth: 2 * in_x, both: true)
+  // Keeps the wall even under the soft shoulders
+  inner_shoulders = fillet(edges(near: [in_x, 0, top_at(0) - skin]) + edges(near: [-in_x, 0, top_at(0) - skin]), 7.4)
+  // Soft shoulders that run from front to back
+  shoulders = fillet(edges(block.side(outline.edge[2]), block.start + block.end), 10)
+  // A bevel with softened edges, not a plain round, because this face lies on the print bed
+  face_bevel = chamfer(edges(block.side(outline.edge[3]), block.start + block.end + block.side(outline.edge[2]) + shoulders), 3)
+  soft_face = fillet(edges(face_bevel, block.side(outline.edge[3]) + block.start + block.end + block.side(outline.edge[2]) + shoulders), 2.6)
+  // The chassis fills the bottom and the windscreen side. Above the front camera the roof goes on, as a visor
+  no_floor = cut(below: xy(floor_t))
+  let visor_w = head.width + 6
+  sketch front_gap on xz(-open_y) { gap = rect(200, 200, center: [0, 60]) - rect(visor_w, 60, center: [cam_x, 72]) }
+  no_front = cut(front_gap, depth: 20)
+  // why: this visor is the roof of the front camera's opening. As part of the chassis it was a 41 bridge that could sag.
+  // Here it stands upright on the printer
+  sketch visor_view on yz(cam_x - visor_w / 2) {
+    solid = polygon([[half_d - 2, top_at(half_d - 2) - 0.8], [half_d, front_h], [tilt_out + lip, front_h], [tilt_out + lip, front_h - 5.2], [half_d + 0.2, front_h - 5.2], [half_d, top_at(half_d) - skin + 0.01], [half_d - 2, top_at(half_d - 2) - skin + 0.6]])
+    head_room = circle(r: head.radius + 0.5, center: [tilt_out, cam_z])
+    outline = solid - head_room
+  }
+  visor = extrude(visor_view, visor_w)
+  soft_visor_corners = fillet(edges(near: [cam_x - visor_w / 2, tilt_out + lip, front_h - 2.6]) + edges(near: [cam_x + visor_w / 2, tilt_out + lip, front_h - 2.6]), 4)
+  soft_visor = fillet(edges(near: [cam_x, tilt_out + lip, front_h]) + edges(near: [cam_x, tilt_out + lip, front_h - 5.2]), 2.5)
+  // The same room under the soft inner shoulder, which would touch the chassis's collar
+  sketch collar_room_view on yz(cam_x + visor_w / 2 + 1) { room = circle(r: head.radius + 0.5, center: [tilt_out, cam_z]) - rect(20, 60, center: [open_y - 11, cam_z]) }
+  collar_room = cut(collar_room_view, depth: visor_w + 2)
+  // Corner blocks at the driver's side that take two chassis screws from below
+  let post_x = in_x - 3.5
+  let post_back = -in_y + 4.5
+  sketch post_plan on xy(floor_t) {
+    back_left = polygon([[-in_x - 1, -in_y - 1], [-in_x + 7.4, -in_y - 1], [-in_x + 7.4, post_back + 4], [-in_x - 1, post_back + 4]])
+    all = back_left + mirror(back_left, across: y)
+  }
+  posts = extrude(post_plan, 6.4)
+  // 4.0 holes for M3 heat-set inserts, 5.7 long
+  insert_holes = hole(posts.start, at: [[-post_x, post_back, 0], [post_x, post_back, 0]], d: 4, depth: 6.4)
+  // At the windscreen side, a screw goes in through each side wall
+  let side_screw_y = open_y - 5
+  let side_screw_z = floor_t + 6.5
+  frame left_side_out = place(origin: [-half_w, side_screw_y, side_screw_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame right_side_out = place(origin: [half_w, side_screw_y, side_screw_z], z: [1, 0, 0], x: [0, 1, 0])
+  left_side_hole = hole(left_side_out, at: [0, 0], d: 3.4, depth: wall + 1)
+  right_side_hole = hole(right_side_out, at: [0, 0], d: 3.4, depth: wall + 1)
+
+  // A fork on each side: two plates hold the hinge plate's ear between them.
+  // why: with one plate a side, all the twist went into two screw holes, and the 20 g crash estimate failed at 1.35 against 2
+  sketch ear_view on yz {
+    disc = circle(d: 15, center: [pin_y, pin_z])
+    root = polygon([[pin_y - 15, top_at(pin_y - 15) - 1.5], [pin_y + 13, top_at(pin_y + 13) - 1.5], [pin_y + 6, pin_z + 3.6], [pin_y - 6, pin_z + 3.6]])
+    // Rails along the top spread the load from the ears, so that the thin top doesn't bend
+    rail = polygon([[-in_y, top_at(-in_y) - 1.5], [open_y - 1, top_at(open_y - 1) - 1.5], [20, top_at(20) + rail_h], [-20, top_at(-20) + rail_h]])
+    // No notch between rail and ear, because a crack would start there
+    fill = polygon([[pin_y - 4, pin_z + 6.2], [-16, top_at(-16) + rail_h], [-16, top_at(-16) - 1], [pin_y - 4, top_at(pin_y - 4) - 1]])
+    outline = disc + root + rail + fill
+  }
+  // The safety cord's eyelets. One cord goes through both, so that they share the pull. They are part of the case itself,
+  // so the cord still holds the unit
+  // if the tape, the quick release or the hinge lets go
+  let eye_y = -18
+  let eye_z = top_at(eye_y) + 6
+  sketch eye_view on yz {
+    ring = circle(d: 20, center: [eye_y, eye_z]) - polygon([[-60, top_at(-60) - 1], [40, top_at(40) - 1], [40, 0], [-60, 0]])
+    foot = polygon([[-in_y + 0.4, top_at(-in_y) - 0.6], [eye_y - 7.07, eye_z + 7.07], [eye_y + 7.07, eye_z + 7.07], [eye_y + 13, top_at(eye_y + 13) + rail_h], [eye_y + 13, top_at(eye_y + 13)], [-in_y, top_at(-in_y) - 1.5]])
+    // Fills the valley between the eyelet and the hinge, where the pull would open it
+    saddle = polygon([[eye_y + 4, top_at(eye_y + 4)], [eye_y + 4, eye_z + 3.6], [pin_y - 1, pin_z + 6.8], [pin_y - 1, top_at(pin_y - 1)]])
+    outline = ring + foot + saddle
+  }
+  let fork_out = 50
+  let fork_in = fork_out - 2 * ear_t - fork_gap
+  // The inner plates are this much thicker, so that the nut pockets take nothing from the wall around the screw
+  let nut_deep = 3
+  left_ear = extrude(ear_view, ear_t, from: -fork_out)
+  right_ear = extrude(ear_view, ear_t, from: fork_out - ear_t)
+  left_inner_ear = extrude(ear_view, ear_t + nut_deep, from: -fork_in - ear_t)
+  right_inner_ear = extrude(ear_view, ear_t + nut_deep, from: fork_in - nut_deep)
+  left_eye = extrude(eye_view, ear_t, from: -fork_out)
+  right_eye = extrude(eye_view, ear_t, from: fork_out - ear_t)
+  frame pin_line = place(origin: [fork_out, pin_y, pin_z], z: [1, 0, 0], x: [0, 1, 0])
+  pin_holes = hole(pin_line, at: [0, 0], d: 5.3)
+  sketch eye_plan on yz { eye = circle(d: 7, center: [eye_y, eye_z]) }
+  left_eyelet = cut(eye_plan, depth: ear_t + 1, from: -fork_out - 0.5)
+  right_eyelet = cut(eye_plan, depth: ear_t + 1, from: fork_out - ear_t - 0.5)
+  // Rounded, because a head or a hand could reach these edges, and a sharp edge would cut the cord
+  soft_eyes = fillet(edges(left_eyelet.walls) + edges(right_eyelet.walls), 2)
+  soft_left_fork = fillet(edges(left_ear.start + left_eye.start, left_ear.sides + left_eye.sides), 2.5)
+  soft_right_fork = fillet(edges(right_ear.end + right_eye.end, right_ear.sides + right_eye.sides), 2.5)
+  soft_left_inner = fillet(edges(left_inner_ear.end, left_inner_ear.sides), 2.5)
+  soft_right_inner = fillet(edges(right_inner_ear.start, right_inner_ear.sides), 2.5)
+  soft_gaps = fillet(edges(left_ear.end + left_eye.end, left_ear.sides + left_eye.sides) + edges(right_ear.start + right_eye.start, right_ear.sides + right_eye.sides) + edges(left_inner_ear.start, left_inner_ear.sides) + edges(right_inner_ear.end, right_inner_ear.sides), 1.5)
+  // Pockets that hold the M5 lock nuts, so one Allen key is enough
+  sketch nut_view on yz { nut = ngon(6, across: 8.2, center: [pin_y, pin_z]) }
+  right_nut = cut(nut_view, depth: nut_deep, from: -fork_in)
+  left_nut = cut(nut_view, depth: nut_deep, from: fork_in - nut_deep)
+
+  // Warm air from the charging resistor leaves here
+  let vent_mid = -2
+  sketch vent_plan on xy(90) {
+    slots = repeat(slot(from: [0, vent_mid - 10.7], to: [0, vent_mid + 10.7], width: 3), at: row(from: [-14, 0], to: [14, 0], count: 6))
+  }
+  roof_vents = cut(vent_plan, depth: 45)
+  // Side openings let cooler air in low down
+  sketch side_vent_view on yz {
+    slots = repeat(slot(from: [-14, 0], to: [12, 0], width: 3), at: [[0, 19], [0, 25], [0, 31]])
+  }
+  side_vents = cut(side_vent_view)
+
+  // Rails under the top: the GPS receiver slides in from the windscreen side
+  // rough: 38 x 49 x 16 is the maker's outline; its corner shape and cable exit aren't in the drawing
+  let gps_l = 22.6
+  let gps_drop = 16.6 / cos(slope)
+  sketch rail_view on yz {
+    side = polygon([[-in_y - 0.5, top_at(-in_y) - skin + 1], [18, top_at(18) - skin + 1], [18, top_at(18) - skin - gps_drop - 2], [-in_y - 0.5, top_at(-in_y) - skin - gps_drop - 2]])
+  }
+  sketch lip_view on yz {
+    lip = polygon([[-in_y - 0.5, top_at(-in_y) - skin - gps_drop], [18, top_at(18) - skin - gps_drop], [18, top_at(18) - skin - gps_drop - 2], [-in_y - 0.5, top_at(-in_y) - skin - gps_drop - 2]])
+  }
+  gps_rail = extrude(rail_view, 1.6, from: gps_l)
+  // A brace from the rail down the driver's face. A crash pulls this face forward, and the rail's sharp corner took all of it
+  let brace_low = 32
+  let brace_out = -14.2
+  sketch brace_view on yz {
+    brace = polygon([[-in_y - 0.5, brace_low], [-in_y + 1.5, brace_low], [brace_out, top_at(brace_out) - skin - gps_drop - 1.5], [brace_out, top_at(brace_out) - skin - 1], [-in_y - 0.5, top_at(-in_y) - skin + 1]])
+  }
+  face_brace = extrude(brace_view, 3.6, from: gps_l - 2)
+  gps_left_lip = extrude(lip_view, 5, from: gps_l)
+  gps_right_lip = extrude(lip_view, in_x - 60, from: 60.5)
+
+  // Room for the rear camera's screw heads when it lifts off; the slant prints without supports
+  sketch lip_ramp_plan on xy(55) { ramp = polygon([[gps_l + 1.6, -in_y], [30, -in_y], [30, -in_y + 7.8], [gps_l + 1.6, -in_y + 2.4]]) }
+  lip_ramp = cut(lip_ramp_plan, depth: 14)
+
+  // Posts for the 60 x 40 button board
+  // rough: the hole pattern of 4 x 6 cm perfboard varies by maker
+  sketch board_posts on xz(in_y) {
+    posts = repeat(circle(d: 6), at: [[-62, 25.5], [-6, 25.5], [-62, 61.5], [-6, 61.5]])
+  }
+  button_board_posts = extrude(board_posts, 10, down: true)
+  button_board_screws = hole(button_board_posts.end, at: [[-62, 0, 25.5], [-6, 0, 25.5], [-62, 0, 61.5], [-6, 0, 61.5]], d: 1.7, depth: 8)
+
+  // Openings in the driver's face
+  let light_x = [-54, -40, -26]
+  sketch light_openings on xz(half_d) {
+    lights = repeat(circle(d: 3.3), at: [[light_x[0], 62], [light_x[1], 62], [light_x[2], 62]])
+  }
+  lights = cut(light_openings, depth: face_t + 1)
+  sketch button_openings on xz(half_d) {
+    small = repeat(circle(d: 9.6), at: [[light_x[0], 53], [light_x[1], 53], [light_x[2], 53]])
+    save = circle(d: 21.6, center: [-40, 32])
+  }
+  button_holes = cut(button_openings, depth: face_t + 1)
+  sketch sound_openings on xz(half_d) {
+    middle = circle(d: 1.8, center: [-18, 32])
+    around = repeat(circle(d: 1.8), at: ring(center: [-18, 32], d: 8, count: 6))
+  }
+  buzzer_holes = cut(sound_openings, depth: face_t + 1)
+  // A seat for the 12 x 9.5 buzzer: a ring that guides the sound to the holes, and 0.5 of extra depth,
+  // because the maker allows 0.5 either way
+  sketch buzzer_ring_plan on xz(in_y) { ring_wall = circle(d: 15.8, center: [-18, 32]) - circle(d: 13, center: [-18, 32]) }
+  buzzer_ring = extrude(buzzer_ring_plan, 2.5, down: true)
+  frame buzzer_floor = place(origin: [-18, -in_y, 32], z: [0, 1, 0], x: [1, 0, 0])
+  sketch buzzer_seat_plan on buzzer_floor { seat = circle(d: 13) }
+  buzzer_seat = cut(buzzer_seat_plan, depth: 0.5)
+  // A raised key stops the SAVE button from turning
+  sketch key_plan on xz(in_y) { key = rect(8, 2, center: [-40, 18.3]) }
+  save_key = extrude(key_plan, 2.2, down: true)
+
+  // Card and rear camera openings. Their open bottoms let the chassis drop out with both still plugged in
+  sketch slot_openings on xz(half_d) {
+    card = rect(23, 20, center: [-1.3, 3.4], corner: 2)
+    plug = rect(20, 20, center: [22.3, 4], corner: 2)
+  }
+  card_and_plug = cut(slot_openings, depth: face_t + 1)
+
+  // Keyholes for the four screw heads on the back of the rear camera
+  sketch keyholes on xz(half_d) {
+    way_in = repeat(circle(d: 6.8), at: [[pod_x - 13, pod_z + 10], [pod_x + 13, pod_z + 10], [pod_x - 13, pod_z - 6], [pod_x + 13, pod_z - 6]])
+    way_down = repeat(slot(from: [0, 0], to: [0, 9], width: 3.6), at: [[pod_x - 13, pod_z + 1], [pod_x + 13, pod_z + 1], [pod_x - 13, pod_z - 15], [pod_x + 13, pod_z - 15]])
+  }
+  pod_keyholes = cut(keyholes, depth: face_t + 1)
+  // A springy finger: a bump on the camera pod clicks into its hole
+  sketch finger_gap on xz(half_d) {
+    around = rect(10, 27, center: [pod_x, pod_z - 7.5]) - rect(8, 30, center: [pod_x, pod_z - 10])
+    catch = circle(d: 4.6, center: [pod_x, pod_z + 1])
+  }
+  latch_finger = cut(finger_gap, depth: face_t + 1)
+  sketch bump_path on xz(half_d) { path = slot(from: [pod_x, pod_z + 8.4], to: [pod_x, pod_z + 16], width: 5.4) }
+  bump_groove = cut(bump_path, depth: 1.3)
+
+  // Labels, sunk into the face that lies on the print bed
+  sketch labels on xz(half_d) {
+    rec = text("REC", height: 3.4, font: bold, at: [light_x[0], 43.6], align: center)
+    wifi = text("WIFI", height: 3.4, font: bold, at: [light_x[1], 43.6], align: center)
+    mic = text("MIC", height: 3.4, font: bold, at: [light_x[2], 43.6], align: center)
+    card = text("CARD", height: 3.4, font: bold, at: [-1.3, 16.4], align: center)
+    name = text("AUTOPTIS", height: 4.6, font: bold, at: [-40, 9.5], align: center)
+  }
+  lettering = cut(labels, depth: 0.5)
+
+  // Webs in the corner behind the driver's face, under the eyelets, where the safety cord pulls hardest
+  let web_y = -in_y - 0.5
+  sketch web_view on yz { web = polygon([[web_y, top_at(web_y) - skin + 0.6], [web_y, top_at(web_y) - skin - 9.5], [web_y + 1.4, top_at(web_y) - skin - 9.5], [web_y + 6, top_at(web_y + 6) - skin - 1.2], [web_y + 6, top_at(web_y + 6) - skin + 0.6]]) }
+  left_web = extrude(web_view, 7.8, from: -51)
+  right_web = extrude(web_view, 14, from: 39)
+
+  // Tongues that drop into grooves on the chassis and hold the front wall against the top
+  let hook_y = open_y - 2.8
+  sketch hook_view on yz {
+    hook = polygon([[hook_y - 0.8, top_at(hook_y) - skin + 1], [hook_y + 0.8, top_at(hook_y) - skin + 1], [hook_y + 0.8, top_at(hook_y) - skin - 3.3], [hook_y - 0.8, top_at(hook_y) - skin - 3.3]])
+  }
+  left_hook = extrude(hook_view, 19.4, from: -60.2)
+  right_hook = extrude(hook_view, 15.4, from: 3)
+  // Slanted feet at their ends, past the grooves, so that the tongues print as short bridges and don't sag
+  sketch hook_foot_view on yz {
+    foot = polygon([[hook_y, top_at(hook_y) - skin - 3.3], [hook_y - 0.8, top_at(hook_y) - skin - 3.3], [hook_y - 7.8, top_at(hook_y) - skin + 3.7], [hook_y, top_at(hook_y) - skin + 1]])
+  }
+  hook_foot_a = extrude(hook_foot_view, 3, from: -60.2)
+  hook_foot_b = extrude(hook_foot_view, 3, from: -43.8)
+  hook_foot_c = extrude(hook_foot_view, 2.9, from: 3)
+  hook_foot_d = extrude(hook_foot_view, 2.6, from: 15.8)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame pin = place(origin: [0, pin_y, pin_z], z: [1, 0, 0], x: [0, cos(slope), -sin(slope)])
+  frame pod_seat = place(origin: [pod_x, -half_d, pod_z], z: [0, 0, 1])
+  frame save_seat = place(origin: [-40, -half_d - 1, 32], z: [0, 1, 0], x: [1, 0, 0])
+  frame rec_seat = place(origin: [light_x[0], -half_d - 1, 53], z: [0, 1, 0], x: [1, 0, 0])
+  frame wifi_seat = place(origin: [light_x[1], -half_d - 1, 53], z: [0, 1, 0], x: [1, 0, 0])
+  frame mic_seat = place(origin: [light_x[2], -half_d - 1, 53], z: [0, 1, 0], x: [1, 0, 0])
+  frame button_way = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame board_seat = place(origin: [-34, -in_y + 10, 43.5], z: [0, 1, 0], x: [1, 0, 0])
+  frame gps_seat = place(origin: [43.7, -25.5, top_at(-25.5) - skin], z: [0, sin(slope), cos(slope)], x: [1, 0, 0])
+  frame left_ear_out = place(origin: [-fork_out, pin_y, pin_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame right_ear_out = place(origin: [fork_out, pin_y, pin_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame left_nut_seat = place(origin: [-fork_in, pin_y, pin_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame right_nut_seat = place(origin: [fork_in, pin_y, pin_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, -half_d, 35], z: [0, -1, 0])
+}

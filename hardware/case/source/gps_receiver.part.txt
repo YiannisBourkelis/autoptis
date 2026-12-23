@@ -1,0 +1,14 @@
+partdown 2
+part "GPS receiver" {
+  // DFRobot TEL0138, 38 x 49 x 16 from the maker's page
+  mass 40 g
+  color "#5c5f66"
+  bought
+  designation "DFRobot TEL0138 USB GPS receiver"
+  // rough: only the outline size is published
+  sketch plan on xy(-0.3) { outline = rect(38, 49, center: [0, 24.5], corner: 5) }
+  body = extrude(plan, 16, down: true)
+  soft = fillet(edges(body.end, body.sides), 1.5)
+  soft_top = fillet(edges(body.start, body.sides), 3)
+  frame top_edge = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

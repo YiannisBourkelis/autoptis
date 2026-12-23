@@ -1,0 +1,39 @@
+partdown 2
+part "USB hub board" {
+  // Waveshare USB HUB HAT (B). Board, ports, capacitors and spring pins measured on the maker's STEP file
+  mass 22 g
+  color "#2b5fa8"
+  bought
+  designation "Waveshare USB HUB HAT (B)"
+  // The origin is a corner of the board, on its lower face
+  sketch board_plan on xy {
+    outline = rect(65, 30, center: [32.5, 15], corner: 3) - repeat(circle(d: 2.75), at: [[3.5, 3.5], [61.5, 3.5], [3.5, 26.5], [61.5, 26.5]])
+  }
+  board = extrude(board_plan, 1.6)
+  sketch ports_plan on xy {
+    end_a = rect(12.23, 13.4, center: [6, 15])
+    end_b = rect(12.23, 13.4, center: [59.28, 15])
+    side_a = rect(13.4, 12.23, center: [20.7, 5.5])
+    side_b = rect(13.4, 12.23, center: [44.3, 5.5])
+  }
+  ports = extrude(ports_plan, 6.6, down: true)
+  sketch mouths_a on xz(0.7) { mouths = rect(12, 5, center: [20.7, -3.4]) + rect(12, 5, center: [44.3, -3.4]) }
+  side_mouths = cut(mouths_a, depth: 9)
+  sketch mouths_b on yz(-0.2) { mouth = rect(12, 5, center: [15, -3.4]) }
+  end_mouth_a = cut(mouths_b, depth: 9, from: -9)
+  sketch mouths_c on yz(65.5) { mouth = rect(12, 5, center: [15, -3.4]) }
+  end_mouth_b = cut(mouths_c, depth: 9)
+  sketch cans_plan on xy { cans = repeat(circle(d: 6.6), at: [[17.9, 17.5], [17.9, 25.2], [46.8, 17.5], [46.8, 25.2]]) }
+  cans = extrude(cans_plan, 6, down: true)
+  sketch spacer_plan on board.top { spacers = repeat(ngon(6, across: 5), at: [[3.5, 3.5], [61.5, 3.5], [3.5, 26.5], [61.5, 26.5]]) }
+  // rough: the height of the brass spacers in the kit isn't published
+  spacers = extrude(spacer_plan, 6)
+  color ports "#c3c6ca"
+  color side_mouths "#e9e9e6"
+  color end_mouth_a "#e9e9e6"
+  color end_mouth_b "#e9e9e6"
+  color cans "#d5d7da"
+  color spacers "#d8b45a"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame top_seat = place(origin: [0, 0, 7.6], z: [0, 0, 1])
+}

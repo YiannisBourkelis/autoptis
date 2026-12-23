@@ -1,0 +1,17 @@
+partdown 2
+part "M5 hinge screw" {
+  // ISO 7380: head 9.5 across, 2.75 high, with a DIN 985 lock nut
+  material "304 stainless"
+  color "#b9bcc0"
+  bought
+  param length: length = 16 in 10..40 "Length"
+  designation "ISO 7380 M5 x {length}"
+  sketch head_plan on xy { head = circle(d: 9.5) }
+  head = extrude(head_plan, 2.75)
+  dome = fillet(edges(head.end, head.sides), 1.8)
+  sketch shank_plan on xy { shank = circle(d: 5) }
+  shank = extrude(shank_plan, length, down: true)
+  sketch key_plan on head.end { key = ngon(6, across: 3) }
+  key = cut(key_plan, depth: 1.5)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

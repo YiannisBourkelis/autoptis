@@ -1,0 +1,38 @@
+partdown 2
+part "Rear glass plate" {
+  // Sticks to the back window with foam tape. The hinge pin line is this part's origin
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#6b7076"
+  made by print(walls: 5, infill: 50, supports: false)
+  or made by print(walls: 5, infill: 50, supports: false), material "PETG", warning "Winter tests only: PETG softens at about 75 degrees C"
+
+  param plate_w: length = 60 in 50..80 "Width"
+  param plate_l: length = 40 in 36..46 "Length along the glass"
+  param plate_t: length = 3 in 2.6..5 "Thickness"
+  param stand: length = 7.4 in 7.2..14 "Pin to plate"
+  let ear_in = 7.2
+  let ear_t = 6.5
+
+  sketch plate_plan on xy(stand) { outline = rect(plate_w, plate_l, corner: 10) }
+  plate = extrude(plate_plan, plate_t)
+  soft_rim = fillet(edges(plate.start, plate.sides), 2.5)
+  sketch ear_view on yz {
+    disc = circle(d: 14)
+    root = polygon([[-13, stand + 0.5], [13, stand + 0.5], [6, -3.6], [-6, -3.6]])
+    outline = disc + root
+  }
+  left_ear = extrude(ear_view, ear_t, from: -ear_in - ear_t)
+  right_ear = extrude(ear_view, ear_t, from: ear_in)
+  soft_ears = fillet(edges(left_ear.start, left_ear.sides) + edges(right_ear.end, right_ear.sides), 2)
+  frame pin_line = place(origin: [ear_in + ear_t, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  pin_holes = hole(pin_line, at: [0, 0], d: 5.3)
+  // Holds the M5 lock nut, so one Allen key is enough
+  sketch nut_view on yz { nut = ngon(6, across: 8.2) }
+  nut_pocket = cut(nut_view, depth: 4.4, from: -(ear_in + ear_t))
+  // Where the rear cord's own anchor goes on the same glass
+  frame anchor_place = place(origin: [55, 0, stand + plate_t], z: [0, 0, -1], x: [1, 0, 0])
+  frame pin = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame left_out = place(origin: [-ear_in - ear_t, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame nut_seat = place(origin: [ear_in + ear_t - 4.4, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(plate.end, at: [0, 0])
+}

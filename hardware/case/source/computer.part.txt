@@ -1,0 +1,28 @@
+partdown 2
+part "Raspberry Pi Zero 2 W" {
+  // 65 x 30 board, 58 x 23 holes and connector places from the maker's drawing. Heights are measured by eye from photos
+  mass 13 g
+  color "#2c7a4b"
+  bought
+  designation "Raspberry Pi Zero 2 W, the one without pins"
+  sketch board_plan on xy {
+    outline = rect(65, 30, center: [32.5, 15], corner: 3) - repeat(circle(d: 2.75), at: [[3.5, 3.5], [61.5, 3.5], [3.5, 26.5], [61.5, 26.5]])
+  }
+  board = extrude(board_plan, 1.4)
+  // No pins: the wires are soldered straight into the holes, which leaves more room under the power board
+  sketch pads_plan on board.top { pads = repeat(circle(d: 1.7), at: grid(center: [32.5, 26.5], count: [20, 2], step: [2.54, 2.54])) }
+  pads = extrude(pads_plan, 0.05)
+  sketch ports_plan on board.top {
+    hdmi = rect(11.2, 7.6, center: [12.4, 3.2])
+    usb = rect(7.6, 5.4, center: [41.4, 2])
+    power = rect(7.6, 5.4, center: [54, 2])
+    card = rect(12, 12, center: [7.6, 17])
+  }
+  ports = extrude(ports_plan, 2.8)
+  sketch chip_plan on board.top { chip = rect(15, 15, center: [27.4, 14]) }
+  chip = extrude(chip_plan, 1)
+  color pads "#d8b45a"
+  color ports "#b9bcc0"
+  color chip "#55575b"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

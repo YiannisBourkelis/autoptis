@@ -1,0 +1,118 @@
+{
+ "title": "Crash, 20 g",
+ "format": "2.123",
+ "target": 2,
+ "body": "hinge_plate",
+ "dependsOn": [
+  "glass_plate",
+  "hood",
+  "chassis",
+  "pod_shell",
+  "rear_camera",
+  "front_camera",
+  "gps_receiver",
+  "power_board",
+  "usb_hub",
+  "low_cell",
+  "front_head",
+  "rear_head"
+ ],
+ "partMaterial": "ASA",
+ "partMade": {
+  "formedBy": "",
+  "others": "drvouw2166136261:1m798,1t0rn,36xnc o5uho tntfp 0.0171 173000 0 40.5 -41.3 -50.7,5gjkq sz9jc ga9fg 0.106 1710000 0 0 10.6 -22.5,5jfcp,6gcxo cz025 hks5a 0.045 140000 0 -12 14.7 -27.5,7w25x vs9zp 7sonu 0.05 172000 52.6 39.5 1.8 -40.4,89s35,aejpe,aqusd 5ox7p 7sonu 0.032 70900 10.3 -54.5 19.4 -39.5,bzyrq,d19oa,f1lpl,ny4rz,q08ow,sipod,ta6bw 36805 tntfp 0.022 60800 0 10.6 21.1 -53,u4e30,ut9jg debiy tntfp 0.04 47100 0 43.7 -3.1 -21.3,uzgis zp6yv 7sonu 0.0527 177000 57 39.5 1.8 -40.4,wummr rgq3f o80cg 0.0358 67200 0 0 -1 12.7,xxzzv,ydtvu,zidtq q9vgu 4adkg 0.0608 1120000 0 0 19.9 -38.5",
+  "touchedWhenRun": [1,1,1,1,1,1,1,1,1],
+  "ranOn": "drvouw2166136261z 2769840996 744214427 [0,-0.5,0.866] 960484809 1"
+ },
+ "partBox": [
+  [-49.91,-41.87,-6.99],
+  [49.91,21.8,13.85]
+ ],
+ "partUp": [0,-0.5,0.866],
+ "down": [0,0.5,-0.87],
+ "seconds": 0,
+ "allowances": [
+  {
+   "name": "hot car, 80 °C",
+   "strength": 0.5,
+   "stiffness": 0.6
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Lower end, pressed on the plate",
+   "faces": [
+    "thumb flat [0,0,1] from [-48.86,-32,13.85] to [48.86,21.8,13.85] 0t7z-lpm3-76-@cva5"
+   ],
+   "between": {
+    "y": [8,21.8]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Left hinge",
+   "faces": [
+    "pin_holes hole [-1,0,0] from [-40.3,-2.65,-2.65] to [-29.3,2.65,2.65] 0t7z-m3x4-314-j0bz-@p97o"
+   ],
+   "newtons": [0,48.1,24.6],
+   "supports": false
+  },
+  {
+   "name": "Left tilt",
+   "faces": [
+    "left_pad flat [-1,0,0] from [-40.3,-26.56,-5.49] to [-40.3,17.66,8.53] 0t7z-lpm3-38-@kauw"
+   ],
+   "torque_Nmm": [1700,0,0],
+   "supports": false
+  },
+  {
+   "name": "Right hinge",
+   "faces": [
+    "pin_holes hole [-1,0,0] from [29.3,-2.65,-2.65] to [40.3,2.65,2.65] 0t7z-s0yb-314-j0bz-@p97o"
+   ],
+   "newtons": [0,48.1,24.6],
+   "supports": false
+  },
+  {
+   "name": "Right tilt",
+   "faces": [
+    "right_pad flat [1,0,0] from [40.3,-26.56,-5.49] to [40.3,17.66,8.53] 0t7z-lpm3-38-@dekw"
+   ],
+   "torque_Nmm": [1700,0,0],
+   "supports": false
+  },
+  {
+   "name": "Left upper lip",
+   "faces": [
+    "tab_bevels flat [-0.7,0.1,-0.71] from [-49.91,-30.8,5.85] to [-38.82,19.4,11.6] 0t7z-lpm3-31-@swyo"
+   ],
+   "newtons": [54,-7.56,54],
+   "supports": false
+  },
+  {
+   "name": "Left upper side",
+   "faces": [
+    "plate flat [-0.99,0.14,0] from [-49.89,-28.52,11.6] to [-47.78,-13.5,12.55] 0t7z-u48q-45-v2db-4zim-@2c36"
+   ],
+   "newtons": [30,-4.2,0],
+   "supports": false
+  },
+  {
+   "name": "Right upper lip",
+   "faces": [
+    "tab_bevels flat [0.7,0.1,-0.71] from [38.82,-30.8,5.85] to [49.91,19.4,11.6] 0t7z-lpm3-31-@zbgi"
+   ],
+   "newtons": [-54,-7.56,54],
+   "supports": false
+  },
+  {
+   "name": "Right upper side",
+   "faces": [
+    "plate flat [0.99,0.14,0] from [47.78,-28.52,11.6] to [49.89,-13.5,12.55] 0t7z-318u-45-s9dg-2ou1-@n5b3"
+   ],
+   "newtons": [-30,-4.2,0],
+   "supports": false
+  }
+ ]
+}

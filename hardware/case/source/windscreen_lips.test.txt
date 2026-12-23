@@ -1,0 +1,107 @@
+{
+ "title": "Windscreen plate, 20 g",
+ "format": "2.123",
+ "target": 2,
+ "body": "glass_plate",
+ "dependsOn": [
+  "hinge_plate",
+  "hood",
+  "chassis",
+  "pod_shell",
+  "rear_camera",
+  "front_camera",
+  "gps_receiver",
+  "power_board",
+  "usb_hub",
+  "low_cell",
+  "front_head",
+  "rear_head"
+ ],
+ "partMaterial": "ASA",
+ "partMade": {
+  "formedBy": "",
+  "others": "drvouw2166136261:1m798,1t0rn,36xnc o5uho tntfp 0.0171 173000 0 40.5 -41.3 -50.7,5gjkq sz9jc ga9fg 0.106 1710000 0 0 10.6 -22.5,5jfcp,6gcxo 4nko4 tntfp 0.045 140000 0 -12 14.7 -27.5,7w25x vs9zp 7sonu 0.05 172000 52.6 39.5 1.8 -40.4,89s35,aejpe,aqusd 5ox7p 7sonu 0.032 70900 10.3 -54.5 19.4 -39.5,bzyrq,d19oa,f1lpl,ny4rz,q08ow,sipod,ta6bw 36805 tntfp 0.022 60800 0 10.6 21.1 -53,u4e30,ut9jg debiy tntfp 0.04 47100 0 43.7 -3.1 -21.3,uzgis zp6yv 7sonu 0.0527 177000 57 39.5 1.8 -40.4,v1hxi 35xju zwy62 0.0355 132000 0 0 -10 3.4,xxzzv,ydtvu,zidtq 7yqrj tntfp 0.0608 1120000 0 0 19.9 -38.5",
+  "touchedWhenRun": [0.56,1,1,1,1,1,1,1],
+  "ranOn": "drvouw2166136261z 3351063399 744214427 [0,-0.5,0.866] 1910824966 1"
+ },
+ "partBox": [
+  [-63,-32,8.4],
+  [63,30,17]
+ ],
+ "partUp": [0,-0.5,0.866],
+ "down": [0,0.5,-0.87],
+ "seconds": 0,
+ "allowances": [
+  {
+   "name": "hot car, 80 °C",
+   "strength": 0.5,
+   "stiffness": 0.6
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Foam tape",
+   "faces": [
+    "plate flat [0,0,1] from [-63,-32,17] to [63,30,17] 0t7z-lpm3-100-@69vo"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Left upper lip",
+   "faces": [
+    "wedge_room flat [0.7,-0.1,0.7] from [-50.03,-32,9.9] to [-46.45,-7.6,11.03] 0t7z-m3x4-38-jm80-@y710"
+   ],
+   "newtons": [-54,7.6,-54],
+   "supports": false
+  },
+  {
+   "name": "Right upper lip",
+   "faces": [
+    "wedge_room flat [-0.7,-0.1,0.7] from [46.45,-32,9.9] to [50.03,-7.6,11.03] 0t7z-s0yb-38-z6rd-@8ro6"
+   ],
+   "newtons": [54,7.6,-54],
+   "supports": false
+  },
+  {
+   "name": "Left upper side",
+   "faces": [
+    "soft_knees concave [0.14,0.99,0] from [-50.5,-32,11.03] to [-46.6,-4.27,12.16] 0t7z-m3x4-31-t7q2-@gqnd"
+   ],
+   "newtons": [-30,4,0],
+   "supports": false
+  },
+  {
+   "name": "Right upper side",
+   "faces": [
+    "soft_knees concave [0.14,-0.99,0] from [46.6,-32,11.03] to [50.5,-4.27,12.16] 0t7z-s0yb-31-ms6f-@ncp5"
+   ],
+   "newtons": [30,4,0],
+   "supports": false
+  },
+  {
+   "name": "Left lower lip",
+   "faces": [
+    "wedge_room flat [0.7,-0.1,0.7] from [-45.05,3.4,9.9] to [-41.48,21,11.03] 0t7z-ahhc-45-24zk-@y710"
+   ],
+   "newtons": [-43,6,-43],
+   "supports": false
+  },
+  {
+   "name": "Right lower lip",
+   "faces": [
+    "wedge_room flat [-0.7,-0.1,0.7] from [41.48,3.4,9.9] to [45.05,21,11.03] 0t7z-o4ff-45-wtq3-@8ro6"
+   ],
+   "newtons": [43,6,-43],
+   "supports": false
+  },
+  {
+   "name": "Latch on its catch",
+   "faces": [
+    "catch_root concave [1,0,0] from [-6.4,-13.72,12.96] to [6.4,-12.82,14] 0t7z-o4ff-135-yonm-@z1nz"
+   ],
+   "newtons": [0,-54,0],
+   "supports": false
+  }
+ ]
+}

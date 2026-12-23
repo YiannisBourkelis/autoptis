@@ -1,0 +1,60 @@
+partdown 2
+part "Camera head" {
+  // Both cameras sit in one of these. It turns about a side-to-side axis, so each camera can look up or down on its own.
+  // The axis is this part's origin, and the lens looks toward +Y
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#5a5a5e"
+  made by print(walls: 3, infill: 25, supports: false)
+  or made by print(walls: 3, infill: 25, supports: false), material "PETG", warning "Winter tests only: PETG softens at about 75 degrees C"
+
+  param radius: length = 21 in 20.7..21.2 "Radius of the round front"
+  param width: length = 40 in 39.4..40.2 "Width"
+  param board_back: length = 5.2 in 5..6 "Camera board behind the axis"
+  param stop_angle: angle = 15 in 10..20 "Tilt stop, used by the case and the pod"
+  param stop_z: length = 16.4 in 15..18 "Stop studs above and below the axis"
+  let half_w = width / 2
+
+  sketch side_view on yz { outline = circle(d: 2 * radius) - rect(50, 60, center: [-26, 0]) }
+  drum = extrude(side_view, width, both: true)
+  // One end is the bottom on the print bed, so it gets a bevel with softened edges. The other gets a plain round
+  bed_bevel = chamfer(edges(near: [half_w, radius, 0]), 1.9)
+  soft_bed = fillet(edges(bed_bevel, drum), 2.5)
+  soft_end = fillet(edges(near: [-half_w, radius, 0]), 2.6)
+  // Ribs that carry the camera board, slanted so that the head prints on its side without supports
+  sketch rib_plan on xy(-2.8) {
+    bed_side = polygon([[half_w, -0.5], [half_w, -board_back], [11.2, -board_back], [11.2, -0.5]])
+    far_side = polygon([[-half_w, -0.5], [-half_w, -board_back], [-11.2, -board_back], [-6.6, -0.5]])
+    ribs = bed_side + far_side
+  }
+  lower_ribs = extrude(rib_plan, 5.6, from: -14)
+  upper_ribs = extrude(rib_plan, 5.6, from: 14)
+  // Bosses around the two side screws, which are both hinge and lock
+  sketch boss_plan on xy(-5) {
+    bed_side = polygon([[half_w, -0.5], [half_w, -board_back + 1.2], [12.6, -board_back + 1.2], [12.6, -0.5]])
+    far_side = polygon([[-half_w, -0.5], [-half_w, -board_back + 1.2], [-12.6, -board_back + 1.2], [-9.2, -0.5]])
+    bosses = bed_side + far_side
+  }
+  bosses = extrude(boss_plan, 10)
+  // Room for the square lens holder
+  // rough: holder 17 square, assumed up to 13 tall
+  sketch holder_plan on xz(6) { room = rect(19, 19, corner: 2) }
+  holder_room = cut(holder_plan, depth: 14.4)
+  // Opens at 114 degrees, so that the wide lens doesn't see its own rim
+  frame lens_line = place(origin: [0, radius, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  lens_hole = hole(lens_line, at: [0, 0], d: 15.4, countersink_d: 22, countersink_angle: 114 deg)
+  // M2 x 8 screws cut their own thread here
+  sketch screw_plan on xz(board_back) { screws = repeat(circle(d: 1.7), at: [[-14, -14], [14, -14], [-14, 14], [14, 14]]) }
+  board_screws = cut(screw_plan, depth: 7.5)
+  // 4.0 holes for M3 heat-set inserts, 5.7 long
+  frame bed_side_out = place(origin: [half_w, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame far_side_out = place(origin: [-half_w, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  bed_side_insert = hole(bed_side_out, at: [0, 0], d: 4, depth: 6.4)
+  far_side_insert = hole(far_side_out, at: [0, 0], d: 4, depth: 6.4)
+  // Two studs run in slots and stop the head before it strains the camera's lead
+  sketch stop_plan on yz(-half_w + 0.3) { studs = repeat(circle(d: 3), at: [[1.6, stop_z], [1.6, -stop_z]]) }
+  stops = extrude(stop_plan, 1.3, down: true)
+
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame cam_seat = place(origin: [0, -board_back, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  frame print_bed = place(origin: [half_w, 8, 0], z: [1, 0, 0])
+}

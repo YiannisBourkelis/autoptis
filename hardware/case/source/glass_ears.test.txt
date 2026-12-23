@@ -1,0 +1,76 @@
+{
+ "title": "Hinge plate, pothole",
+ "format": "2.123",
+ "target": 2,
+ "maxDeflection_mm": 1,
+ "body": "hinge_plate",
+ "dependsOn": [
+  "hood",
+  "glass_plate"
+ ],
+ "partMaterial": "ASA",
+ "partMade": {
+  "formedBy": "",
+  "others": "drvouw2166136261:1m798,1t0rn,36xnc,5gjkq sz9jc ga9fg 0.106 1710000 0 0 10.6 -22.5,5jfcp,6gcxo,7w25x,89s35,aejpe,aqusd,bzyrq,d19oa,f1lpl,ny4rz,q08ow,sipod,ta6bw,u4e30,ut9jg,uzgis,wummr rgq3f o80cg 0.0358 67200 0 0 -1 12.7,xxzzv,ydtvu,zidtq",
+  "touchedWhenRun": [1,1,1,1,1,1],
+  "ranOn": "drvouw2166136261z 2769840996 744214427 [0,-0.5,0.866] 4011146657 1"
+ },
+ "partBox": [
+  [-49.91,-41.87,-6.99],
+  [49.91,21.8,13.85]
+ ],
+ "partUp": [0,-0.5,0.866],
+ "down": [0,0.5,-0.87],
+ "seconds": 0,
+ "allowances": [
+  {
+   "name": "hot car, 80 °C",
+   "strength": 0.5,
+   "stiffness": 0.6
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Left upper lip",
+   "faces": [
+    "tab_bevels flat [-0.7,0.1,-0.71] from [-49.91,-30.8,5.85] to [-38.82,19.4,11.6] 0t7z-lpm3-31-@swyo"
+   ]
+  },
+  {
+   "name": "Right upper lip",
+   "faces": [
+    "tab_bevels flat [0.7,0.1,-0.71] from [38.82,-30.8,5.85] to [49.91,19.4,11.6] 0t7z-lpm3-31-@zbgi"
+   ]
+  },
+  {
+   "name": "Left lower lip",
+   "faces": [
+    "tab_bevels flat [-0.7,0.1,-0.71] from [-49.91,-30.8,5.85] to [-38.82,19.4,11.6] 0t7z-lpm3-31-@swyo"
+   ]
+  },
+  {
+   "name": "Right lower lip",
+   "faces": [
+    "tab_bevels flat [0.7,0.1,-0.71] from [38.82,-30.8,5.85] to [49.91,19.4,11.6] 0t7z-lpm3-31-@zbgi"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Left hinge",
+   "faces": [
+    "pin_holes hole [-1,0,0] from [-40.3,-2.65,-2.65] to [-29.3,2.65,2.65] 0t7z-m3x4-314-j0bz-@p97o"
+   ],
+   "newtons": [0,17.7,-30.7],
+   "supports": false
+  },
+  {
+   "name": "Right hinge",
+   "faces": [
+    "pin_holes hole [-1,0,0] from [29.3,-2.65,-2.65] to [40.3,2.65,2.65] 0t7z-s0yb-314-j0bz-@p97o"
+   ],
+   "newtons": [0,17.7,-30.7],
+   "supports": false
+  }
+ ]
+}

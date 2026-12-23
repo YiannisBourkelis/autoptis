@@ -1,0 +1,185 @@
+partdown 2
+part "Chassis" {
+  use hood = part("hood.part")
+  use head = part("camera_head.part")
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#6b7076"
+  made by print(walls: 4, infill: 30, supports: false)
+  or made by print(walls: 4, infill: 30, supports: false), material "PETG", warning "Winter tests only: PETG softens at about 75 degrees C"
+
+  param cell_d: length = 19.4 in 19..20 "Hole for each energy cell"
+  param hub_z: length = 11.5 in 11..14 "Height of the USB hub board"
+  param power_z: length = 28 in 27..30 "Height of the power board"
+
+  // The hood sets where the front camera stands, because its visor covers it
+  let cam_x = hood.cam_x
+  let cam_z = hood.cam_z
+  let tilt_out = hood.tilt_out
+  let lip = hood.lip
+  let half_w = hood.w / 2
+  let half_d = hood.d / 2
+  let rise = tan(hood.slope)
+  let top_at = formula(y, is: hood.front_h + (half_d - y) * rise)
+  let skin = (hood.wall + 0.5) / cos(hood.slope)
+  let in_x = half_w - hood.wall
+  let in_y = half_d - hood.face_t
+  let wall_y = half_d - hood.front_t
+
+  // The same outside as the hood, so that the two halves line up
+  sketch side_view on yz {
+    outline = polygon([[-half_d, 0], [half_d, 0], [half_d, hood.front_h], [-half_d, top_at(-half_d)]])
+  }
+  block = extrude(side_view, hood.w, both: true)
+  shoulders = fillet(edges(block.side(outline.edge[2]), block.start + block.end), 10)
+  face_bevel = chamfer(edges(block.side(outline.edge[3]), block.start + block.end + block.side(outline.edge[2]) + shoulders), 3)
+  soft_face = fillet(edges(face_bevel, block.side(outline.edge[3]) + block.start + block.end + block.side(outline.edge[2]) + shoulders), 2.6)
+  // Only the floor and the windscreen side stay
+  sketch keep_view on yz { away = rect(200, 200, center: [wall_y - 100, hood.floor_t + 100]) }
+  corner = cut(keep_view)
+  // Every edge that a head or a hand could reach is rounded. On the print bed it's a bevel with softened edges
+  soft_wall = fillet(edges(block.side(outline.edge[1]), block.start + block.end + shoulders + block.side(outline.edge[2])), 2.6)
+  bed_bevel = chamfer(edges(block.bottom), 1.8)
+  soft_bed = fillet(edges(bed_bevel), 2.5)
+  // Stiffens the corner between floor and wall
+  sketch gusset_view on yz { gusset = polygon([[wall_y + 1, hood.floor_t - 1], [wall_y + 1, hood.floor_t + 5], [wall_y - 5, hood.floor_t - 1]]) }
+  gusset = extrude(gusset_view, 2 * in_x - 16, both: true)
+
+  // Two M3 x 8 screws go up into the hood at the driver's side
+  let post_x = in_x - 3.5
+  let post_back = -in_y + 4.5
+  hood_screws = hole(block.bottom, at: [[-post_x, post_back, 0], [post_x, post_back, 0]], d: 3.4, counterbore_d: 6.4, counterbore_depth: 1.4)
+  // Blocks with heat-set inserts for the two side screws at the windscreen side
+  let side_y = wall_y - 5
+  let side_z = hood.floor_t + 6.5
+  sketch side_blocks_plan on xy(hood.floor_t - 0.5) {
+    left = rect(7.9, 9.5, center: [-in_x + 0.3 + 3.95, side_y + 0.75])
+    blocks = left + mirror(left, across: y)
+  }
+  side_blocks = extrude(side_blocks_plan, 11)
+  frame left_side_in = place(origin: [-in_x + 0.3, side_y, side_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame right_side_in = place(origin: [in_x - 0.3, side_y, side_z], z: [1, 0, 0], x: [0, 1, 0])
+  left_insert = hole(left_side_in, at: [0, 0], d: 4, depth: 6.4)
+  right_insert = hole(right_side_in, at: [0, 0], d: 4, depth: 6.4)
+
+  // Posts for the USB hub; the computer board stands on the hub's own brass spacers
+  let hub_x = -22
+  let hub_y = -14.9
+  sketch hub_posts_plan on xy(hood.floor_t - 0.5) {
+    posts = repeat(circle(d: 6.4), at: [[hub_x + 3.5, hub_y + 3.5], [hub_x + 61.5, hub_y + 3.5], [hub_x + 3.5, hub_y + 26.5]])
+  }
+  hub_posts = extrude(hub_posts_plan, hub_z - hood.floor_t + 0.5)
+  hub_screws = hole(hub_posts.end, at: [[hub_x + 3.5, hub_y + 3.5, 0], [hub_x + 61.5, hub_y + 3.5, 0], [hub_x + 3.5, hub_y + 26.5, 0]], d: 2.1, depth: 8)
+  // The fourth corner has no post, because the front camera slides in there. This low pad carries the end port
+  sketch port_pad_plan on xy(hood.floor_t - 0.5) { pad = rect(8, 11, center: [hub_x + 59, hub_y + 15], corner: 1) }
+  port_pad = extrude(port_pad_plan, hub_z - 6.6 - 0.2 - hood.floor_t + 0.5)
+
+  // Posts for the 61 x 48 power board. Two take screws, where a screwdriver can reach. The other two only
+  // support it. All of them stand clear of the resistors, which can get hot
+  let pb_x = -42.5
+  let pb_y = -17
+  sketch power_post_plan on xy(hood.floor_t - 0.5) { posts = repeat(circle(d: 6.4), at: [[15.4, 19.4], [-30, 27.6], [15.3, 27.8]]) }
+  power_posts = extrude(power_post_plan, power_z - hood.floor_t + 0.5)
+  power_screw = hole(power_posts.end, at: [[15.4, 19.4, 0]], d: 1.7, depth: 8)
+  // The corner post is thinner at the top, to stay further from the charging resistor
+  sketch corner_post_plan on xy(hood.floor_t - 0.5) { post = circle(d: 6.4, center: [-40.1, -14.6]) }
+  corner_post = extrude(corner_post_plan, power_z - 8.5 - hood.floor_t + 0.5)
+  sketch corner_tip_plan on xy(power_z - 9) { tip = circle(d: 4.6, center: [-40.1, -14.6]) }
+  corner_tip = extrude(corner_tip_plan, 9)
+  corner_screw = hole(corner_tip.end, at: [[-40.1, -14.6, 0]], d: 1.7, depth: 8)
+
+  // A deep collar holds the energy cells, one above the other. A low cradle carries their other ends,
+  // so that no plastic stands beside the resistor
+  let cell_x = -54.5
+  let cell_low = hood.floor_t + 1.5 + cell_d / 2
+  let cell_high = cell_low + cell_d + 1.2
+  let rack_top = cell_high + cell_d / 2 + 1.2
+  sketch collar_plan on xz(-23.5) {
+    outside = rect(cell_d + 3, rack_top - hood.floor_t + 0.5, center: [cell_x, (rack_top + hood.floor_t - 0.5) / 2], corner: [0, 0, 5, 5])
+    holes = circle(d: 15, center: [cell_x, cell_low]) + circle(d: 15, center: [cell_x, cell_high])
+    plate = outside - holes
+  }
+  collar = extrude(collar_plan, 12)
+  let cradle_top = cell_high - 6.8
+  sketch cradle_plan on xz(8.5) { plate = rect(cell_d + 3, cradle_top - hood.floor_t + 0.5, center: [cell_x, (cradle_top + hood.floor_t - 0.5) / 2]) }
+  cradle = extrude(cradle_plan, 4)
+  sketch cell_holes on xz { cells = circle(d: cell_d, center: [cell_x, cell_low]) + circle(d: cell_d, center: [cell_x, cell_high]) }
+  // Leaves a 1.5 rim at the windscreen side as the end stop
+  collar_seats = cut(cell_holes, depth: 22)
+  cradle_seats = cut(cell_holes, depth: 40, from: -20)
+
+  // A collar on the windscreen side holds the front camera's round head. The head goes in from inside.
+  // The collar's lower lip and the hood's visor keep it from coming out
+  let head_r = head.radius + 0.4
+  let head_side = head.width / 2 + 0.3
+  sketch collar_front on xz(-tilt_out - lip) { outline = rect(2 * head_side + 5.4, hood.front_h, center: [cam_x, hood.front_h / 2], corner: 3) }
+  head_collar = extrude(collar_front, tilt_out + lip - wall_y - 1)
+  collar_bevel = chamfer(edges(head_collar.start, head_collar.sides), 1.8)
+  soft_collar = fillet(edges(collar_bevel), 2.5)
+  // Open at the top, so that nothing here has to bridge the camera's width. The hood's visor closes it, 0.25 above
+  let visor_half = head.width / 2 + 3.3
+  sketch visor_gap_view on yz(cam_x + visor_half) {
+    above = rect(30, 20, center: [wall_y - 0.1 + 15, hood.front_h]) - circle(r: head.radius + 0.25, center: [tilt_out, cam_z])
+  }
+  visor_gap = cut(visor_gap_view, depth: 2 * visor_half)
+  sketch head_room_view on yz(cam_x + head_side) {
+    room = circle(d: 2 * head_r, center: [tilt_out, cam_z]) + rect(tilt_out - 16, 2 * head_r, center: [(tilt_out + 16) / 2, cam_z])
+  }
+  head_room = cut(head_room_view, depth: 2 * head_side)
+  // Slots for the head's stop studs
+  let stop_y = tilt_out + 1.6 + head.stop_z * sin(head.stop_angle) + 1.6
+  sketch stop_view on yz(cam_x - head_side + 0.5) {
+    slots = rect(stop_y - 16, 5.3, center: [(stop_y + 16) / 2, cam_z + head.stop_z - 0.75]) + rect(stop_y - 16, 5.3, center: [(stop_y + 16) / 2, cam_z - head.stop_z + 0.75])
+  }
+  stop_slots = cut(stop_view, depth: 1.8)
+  frame left_tilt_out = place(origin: [cam_x - head_side - 2.7, tilt_out, cam_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame right_tilt_out = place(origin: [cam_x + head_side + 2.7, tilt_out, cam_z], z: [1, 0, 0], x: [0, 1, 0])
+  left_tilt_hole = hole(left_tilt_out, at: [0, 0], d: 3.4, depth: 4)
+  right_tilt_hole = hole(right_tilt_out, at: [0, 0], d: 3.4, depth: 4)
+
+  // Grooves that take the hood's tongues, on ledges that print without supports
+  let hook_y = wall_y - 2.8
+  let ledge_z = top_at(wall_y) - skin - 0.35
+  sketch ledge_view on yz {
+    ledge = polygon([[wall_y + 0.5, ledge_z], [wall_y - 5.6, ledge_z], [wall_y - 5.6, ledge_z - 4], [wall_y + 0.5, ledge_z - 10.1]])
+    groove = polygon([[hook_y - 1.1, ledge_z + 1], [hook_y + 1.1, ledge_z + 1], [hook_y + 1.1, ledge_z - 2.6], [hook_y - 1.1, ledge_z - 2.6]])
+    outline = ledge - groove
+  }
+  left_ledge = extrude(ledge_view, 12.4, from: -56.7)
+  right_ledge = extrude(ledge_view, 9.2, from: 6.3)
+
+  // The power socket's board stands on two posts. A pull on the lead presses its edge against the wall,
+  // and a push presses it against the rib behind, so neither goes into the screws
+  let socket_x = -12
+  let socket_z = 9
+  let socket_y = wall_y - 0.3
+  sketch socket_posts_plan on xy(hood.floor_t - 0.5) {
+    posts = repeat(rect(6, 6, corner: 1.5), at: [[socket_x - 7.6, socket_y - 2.6], [socket_x + 7.6, socket_y - 2.6]])
+  }
+  socket_posts = extrude(socket_posts_plan, socket_z - hood.floor_t + 0.5)
+  socket_screws = hole(socket_posts.end, at: [[socket_x - 7.6, socket_y - 2.5, 0], [socket_x + 7.6, socket_y - 2.5, 0]], d: 1.7, depth: 7.4)
+  sketch socket_rib_plan on xy(hood.floor_t - 0.5) { rib = rect(12, 2.4, center: [socket_x, socket_y - 12.7 - 0.3 - 1.2]) }
+  socket_rib = extrude(socket_rib_plan, socket_z + 0.9 - hood.floor_t + 0.5)
+  // Lets a plug with a moulded body of up to 12.5 x 7 go in all the way
+  sketch plug_opening on xz(-wall_y + 0.1) { plug = rect(13.2, 7.8, center: [socket_x, socket_z + 1.02 + 1.65], corner: 3) }
+  plug_room = cut(plug_opening, depth: hood.front_t + 0.2)
+
+  // Cool air comes in under the boards and leaves through the top
+  sketch floor_vents_plan on xy {
+    slots = repeat(slot(from: [0, -8], to: [0, 9], width: 3), at: row(from: [-11, 0], to: [31, 0], count: 7))
+  }
+  floor_vents = cut(floor_vents_plan)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame tilt_axis = place(origin: [cam_x, tilt_out, cam_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame hub_seat = place(origin: [hub_x, hub_y, hub_z], z: [0, 0, 1])
+  frame card_seat = place(origin: [-1.3, -15.5, 8.2], z: [0, 0, 1])
+  frame socket_seat = place(origin: [socket_x, socket_y, socket_z], z: [0, 0, 1])
+  frame power_seat = place(origin: [pb_x, pb_y, power_z], z: [0, 0, 1])
+  frame cell_seats_low = place(origin: [cell_x, 22, cell_low], z: [0, -1, 0])
+  // The two fuses stand behind the front wall, each beside the plus leg of its cell
+  frame high_fuse_seat = place(origin: [-46.5, 28.2, 13.5], z: [0, 0, 1])
+  frame low_fuse_seat = place(origin: [-62.3, 28.2, 19.5], z: [0, 0, 1])
+  frame cell_seats_high = place(origin: [cell_x, 22, cell_high], z: [0, -1, 0])
+  frame hood_screw_seats = axis(hood_screws, at: hood_screws.counterbore_floor)
+  frame print_bed = place(block.bottom, at: [0, 0])
+}

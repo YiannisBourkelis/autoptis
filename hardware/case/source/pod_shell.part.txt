@@ -1,0 +1,71 @@
+partdown 2
+part "Pod shell" {
+  use head = part("camera_head.part")
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#c9ccc8"
+  made by print(walls: 4, infill: 25, supports: false)
+  or made by print(walls: 4, infill: 25, supports: false), material "PETG", warning "Winter tests only: PETG softens at about 75 degrees C"
+
+  param pod_w: length = 50 in 49..54 "Width"
+  param pod_h: length = 46 in 45..50 "Height"
+  param tilt_out: length = 24.2 in 24..30 "Tilt axis, from the hood"
+  param corner: length = 6.5 in 5..7 "Corner radius"
+  param lid_t: length = 2.8 in 2.4..4 "Lid thickness"
+  param lip: length = 9 in 9..12 "Front edge, ahead of the tilt axis"
+  param gap: length = 0.25 in 0.1..0.5 "Gap to the hood"
+
+  // Drawn as it hangs: the hood's face is at y = 0, and the lens looks toward -Y
+  let back_y = gap + lid_t
+  let front_y = tilt_out + lip
+  let depth = front_y - back_y
+  let head_r = head.radius + 0.4
+  let head_side = head.width / 2 + 0.3
+  sketch outside_plan on xz(back_y) { outline = rect(pod_w, pod_h, corner: corner) }
+  block = extrude(outside_plan, depth)
+  front_bevel = chamfer(edges(block.end, block.sides), 2.2)
+  soft_front = fillet(edges(front_bevel, block), 2.5)
+  // The rear camera's own safety cord ties on here, at the back window and on the unit
+  let eye_x = 19.6
+  let eye_y = -10.2
+  let eye_z = pod_h / 2 + 3.6
+  sketch lug_view on yz(eye_x - 4) {
+    ring = circle(d: 13.4, center: [eye_y, eye_z])
+    foot = polygon([[eye_y - 4.74, eye_z + 4.74], [eye_y - 4.74 - 15, eye_z - 10.26], [eye_y + 6.7, pod_h / 2 - 7], [eye_y + 6.7, eye_z]])
+    outline = ring + foot
+  }
+  lug = extrude(lug_view, 8)
+  sketch eye_view on yz(eye_x + 5) { eye = circle(d: 5.4, center: [eye_y, eye_z]) }
+  eye = cut(eye_view, depth: 11)
+  soft_eye = fillet(edges(eye.walls), 1.2)
+  soft_lug = fillet(edges(lug.start + lug.end, lug.sides), 2.5)
+  // The camera's round head goes in from behind. Its room narrows toward the front, so it can't come out there.
+  // The side walls are thick, because the lid screws go into them
+  sketch room_plan on xz(tilt_out) { room = rect(2 * head_side, 2 * head_r, corner: 1) }
+  room = cut(room_plan, depth: tilt_out - back_y)
+  sketch head_room_view on yz(head_side) { room = circle(d: 2 * head_r, center: [-tilt_out, 0]) }
+  head_room = cut(head_room_view, depth: 2 * head_side)
+  // Slots for the head's stop studs
+  let stop_y = tilt_out + 1.6 + head.stop_z * sin(head.stop_angle) + 1.6
+  sketch stop_view on yz(head_side + 1.3) {
+    slots = rect(stop_y, 5.3, center: [-stop_y / 2, head.stop_z - 0.75]) + rect(stop_y, 5.3, center: [-stop_y / 2, -head.stop_z + 0.75])
+  }
+  stop_slots = cut(stop_view, depth: 1.8)
+  // Two M3 x 8 screws are both hinge and lock, with their heads sunk in
+  frame left_tilt_out = place(origin: [-pod_w / 2, -tilt_out, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame right_tilt_out = place(origin: [pod_w / 2, -tilt_out, 0], z: [1, 0, 0], x: [0, 1, 0])
+  left_tilt_hole = hole(left_tilt_out, at: [0, 0], d: 3.4, depth: 6, counterbore_d: 6.4, counterbore_depth: 1.9)
+  right_tilt_hole = hole(right_tilt_out, at: [0, 0], d: 3.4, depth: 6, counterbore_d: 6.4, counterbore_depth: 1.9)
+  frame left_screw_seat = place(origin: [-pod_w / 2 + 1.9, -tilt_out, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame right_screw_seat = place(origin: [pod_w / 2 - 1.9, -tilt_out, 0], z: [1, 0, 0], x: [0, 1, 0])
+  lid_screws = hole(block.start, at: [[-pod_w / 2 + 2.3, 0, -12], [pod_w / 2 - 2.3, 0, -12], [-pod_w / 2 + 2.3, 0, 12], [pod_w / 2 - 2.3, 0, 12]], d: 1.7, depth: 8)
+  // The USB lead lies in this notch and leaves downward; the lid closes it
+  sketch lead_plan on xz(back_y + 4.8) { lead = rect(4.8, 12, center: [-10, -pod_h / 2 + 3], corner: 0.8) }
+  lead_notch = cut(lead_plan, depth: 4.8)
+  // Lets warm air out
+  sketch vent_plan on xz(back_y + 9) { slots = repeat(rect(3, 10), at: [[-6, pod_h / 2], [0, pod_h / 2], [6, pod_h / 2], [6, -pod_h / 2], [0, -pod_h / 2]]) }
+  vents = cut(vent_plan, depth: 5)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame tilt_axis = place(origin: [0, -tilt_out, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  frame print_bed = place(block.end, at: [0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 2
+part "Save button" {
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#e0452c"
+  made by print(walls: 3, infill: 40, supports: false)
+  or made by print(walls: 3, infill: 40, supports: false), material "PETG"
+  // The visible face is at y = 0 and looks toward -Y
+  param across: length = 21 in 18..21.2 "Diameter"
+  sketch cap_plan on xz { outline = circle(d: across) }
+  cap = extrude(cap_plan, 4.8, down: true)
+  rim = fillet(edges(cap.start, cap.sides), 0.8)
+  // A wider rim behind the face keeps the button in. Its flat side sits on the hood's key
+  sketch flange_plan on xz(-4.3) { flange = circle(d: 25) - rect(30, 10, center: [0, -16.7]) }
+  flange = extrude(flange_plan, 1.4, down: true)
+  sketch pad_plan on xz(-5.5) { pad = circle(d: 8) }
+  pad = extrude(pad_plan, 1.1, down: true)
+  sketch label on xz { word = text("SAVE", height: 4.4, font: bold, at: [0, -2.2], align: center) }
+  lettering = cut(label, depth: 0.6)
+  frame face = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(cap.start, at: [0, 0])
+}

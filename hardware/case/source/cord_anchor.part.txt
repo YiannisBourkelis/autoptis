@@ -1,0 +1,37 @@
+partdown 2
+part "Cord anchor" {
+  // Sticks to the glass with its own tape, apart from the plate that carries the unit. A loop of the safety cord is tied on here.
+  // The glass is at z = 0
+  material "ASA" (density: 0.00107 g/mm3)
+  color "#6b7076"
+  made by print(walls: 5, infill: 100, supports: false)
+  or made by print(walls: 5, infill: 100, supports: false), material "PETG", warning "Winter tests only: PETG softens at about 75 degrees C"
+
+  // why: 57 cm2 of tape for each kg, from the tape's datasheet. This one is for the unit, at about 0.55 kg
+  param plate_w: length = 60 in 34..80 "Width"
+  param plate_l: length = 55 in 30..70 "Length along the glass"
+  param plate_t: length = 3.6 in 3..5 "Thickness"
+  param hole_d: length = 7 in 6..10 "Hole for the cord"
+  let ring_d = hole_d + 14
+  let ring_z = plate_t + hole_d / 2 + 1
+  let lug_t = 14
+
+  sketch plate_plan on xy { outline = rect(plate_w, plate_l, corner: 8) }
+  plate = extrude(plate_plan, plate_t)
+  soft_rim = fillet(edges(plate.end, plate.sides), 2.5)
+  // In the middle, so that a pull loads the whole tape and doesn't peel one edge
+  sketch lug_view on yz {
+    ring = circle(d: ring_d, center: [0, ring_z])
+    foot = polygon([[-ring_d / 2 - 3, 1], [ring_d / 2 + 3, 1], [ring_d / 2 + 3, plate_t], [ring_d / 2, ring_z], [-ring_d / 2, ring_z], [-ring_d / 2 - 3, plate_t]])
+    outline = ring + foot
+  }
+  lug = extrude(lug_view, lug_t, both: true)
+  flat_back = cut(below: xy(0))
+  soft_foot = fillet(edges(plate, lug, concave), 3)
+  sketch eye_view on yz(lug_t) { eye = circle(d: hole_d, center: [0, ring_z]) }
+  eye = cut(eye_view, depth: 2 * lug_t)
+  soft_eye = fillet(edges(eye.walls), 2)
+  soft_lug = fillet(edges(lug.start + lug.end, lug.sides), 2.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.start, at: [0, 0])
+}

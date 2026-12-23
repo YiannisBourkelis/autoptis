@@ -1,0 +1,16 @@
+partdown 2
+part "Fuse with wire leads" {
+  // 5 A slow, 5 x 20, soldered to the plus leg of each energy cell, in a heat-shrink sleeve
+  // rough: 6.5 x 22 is our own allowance for the caps and the sleeve, not a datasheet figure
+  mass 2 g
+  color "#efeee6"
+  bought
+  designation "5 A slow fuse, 5 × 20 mm, with wire leads: Schurter SPT 0001.2511.PT"
+  sketch sleeve_plan on xy { outline = circle(d: 6.5) }
+  sleeve = extrude(sleeve_plan, 22)
+  rim = fillet(edges(sleeve), 1)
+  sketch lead_plan on xy(-3) { lead = circle(d: 0.8) }
+  lead = extrude(lead_plan, 27.5)
+  color lead "#c9ccd0"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
