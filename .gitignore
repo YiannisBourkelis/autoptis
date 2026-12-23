@@ -20,3 +20,6 @@ build-*/
 
 # Logs
 *.log
+
+# Car makers' manuals are copyrighted. Keep them on this computer only
+car-manuals/**/*.pdf

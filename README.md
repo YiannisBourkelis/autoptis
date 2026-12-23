@@ -14,6 +14,7 @@ Early planning. There is nothing to build or install yet.
 |---|---|
 | [`hardware/`](hardware/) | Electronics, enclosure and parts list |
 | [`software/`](software/) | Code that runs on the camera, and any companion tools |
+| [`car-manuals/`](car-manuals/) | An index of the manuals of the cars we test in. The manuals themselves aren't on GitHub |
 | [`AGENTS.md`](AGENTS.md) | Guidance for AI coding agents working in this repository |
 
 ## Licence

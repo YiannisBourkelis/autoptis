@@ -16,9 +16,13 @@ Decided for the first prototype:
 - Two USB cameras, 1080p
 - Linux
 - Power may only be present while the engine is on, so a supercapacitor must carry every shutdown
+- The supercapacitor board is the home-made one in `hardware/power-board/`, with two 50 F capacitors. It goes inside the camera case, so that the unit can still save its files if a crash pulls out the cable
 - 10-minute loop by default
+- In the Dolphin, the unit goes on the windscreen for tests while parked only, and comes off before the car is driven. BYD's Greek manual says not to put accessories there, see [car manuals](car-manuals/README.md#pages-that-matter-for-autoptis). Driving with it needs BYD's written confirmation first
 - GPS for the correct date and time
 - Must work without internet
+- The first test car is a BYD Dolphin, 2024 model sold in Greece, left-hand drive
+- Power comes from the car's 12 V socket (the cigarette lighter socket), through a 5 V USB adapter plugged into it. The power board takes 5 V only. Never take power from the box behind the mirror, see the [placement guide](hardware/placement-guide.md#5-the-cables)
 
 These are **not decided yet**. Ask the owner instead of assuming an answer:
 
@@ -35,6 +39,7 @@ When one is decided, record it here and remove it from this list. When the first
 |---|---|---|
 | `hardware/` | Electronics, enclosure and parts list | CERN-OHL-S-2.0 (`hardware/LICENSE`) |
 | `software/` | Code that runs on the camera, and companion tools | MIT (`LICENSE`) |
+| `car-manuals/` | An index of the test cars' manuals. The PDFs are the car makers' copyright: Git ignores them, so never force them in | The PDFs aren't ours. The index is MIT (`LICENSE`) |
 | Everything else | Project documentation and configuration | MIT (`LICENSE`) |
 
 Keep hardware design files in `hardware/` and code in `software/`, because the folder decides which licence applies. If a file doesn't clearly belong to one side, such as gateware, ask before adding it.

@@ -8,12 +8,13 @@ Where to put Autoptis in the car, where to run its cables, and what to check. **
 
 An airbag opens faster than you can react. Anything in its way can be thrown at someone, or stop the airbag from opening properly.
 
-**Start with the airbag pages of your own car's manual. If they forbid objects on the windscreen, don't fit this unit.** Car makers don't agree with each other:
+**Start with the airbag pages of your own car's manual. If they forbid objects on the windscreen, don't fit this unit.** Car makers don't agree with each other. For the cars Autoptis is tested in, see [car manuals](../car-manuals/README.md):
 
 | Maker | What the manual says |
 |---|---|
 | [Audi](https://www.manualslib.com/manual/3430006/Audi-A3-2016.html?page=191) (A3, 2016) | Never attach objects to the windscreen above the front passenger's airbag |
 | [Mazda](https://www.mazdausa.com/static/manuals/2018/cx5/contents/03040100.html) (CX-5, 2018) | Don't attach objects where the curtain airbags open, and it names the windscreen |
+| [BYD](https://bydauto.gr/wp-content/uploads/2025/02/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF-%CE%BA%CE%B1%CF%84%CF%8C%CF%87%CE%BF%CF%85-BYD-DOLPHIN-%CE%B1%CF%81%CE%B9%CF%83%CF%84%CE%B5%CF%81%CE%BF%CF%84%CE%AF%CE%BC%CE%BF%CE%BD%CE%B7-%CE%AD%CE%BA%CE%B4%CE%BF%CF%83%CE%B7-ELGR.pdf#page=21) (Dolphin, Greek manual of August 2024, page 20) | Don't put accessories where the curtain airbags open, **nor on the windscreen** |
 | [Toyota](https://s3.amazonaws.com/cd-content.cd-1.prod.tweddle.com/5aff7be5-129f-46c3-9def-8573335351cc/html/en_gb/GUID_F534FC12_DC44_48F4_9B90_B898BF19ED54.html) | Don't attach anything to the windscreen, doors, side windows or pillars |
 | [Honda](https://www.honda.ca/Content/ownermanuals/htmlPublication/a7354496a48d4610286a7a2f261086de020a____/20180926/GUID-39F07CFC-6374-4115-A40A-5CCBB034E707.html) | Don't attach objects to the side windows or roof pillars, or put anything on the front airbag covers |
 
@@ -41,6 +42,7 @@ Before you use the tape, hold it there and check that:
 - [ ] it isn't on tinted glass, the dotted black band, heating wires, or the car's own rain sensor or camera
 - [ ] the mirror and both sun visors still move freely
 - [ ] nobody's head can reach it with the seat belt on
+- [ ] nothing covers the [barred gas outlet](case/README.md#the-gas-outlet) that faces the glass, and no cable, cord or paper is in front of it
 
 This version fits windscreens that lean between 20° and 43° above flat. Rules about objects on the windscreen differ between countries, so check yours. In the UK, for example, blocking the driver's view of the road [fails the yearly test](https://www.gov.uk/guidance/mot-inspection-manual-for-private-passenger-and-light-commercial-vehicles/3-visibility).
 
@@ -88,10 +90,12 @@ The windscreen plate stays on the glass. A second plate stays screwed to the cas
 
 **The usual route down the front pillar crosses the curtain airbag. Don't use it unless a qualified installer does the work.**
 
-**Power cable, two options:**
+**Power comes from the car's 12 V socket,** through a [5 V USB adapter](parts-list.md#car-adapter-and-cable) plugged into it. Never run 12 V to the unit. There are two ways to run the cable:
 
 1. **The better one:** have an installer run it behind the trim, clear of the airbags.
 2. **Only if your manual or a dealer confirms that no airbag opens there:** run it straight down the middle of the windscreen and dashboard, flat, with a clip about every 15 cm. Keep it off the airbag covers and out of the driver's view.
+
+**Don't take power from the box behind the mirror,** even though it is close. An installer's guide says that on BYD cars it holds the camera for lane keeping and emergency braking, and warns [never to splice into anything near it](https://dashcamsaustralia.com.au/byd-dash-cam-australia-installation-guide-2026/). The BYD Dolphin's manual says any change to the car's wiring may make the airbags open by mistake, or fail to open in a crash ([Greek manual, page 21](https://bydauto.gr/wp-content/uploads/2025/02/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF-%CE%BA%CE%B1%CF%84%CF%8C%CF%87%CE%BF%CF%85-BYD-DOLPHIN-%CE%B1%CF%81%CE%B9%CF%83%CF%84%CE%B5%CF%81%CE%BF%CF%84%CE%AF%CE%BC%CE%BF%CE%BD%CE%B7-%CE%AD%CE%BA%CE%B4%CE%BF%CF%83%CE%B7-ELGR.pdf#page=22)). The power board can't take 12 V either.
 
 **Rear camera cable:** the easy route along the edge of the roof has the same problem. Have it fitted by an installer, or run it low, along the floor. Keep it away from the pedals, the seat rails and any plug under the seats, because some of those belong to airbags. Measure the route with a string first: the cable can be 5 m at most. **Until this is done, leave the rear camera on the windscreen unit.**
 
@@ -105,7 +109,8 @@ The windscreen plate stays on the glass. A second plate stays screwed to the cas
 ## 6. Before the first drive
 
 - [ ] The power board has passed its [bench test](power-board/README.md#bench-test), and the car adapter gives 5.25 V or less.
-- [ ] The car's 12 V socket really goes dead. Lock the car and check after ten minutes, then again **after at least an hour**, because some cars wait. If it stays on, don't use it: the camera would never stop.
+- [ ] With the real adapter and cable, the unit gets at least 4.8 V [while it records](power-board/README.md#expected-performance).
+- [ ] The car's 12 V socket really goes dead. Lock the car and check after ten minutes, then again **after at least an hour**, because some cars wait. If it stays on, don't use it: the camera would never stop. The BYD Dolphin's manual says its socket works only with the ignition on ([Greek manual, page 166](https://bydauto.gr/wp-content/uploads/2025/02/%CE%95%CE%B3%CF%87%CE%B5%CE%B9%CF%81%CE%AF%CE%B4%CE%B9%CE%BF-%CE%BA%CE%B1%CF%84%CF%8C%CF%87%CE%BF%CF%85-BYD-DOLPHIN-%CE%B1%CF%81%CE%B9%CF%83%CF%84%CE%B5%CF%81%CE%BF%CF%84%CE%AF%CE%BC%CE%BF%CE%BD%CE%B7-%CE%AD%CE%BA%CE%B4%CE%BF%CF%83%CE%B7-ELGR.pdf#page=167)), but check it anyway.
 - [ ] The latch has clicked, both cords are hooked on, and the unit doesn't move when you pull it firmly by hand.
 - [ ] The power plug isn't hot after 15 minutes of recording with the engine on, parked in the open air.
 - [ ] The airbag warning light goes off as usual after you start the car. If it doesn't, stop and have the car checked.
@@ -123,6 +128,6 @@ The windscreen plate stays on the glass. A second plate stays screwed to the cas
 If you smell burning, see smoke, or the case is swelling or melting:
 
 1. Stop somewhere safe and switch off the engine.
-2. Pull the adapter out of the car's socket. **Don't touch the unit.** The capacitors stay charged after you unplug it.
-3. Get everyone out, stay away from the car, and call the fire service if there is smoke or fire.
+2. Get everyone out, stay away from the car, and call the fire service if there is smoke or fire.
+3. **Don't touch the unit, and keep your face and hands away from it,** above all from the barred outlet by the glass, where hot gas may come out. Pull the adapter out of the car's socket only if you can do that without reaching past the unit. The capacitors stay charged after you unplug it.
 4. If liquid from the unit gets on your skin, wash well with soap and water. If it gets in your eyes, rinse them and get medical help at once.
