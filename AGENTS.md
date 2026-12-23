@@ -15,6 +15,7 @@ Decided for the first prototype:
 - One windscreen unit in a 3D-printed case, holding both cameras. The rear camera must be removable, so it can go at the back of the car on a long USB cable
 - Two USB cameras, 1080p
 - Linux
+- The software is written in Rust. Work on it starts when the owner has the hardware
 - Power may only be present while the engine is on, so a supercapacitor must carry every shutdown
 - The supercapacitor board is the home-made one in `hardware/power-board/`, with two 50 F capacitors. It goes inside the camera case, so that the unit can still save its files if a crash pulls out the cable
 - 10-minute loop by default
@@ -28,7 +29,7 @@ These are **not decided yet**. Ask the owner instead of assuming an answer:
 
 - Board
 - Camera model
-- Linux distribution and programming language
+- Linux distribution
 - Final feature list, target price and target user
 
 When one is decided, record it here and remove it from this list. When the first build, test or lint command exists, add it here with the exact command to run.
